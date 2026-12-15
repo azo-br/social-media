@@ -674,17 +674,17 @@
           "date": "2026-12-10",
           "title": "Atenção, apaixonados por carros! 🚗💨 A agenda de encontros na AutoZone está no ar! Marque aqui nos comentários quem não pode perder esse enco",
           "url": "https://www.instagram.com/p/DgxcrGNnLoM/",
-          "views": 26853,
-          "reach": 12480,
-          "interactions": 468
+          "views": 26974,
+          "reach": 12544,
+          "interactions": 470
         },
         {
           "type": "post",
           "date": "2026-12-11",
           "title": "Na AutoZone, você garante o cuidado que o seu carro precisa sem pagar nada pela mão de obra em serviços essenciais. Arraste para o lado e co",
           "url": "https://www.instagram.com/p/Dgz_kT3HBqj/",
-          "views": 6012,
-          "reach": 2525,
+          "views": 6042,
+          "reach": 2538,
           "interactions": 40
         },
         {
@@ -692,8 +692,8 @@
           "date": "2026-12-09",
           "title": "Faróis em dia, carro revisado e família segura: é assim que se garante um caminho tranquilo. Passe na AutoZone mais próxima antes de viajar ",
           "url": "https://www.instagram.com/p/DgvD6BYll0n/",
-          "views": 4550,
-          "reach": 1993,
+          "views": 4567,
+          "reach": 2003,
           "interactions": 22
         },
         {
@@ -701,8 +701,8 @@
           "date": "2026-12-08",
           "title": "Antes de viajar, fique atento aos sinais que o seu carro dá: 🔴 Freios ou Óleo do Motor: Sinal vermelho exige parada imediata. Segurança em p",
           "url": "https://www.instagram.com/reel/Dgs6uJXkgkB/",
-          "views": 6575,
-          "reach": 4891,
+          "views": 6587,
+          "reach": 4913,
           "interactions": 34
         }
       ]
@@ -715,14 +715,14 @@
       "source": "Instagram Insights",
       "partial": true,
       "metrics": {
-        "views": 321006,
+        "views": 321011,
         "reach": 216005,
         "interactions": 1694,
         "comments": 32,
         "profile_button_taps": 0,
         "profile_clicks": 929,
         "engagement": 0.7842411055299645,
-        "followers": 336075
+        "followers": 336105
       },
       "counts": {
         "feed": 3,
@@ -736,27 +736,27 @@
           "date": "2026-12-14",
           "title": "Dá uma olhada nas máquinas que passaram por aqui e roubaram a cena no nosso estacionamento! Quer ver a sua máquina brilhando por aqui também",
           "url": "https://www.instagram.com/p/Dg7-xaZn8YC/",
-          "views": 28370,
-          "reach": 14082,
-          "interactions": 483
+          "views": 29018,
+          "reach": 14305,
+          "interactions": 489
         },
         {
           "type": "reel",
           "date": "2026-12-13",
           "title": "🚗🔥 A inauguração da AutoZone de Petrópolis foi um sucesso absoluto! Que encontro de carros inesquecível, com a presença ilustre do público d",
           "url": "https://www.instagram.com/reel/Dg5JhOKTZlv/",
-          "views": 4118,
-          "reach": 3063,
-          "interactions": 198
+          "views": 4191,
+          "reach": 3113,
+          "interactions": 203
         },
         {
           "type": "reel",
           "date": "2026-12-14",
           "title": "🏁🔥 Velocidade, adrenalina e muita emoção para fechar o ano! O último grande encontro da temporada reuniu Ultimate Drift e Stock Car no Autód",
           "url": "https://www.instagram.com/reel/Dg8Xo0UBC9k/",
-          "views": 3132,
-          "reach": 2444,
-          "interactions": 76
+          "views": 3254,
+          "reach": 2528,
+          "interactions": 78
         },
         {
           "type": "story",
@@ -787,6 +787,76 @@
         }
       ],
       "collectionWarning": "Fechamento sujeito a atraso da Meta"
+    },
+    "2026-09-20": {
+      "start": "2026-09-20",
+      "end": "2026-09-26",
+      "period": "API Meta",
+      "label": "20/09/26",
+      "source": "Instagram Insights",
+      "partial": false,
+      "metrics": {
+        "views": 1191119,
+        "reach": 533961,
+        "interactions": 14725,
+        "comments": 135,
+        "profile_button_taps": 0,
+        "profile_clicks": 4443,
+        "engagement": 2.7576920411790375
+      },
+      "counts": {
+        "feed": 5,
+        "post": 3,
+        "reel": 2
+      },
+      "storiesCaptured": 0,
+      "highlights": [
+        {
+          "type": "post",
+          "date": "2026-09-23",
+          "title": "Na Semana Nacional de Trânsito, o nosso foco é garantir que você e sua família cheguem ao destino com total segurança. E isso começa muito a",
+          "url": "https://www.instagram.com/p/DdpUnl9n-tT/",
+          "views": 24901,
+          "reach": 12213,
+          "interactions": 133
+        },
+        {
+          "type": "post",
+          "date": "2026-09-26",
+          "title": "A segurança da sua viagem começa com quem entende do assunto: o seu mecânico de confiança! 🛠️👨‍🔧​ É ele quem identifica os sinais de desgast",
+          "url": "https://www.instagram.com/p/DdwFVynkV35/",
+          "views": 13285,
+          "reach": 6731,
+          "interactions": 66
+        },
+        {
+          "type": "post",
+          "date": "2026-09-21",
+          "title": "Trânsito seguro não acontece por acidente: a sua segurança começa com a prevenção!​ Faça a manutenção preventiva com o seu mecânico de confi",
+          "url": "https://www.instagram.com/p/DdkADlhn-HY/",
+          "views": 7166,
+          "reach": 3860,
+          "interactions": 23
+        },
+        {
+          "type": "reel",
+          "date": "2026-09-20",
+          "title": "Chegamos, São João de Meriti! 🚀 O Rio de Janeiro ganha mais uma loja incrível, e agora é a vez de acelerarmos juntos com mais uma unidade da",
+          "url": "https://www.instagram.com/reel/DdhC0eaxfgv/",
+          "views": 11030,
+          "reach": 8681,
+          "interactions": 216
+        },
+        {
+          "type": "reel",
+          "date": "2026-09-21",
+          "title": "🎬 Ultimate Drift | Nova Santa Rita – RS A penúltima etapa da Ultimate Drift, no Autódromo FuelTech, foi marcada por muita velocidade, emoção",
+          "url": "https://www.instagram.com/reel/DdkQmDxzPBW/",
+          "views": 4166,
+          "reach": 3386,
+          "interactions": 33
+        }
+      ]
     }
   },
   "stories": {
@@ -819,7 +889,8 @@
     }
   },
   "polls": [
-    "2026-12-15T16:01:54-03:00"
+    "2026-12-15T16:01:54-03:00",
+    "2026-12-15T18:33:10-03:00"
   ],
   "probes": {
     "2026-09-27": {
@@ -979,12 +1050,12 @@
         "NON_FOLLOWER": 1055
       },
       "views": {
-        "POST": 1773,
-        "STORY": 102834,
-        "CAROUSEL_CONTAINER": 55338,
-        "AD": 99676,
         "REEL": 36851,
-        "CAROUSEL_ITEM": 284
+        "AD": 99676,
+        "CAROUSEL_ITEM": 284,
+        "CAROUSEL_CONTAINER": 55338,
+        "STORY": 102834,
+        "POST": 1773
       },
       "profile_links_taps": {}
     },
@@ -994,17 +1065,32 @@
         "NON_FOLLOWER": 279
       },
       "views": {
-        "REEL": 10979,
-        "CAROUSEL_ITEM": 102,
         "CAROUSEL_CONTAINER": 30974,
+        "REEL": 10984,
         "STORY": 205714,
         "AD": 72688,
-        "POST": 549
+        "POST": 549,
+        "CAROUSEL_ITEM": 102
+      },
+      "profile_links_taps": {}
+    },
+    "2026-09-20": {
+      "follows_and_unfollows": {
+        "FOLLOWER": 4050,
+        "NON_FOLLOWER": 798
+      },
+      "views": {
+        "DEFAULT_DO_NOT_USE": 4,
+        "POST": 2254,
+        "STORY": 130337,
+        "CAROUSEL_CONTAINER": 49743,
+        "AD": 845631,
+        "REEL": 163150
       },
       "profile_links_taps": {}
     }
   },
   "account": "17841406165492228",
-  "followers": 336075,
-  "updatedAt": "2026-12-15T16:01:54-03:00"
+  "followers": 336105,
+  "updatedAt": "2026-12-15T18:33:10-03:00"
 }

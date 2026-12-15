@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoZone Brasil | Dashboard de Redes Sociais</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#111;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:25px 20px 42px}.container{max-width:1120px;margin:auto}header{border-bottom:3px solid #111;padding-bottom:14px}h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}p{margin:0}small,.muted{color:#555;font-size:12px}.subtitle{margin-top:5px;color:#555}.filters{display:flex;gap:12px 22px;flex-wrap:wrap;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:6px;padding:12px 15px;margin:16px 0}.filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.label{font-size:11px;font-weight:800;text-transform:uppercase;margin-right:4px;color:#555}button{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid #ccc;border-radius:4px;padding:6px 12px;background:#fff;color:#111;cursor:pointer}button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}button:focus-visible,a:focus-visible{outline:2px solid #555;outline-offset:3px}.status{border-left:3px solid #111;background:#f7f7f7;padding:9px 12px;font-size:12px;color:#333}.section-title{font-size:13px;text-transform:uppercase;font-weight:800;margin:24px 0 10px;padding-bottom:6px;border-bottom:1.5px solid #111}.kpis,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.card{border:1px solid #dedede;border-radius:6px;padding:12px;min-width:0}.card h3{font-size:13px;margin:0 0 5px}.val{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0}.delta{font-weight:700;font-size:12px}.highlight{background:#f7f7f7}.highlight h3{overflow-wrap:anywhere}.layout{display:grid;grid-template-columns:2fr 1fr;gap:12px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}th{background:#111;color:white;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid #ddd}tr:nth-child(even) td{background:#f7f7f7}tr[aria-current=true] td{font-weight:800}.chart{display:grid;gap:6px;margin:12px 0 16px}.bar{display:grid;grid-template-columns:95px 1fr 76px;gap:10px;align-items:center;font-size:12px}.track{background:#f5f5f5;height:9px}.fill{height:100%;background:#777}.bar[aria-current=true] .fill{background:#111}.bar strong{text-align:right}.note{margin:7px 0}.empty{color:#555;background:#fafafa;padding:12px;border:1px dashed #d5d5d5;border-radius:6px}ul{padding-left:18px;margin:7px 0 0}li+li{margin-top:5px}a{color:#111;text-underline-offset:3px}footer{margin-top:26px;padding-top:10px;border-top:1px solid #ddd;color:#555;font-size:12px}@media(max-width:650px){body{padding:17px 12px}.layout{grid-template-columns:1fr}.kpis,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.val{font-size:23px}}@media(max-width:350px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="container">
+<header><h1>AutoZone Brasil | Redes Sociais</h1><p class="subtitle">Instagram · Dashboard semanal</p></header>
+<div class="filters"><div class="filter" id="sources"></div><div class="filter" id="periods"></div><div class="filter" id="weeks"></div></div>
+<p class="status" id="status" role="status"></p>
+<noscript>Ative o JavaScript para navegar pelas semanas e carregar os dados.</noscript>
+<div id="dashboard"></div>
+<footer>AutoZone Brasil · <a href="https://relatorio-autozone-p4-semana3.netlify.app/" target="_blank" rel="noopener">Relatório P4 Semana 3</a></footer>
+</main>
+<script id="live-data" type="application/json">{"weeks":[{"start":"2026-09-27","end":"2026-10-03","period":"API Meta","label":"27/09/26","source":"Instagram Insights","partial":false,"metrics":{"views":582673,"reach":278028,"interactions":8571,"comments":184,"profile_button_taps":0,"profile_clicks":3190,"engagement":3.082783029047434},"counts":{"feed":5,"post":3,"reel":2},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-09-30","title":"O ponto de encontro dos apaixonados por carros já tem data e local marcados! Arrasta pro lado e confira a programação completa. ​🚗 ​ Já marc","url":"https://www.instagram.com/p/Dd7YP4_n3yW/","views":93325,"reach":46054,"interactions":3068},{"type":"post","date":"2026-10-01","title":"Não ignore os sinais. Amortecedores desgastados não apenas comprometem o conforto, mas também a sua segurança na estrada.​ ​ Passe na AutoZo","url":"https://www.instagram.com/p/Dd95gMXHzBn/","views":11512,"reach":6258,"interactions":63},{"type":"post","date":"2026-09-27","title":"Antes de pegar a estrada, existe alguém garantindo que tudo funcione perfeitamente. Arraste para o lado e veja como o mecânico cuida da sua ","url":"https://www.instagram.com/p/Ddyj2IKEXw5/","views":10569,"reach":5233,"interactions":49},{"type":"reel","date":"2026-10-02","title":"Estamos contratando! Tem vaga disponível nas lojas AutoZone em SP, MG, PR, SC, RS, RJ e GO, para os cargos de representante, vendedor, anali","url":"https://www.instagram.com/reel/DeAJBAxT6uh/","views":11243,"reach":8066,"interactions":229},{"type":"reel","date":"2026-09-27","title":"🚗💨 ALÔ, PALHOÇA! Acelera que a AutoZone chegou com tudo! 🏁 Mais uma loja novinha inaugurando na região de Santa Catarina! 🎉 Já somos mais de","url":"https://www.instagram.com/reel/DdyzKSwR4k_/","views":9856,"reach":7744,"interactions":146}]},{"start":"2026-10-04","end":"2026-10-10","period":"API Meta","label":"04/10/26","source":"Instagram Insights","partial":false,"metrics":{"views":630975,"reach":342435,"interactions":5036,"comments":120,"profile_button_taps":0,"profile_clicks":2869,"engagement":1.4706440638369325},"counts":{"feed":6,"post":6,"reel":0},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-10-07","title":"Quer deixar o seu carro brilhando como novo? 🚗✨ Siga esse passo a passo simples para uma lavagem perfeita: ​ 1️⃣ Enxágue inicial: Tire toda ","url":"https://www.instagram.com/p/DeNaXLhH5Mq/","views":19476,"reach":11018,"interactions":82},{"type":"post","date":"2026-10-06","title":"Motor acelerando sem ganhar velocidade proporcional, pedal mudando de altura pra engatar ou cheiro de queimado ao subir ladeira são sinais d","url":"https://www.instagram.com/p/DeK638hn8U-/","views":18936,"reach":8942,"interactions":90},{"type":"post","date":"2026-10-09","title":"Seu carro merece o melhor, e seu bolso também! 💙🚗​ Manter a manutenção em dia não precisa pesar no orçamento. Na AutoZone, você encontra tud","url":"https://www.instagram.com/p/DeR7In1modt/","views":10945,"reach":5493,"interactions":68}]},{"start":"2026-10-11","end":"2026-10-17","period":"API Meta","label":"11/10/26","source":"Instagram Insights","partial":false,"metrics":{"views":852941,"reach":438282,"interactions":5974,"comments":110,"profile_button_taps":0,"profile_clicks":3736,"engagement":1.3630493609137495},"counts":{"feed":4,"post":3,"reel":1},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-10-14","title":"Muita gente só lembra do sistema de arrefecimento quando o ponteiro de temperatura sobe, e a essa altura o motor já está sofrendo. O líquido","url":"https://www.instagram.com/p/DeeqKVqEWzh/","views":23064,"reach":12398,"interactions":144},{"type":"post","date":"2026-10-13","title":"Dias 17 e 18/10 tem a final do Ultimate Drift, com o ritmo mais insano de toda a temporada e a nossa torcida está com o joaobarion! 🚗💨​ A ba","url":"https://www.instagram.com/p/DecuHTyn-he/","views":11000,"reach":6024,"interactions":124},{"type":"post","date":"2026-10-12","title":"Feliz Dia das Crianças! 🎈 Que o amor por carro continue passando de geração em geração e rendendo boas histórias.​ Encaminha esse post pra a","url":"https://www.instagram.com/p/DeZgX1VlJcA/","views":6571,"reach":3334,"interactions":23},{"type":"reel","date":"2026-10-17","title":"Acelere para a mais nova parada obrigatória dos apaixonados por carros em Guarapuava! 🚗💨 A AutoZone acaba de abrir as portas na cidade com t","url":"https://www.instagram.com/reel/DenDrMyzcWa/","views":7965,"reach":6264,"interactions":203}]},{"start":"2026-10-18","end":"2026-10-24","period":"API Meta","label":"18/10/26","source":"Instagram Insights","partial":false,"metrics":{"views":837876,"reach":443547,"interactions":7043,"comments":179,"profile_button_taps":0,"profile_clicks":3748,"engagement":1.5878813293743392},"counts":{"feed":6,"post":4,"reel":2},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-10-20","title":"Quer mostrar sua máquina por aqui?​ Tire uma foto do seu carro na AutoZone e marque autozonebrasil no conteúdo.​ Quem sabe o próximo carro d","url":"https://www.instagram.com/p/DeuRGhcHARz/","views":30642,"reach":13580,"interactions":763},{"type":"post","date":"2026-10-23","title":"Quando a pastilha passa do ponto, ela começa a danificar o disco, e o que era uma troca simples vira uma conta bem maior.​ Manutenção preven","url":"https://www.instagram.com/p/De2jJaEDiTU/","views":17776,"reach":9177,"interactions":91},{"type":"post","date":"2026-10-21","title":"Sua palheta dá sinais quando está na hora de trocar.​ Se a visibilidade já não é a mesma, vale ficar de olho. Lembre-se: na AutoZone, a troc","url":"https://www.instagram.com/p/DexD3giEQ-f/","views":15534,"reach":8761,"interactions":85},{"type":"reel","date":"2026-10-18","title":"🏁ADRENALINA NO MÁXIMO EM CASCAVEL🏁 Que fim de semana foi esse! Tivemos uma etapa dupla eletrizante do Campeonato STR, e quem acompanhou viu ","url":"https://www.instagram.com/reel/DepX2iwzXaP/","views":5634,"reach":4340,"interactions":118},{"type":"reel","date":"2026-10-19","title":"A grande final chegou e Piracicaba foi palco de um fim de semana cheio de adrenalina, velocidade e emoção! Depois de tantas etapas, chegou o","url":"https://www.instagram.com/reel/DerkJTix29g/","views":4222,"reach":3538,"interactions":147}]},{"start":"2026-10-25","end":"2026-10-31","period":"API Meta","label":"25/10/26","source":"Instagram Insights","partial":false,"metrics":{"views":811118,"reach":477495,"interactions":6300,"comments":117,"profile_button_taps":0,"profile_clicks":3587,"engagement":1.3193855433041184},"counts":{"feed":4,"post":3,"reel":1},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-10-26","title":"Você sabe quando é a hora certa de trocar o óleo do seu carro? Pela quilometragem ou pelo tempo?​ Vale o que vencer primeiro! O óleo perde a","url":"https://www.instagram.com/p/De-aFMBDdW5/","views":22594,"reach":11454,"interactions":105},{"type":"post","date":"2026-10-27","title":"Você sabia que não precisa comprometer o caixa da sua oficina na hora de comprar peças? 🛠️​ Com o programa Mecânico Amigo da AutoZone, o pag","url":"https://www.instagram.com/p/DfAiKI9nHVR/","views":22190,"reach":11675,"interactions":121},{"type":"post","date":"2026-10-31","title":"O seu carro está contando histórias de terror? ​ Seja aquele barulho assustador ou o motor a demorar para ligar, não deixe que o seu veículo","url":"https://www.instagram.com/p/DfKbeYZIUNA/","views":20157,"reach":10507,"interactions":454},{"type":"reel","date":"2026-10-26","title":"Curitiba, Xaxim, ganhou uma nova AutoZone! Neste sábado, celebramos a inauguração da nossa nova loja com um dia repleto de experiências para","url":"https://www.instagram.com/reel/De9BKPXBDqF/","views":5767,"reach":4714,"interactions":127}]},{"start":"2026-11-01","end":"2026-11-07","period":"API Meta","label":"01/11/26","source":"Instagram Insights","partial":false,"metrics":{"views":810235,"reach":451315,"interactions":4646,"comments":98,"profile_button_taps":0,"profile_clicks":4075,"engagement":1.0294362030953992},"counts":{"feed":4,"post":4,"reel":0},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-11-05","title":"Tentar adaptar uma peça com código parecido ou colocar um fluído com especificação diferente do manual pode parecer inofensivo na hora, mas ","url":"https://www.instagram.com/p/DfX7nzDnK5R/","views":22157,"reach":12893,"interactions":73},{"type":"post","date":"2026-11-07","title":"A AutoZone e Interlagos têm história: estivemos presentes no Festival Interlagos e acelerámos juntos na etapa da STR. ​ O seu veículo não pr","url":"https://www.instagram.com/p/DfceU7gnMDY/","views":21406,"reach":11315,"interactions":129},{"type":"post","date":"2026-11-03","title":"Veja como identificar se a lâmpada do farol precisa de ser trocada! 💡​ Fique atento aos sinais: ​ 1️⃣ Um dos faróis está apagado ou mais fra","url":"https://www.instagram.com/p/DfSJ17bDySn/","views":15702,"reach":7933,"interactions":71}]},{"start":"2026-11-08","end":"2026-11-14","period":"API Meta","label":"08/11/26","source":"Instagram Insights","partial":false,"metrics":{"views":1338389,"reach":772154,"interactions":8444,"comments":225,"profile_button_taps":0,"profile_clicks":4263,"engagement":1.0935642371858463},"counts":{"feed":6,"post":3,"reel":3},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-11-09","title":"A história do Brasil anda sobre rodas, e quem ama carro clássico tem sempre uma lembrança inesquecível guardada na memória! 🚗💨​ Para celebra","url":"https://www.instagram.com/p/DfiXq7VHPj4/","views":16941,"reach":11351,"interactions":368},{"type":"post","date":"2026-11-11","title":"Parada obrigatória no feed para uma decisão difícil: se você só pudesse colocar uma dessas máquinas na sua garagem, qual escolheria? Comente","url":"https://www.instagram.com/p/Dfnb0sZzcF7/","views":13432,"reach":9241,"interactions":137},{"type":"post","date":"2026-11-10","title":"A tecnologia avança, mas o compromisso com o seu carro continua o mesmo! 🚗🔧 ​ Carburador ou injeção, lâmpada halógena ou LED, chave física o","url":"https://www.instagram.com/p/Dfk1AUzHNOz/","views":11503,"reach":5884,"interactions":75},{"type":"reel","date":"2026-11-08","title":"Reconhecimento feito e pista liberada: o que o seu carro precisar para acelerar, a AutoZone tem! ​ Passe na AutoZone mais próxima antes de p","url":"https://www.instagram.com/reel/Dfe0HwLjUVm/","views":14378,"reach":10788,"interactions":301},{"type":"reel","date":"2026-11-08","title":"Uberlândia, que festa linda foi essa?! 🚗🔥 A inauguração da nossa segunda loja na cidade, dessa vez no Bairro de Jd. Patrícia, foi um verdade","url":"https://www.instagram.com/reel/DffBx6UzVzS/","views":6410,"reach":4924,"interactions":175},{"type":"reel","date":"2026-11-13","title":"Sexta-feira 13: o verdadeiro terror não é um fantasma, é a luz do painel acendendo no meio da noite! 😱🚗​ Mas calma, você não precisa ser a e","url":"https://www.instagram.com/reel/Dfsb432jfE_/","views":5392,"reach":4291,"interactions":93}]},{"start":"2026-11-15","end":"2026-11-21","period":"API Meta","label":"15/11/26","source":"Instagram Insights","partial":false,"metrics":{"views":541141,"reach":286029,"interactions":5468,"comments":116,"profile_button_taps":0,"profile_clicks":3086,"engagement":1.9116942687629577},"counts":{"feed":4,"post":3,"reel":1},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-11-18","title":"Rodar tranquilo começa antes mesmo de girar a chave. Deslize e veja um guia rápido do que observar para evitar desgastes desnecessários e im","url":"https://www.instagram.com/p/Df428KFnCkE/","views":16457,"reach":8793,"interactions":88},{"type":"post","date":"2026-11-19","title":"Preparamos um checklist rápido com 5 acessórios essenciais para ter sempre à mão durante a viagem. Do GPS com bateria garantida até aquele c","url":"https://www.instagram.com/p/Df7hlO_nCwX/","views":7110,"reach":3732,"interactions":36},{"type":"post","date":"2026-11-17","title":"Não deixe a revisão do carro para a última hora! ​ Faça o checklist rápido antes de pegar a estrada: ​ ✔️ Nível do óleo ​ ✔️ Freios ​ ✔️ Cal","url":"https://www.instagram.com/p/Df2iPriH-pw/","views":6767,"reach":3560,"interactions":20},{"type":"reel","date":"2026-11-15","title":"A inauguração da nossa primeira loja em Caxias do Sul foi simplesmente histórica! 🚀🔥 O encontro de carros foi um verdadeiro espetáculo, reun","url":"https://www.instagram.com/reel/DfxD3CezbpX/","views":7081,"reach":5983,"interactions":159}]},{"start":"2026-11-22","end":"2026-11-28","period":"API Meta","label":"22/11/26","source":"Instagram Insights","partial":false,"metrics":{"views":1054730,"reach":455719,"interactions":21280,"comments":650,"profile_button_taps":0,"profile_clicks":5290,"engagement":4.669544170859675},"counts":{"feed":6,"post":5,"reel":1},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-11-25","title":"A Black Friday AutoZone chegou com ofertas imbatíveis! ​ Desde chaves de fendas a kits completos, temos tudo o que precisa para a manutenção","url":"https://www.instagram.com/p/DgKzuO2nCv4/","views":18021,"reach":7650,"interactions":168},{"type":"post","date":"2026-11-24","title":"Vai pegar a estrada no fim de ano? 🚗💨 ​ Na Black Friday AutoZone, a regra é: Revisa que Economiza!​ Para você viajar sem dor de cabeça nas f","url":"https://www.instagram.com/p/DgIIdUDIA8h/","views":15786,"reach":7068,"interactions":131},{"type":"post","date":"2026-11-27","title":"Quer turbinar o som do carro gastando menos? A Black Friday AutoZone está com descontos pesados em produtos multimídia! Tem até 40% OFF em í","url":"https://www.instagram.com/p/DgQaB-cH9Zj/","views":14037,"reach":6148,"interactions":83},{"type":"reel","date":"2026-11-23","title":"Começou a Black Friday AutoZone: a manutenção do seu carro pelo menor valor do ano.​ Chegou a hora de revisar o carro sem pesar no bolso. Of","url":"https://www.instagram.com/reel/DgFcCgXmXmJ/","views":15666,"reach":11507,"interactions":421}]},{"start":"2026-11-29","end":"2026-12-05","period":"API Meta","label":"29/11/26","source":"Instagram Insights","partial":false,"metrics":{"views":472216,"reach":209914,"interactions":8885,"comments":100,"profile_button_taps":0,"profile_clicks":2906,"engagement":4.232685766552017},"counts":{"feed":7,"post":4,"reel":3},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-11-30","title":"Se liga nas máquinas que passaram pelas nossas lojas! 🚘💨 De clássico ao esportivo, o estacionamento da AutoZone sempre tem uma nave por aqui","url":"https://www.instagram.com/p/DgX3P2mlmm4/","views":32862,"reach":16610,"interactions":707},{"type":"post","date":"2026-12-03","title":"Atenção, apaixonados por carros! 🚗💨 A agenda de encontros na AutoZone está no ar! Marque aqui nos comentários quem não pode perder esse enco","url":"https://www.instagram.com/p/DgfZhQnFqDK/","views":29771,"reach":15557,"interactions":440},{"type":"post","date":"2026-12-02","title":"Vai pegar a estrada? A única preocupação da sua viagem deve ser escolher a playlist (e garantir o lugar do pet na janela) 🐶🚗☀️ Antes de viaj","url":"https://www.instagram.com/p/DgdoYien5EH/","views":8892,"reach":4307,"interactions":49},{"type":"reel","date":"2026-12-04","title":"IT’S TIIIIIME! 🧊🎄 Até o Papai Noel já passou na AutoZone e garantiu a bateria nova, e você, já preparou o carro para as festas de final de a","url":"https://www.instagram.com/reel/DgivTUDTHG2/","views":13518,"reach":10375,"interactions":143},{"type":"reel","date":"2026-11-30","title":"AutoShow Fest - Sambódromo de São Paulo Neste domingo, a AutoZone marcou presença no AutoShow Fest, no Sambódromo de São Paulo, em uma ação ","url":"https://www.instagram.com/reel/DgYULFjzssO/","views":6667,"reach":5322,"interactions":117},{"type":"reel","date":"2026-11-29","title":"ACABA HOJE! Último dia da Black Friday AutoZone! 🚨 Os menores preços do ano em ferramentas, peças, acessórios e multimídia. Corre pra AutoZo","url":"https://www.instagram.com/reel/DgU41bUj-f7/","views":5204,"reach":3996,"interactions":98}]},{"start":"2026-12-06","end":"2026-12-12","period":"API Meta","label":"06/12/26","source":"Instagram Insights","partial":false,"metrics":{"views":296756,"reach":102205,"interactions":3169,"comments":58,"profile_button_taps":0,"profile_clicks":2811,"engagement":3.100631084584903},"counts":{"feed":4,"post":3,"reel":1},"storiesCaptured":0,"highlights":[{"type":"post","date":"2026-12-10","title":"Atenção, apaixonados por carros! 🚗💨 A agenda de encontros na AutoZone está no ar! Marque aqui nos comentários quem não pode perder esse enco","url":"https://www.instagram.com/p/DgxcrGNnLoM/","views":26853,"reach":12480,"interactions":468},{"type":"post","date":"2026-12-11","title":"Na AutoZone, você garante o cuidado que o seu carro precisa sem pagar nada pela mão de obra em serviços essenciais. Arraste para o lado e co","url":"https://www.instagram.com/p/Dgz_kT3HBqj/","views":6012,"reach":2525,"interactions":40},{"type":"post","date":"2026-12-09","title":"Faróis em dia, carro revisado e família segura: é assim que se garante um caminho tranquilo. Passe na AutoZone mais próxima antes de viajar ","url":"https://www.instagram.com/p/DgvD6BYll0n/","views":4550,"reach":1993,"interactions":22},{"type":"reel","date":"2026-12-08","title":"Antes de viajar, fique atento aos sinais que o seu carro dá: 🔴 Freios ou Óleo do Motor: Sinal vermelho exige parada imediata. Segurança em p","url":"https://www.instagram.com/reel/Dgs6uJXkgkB/","views":6575,"reach":4891,"interactions":34}]},{"start":"2026-12-13","end":"2026-12-14","period":"API Meta","label":"13/12/26","source":"Instagram Insights","partial":true,"metrics":{"views":321006,"reach":216005,"interactions":1694,"comments":32,"profile_button_taps":0,"profile_clicks":929,"engagement":0.7842411055299645,"followers":336075},"counts":{"feed":3,"post":1,"reel":2},"storiesCaptured":3,"highlights":[{"type":"post","date":"2026-12-14","title":"Dá uma olhada nas máquinas que passaram por aqui e roubaram a cena no nosso estacionamento! Quer ver a sua máquina brilhando por aqui também","url":"https://www.instagram.com/p/Dg7-xaZn8YC/","views":28370,"reach":14082,"interactions":483},{"type":"reel","date":"2026-12-13","title":"🚗🔥 A inauguração da AutoZone de Petrópolis foi um sucesso absoluto! Que encontro de carros inesquecível, com a presença ilustre do público d","url":"https://www.instagram.com/reel/Dg5JhOKTZlv/","views":4118,"reach":3063,"interactions":198},{"type":"reel","date":"2026-12-14","title":"🏁🔥 Velocidade, adrenalina e muita emoção para fechar o ano! O último grande encontro da temporada reuniu Ultimate Drift e Stock Car no Autód","url":"https://www.instagram.com/reel/Dg8Xo0UBC9k/","views":3132,"reach":2444,"interactions":76},{"type":"story","date":"2026-12-14","title":"Story · 14/12 às 18h17","views":2581,"reach":2226,"interactions":3,"story_clicks":0},{"type":"story","date":"2026-12-14","title":"Story · 14/12 às 18h18","views":2285,"reach":2025,"interactions":0,"story_clicks":0},{"type":"story","date":"2026-12-14","title":"Story · 14/12 às 18h18","views":2187,"reach":1951,"interactions":3,"story_clicks":45}],"collectionWarning":"Fechamento sujeito a atraso da Meta"}],"updatedAt":"2026-12-15T16:01:54-03:00"}</script>
+<script>
+'use strict';
+const seed=[
+  {start:'2026-11-18',end:'2026-11-24',period:'P4',label:'Sem. 1',source:'P4 publicado',metrics:{new_followers:2209,views:191416,interactions:4034,engagement:1.22,profile_clicks:3500},counts:{feed:5}},
+  {start:'2026-11-25',end:'2026-12-01',period:'P4',label:'Sem. 2',source:'P4 publicado',metrics:{new_followers:4112,views:448337,interactions:17285,engagement:5.17,profile_clicks:4900},counts:{feed:8,stories:54}},
+  {start:'2026-12-02',end:'2026-12-10',period:'P4',label:'Sem. 3',source:'P4 publicado',metrics:{new_followers:768,views:199956,reach:32900,interactions:3751,engagement:1.12,comments:56,profile_clicks:3600},counts:{feed:8,stories:23},
+   reported:{new_followers:'−81,32%',views:'−55,40%',reach:'−49,07%',interactions:'−78,30%',engagement:'−4,05 p.p.',comments:'−89,35%',profile_clicks:'−26,53%'},
+   analysis:'O relatório registra a volta ao ritmo pós-Black Friday, com recuo em visualizações e interações. O feed manteve oito publicações e a AutoZone reduziu o volume de Stories de 54 para 23.',
+   actions:['Usar os encontros de carros para estimular comentários e testar perguntas sobre a próxima cidade.','Testar uma sequência de Stories que apresenta a novidade da loja e termina com um link direto.','Testar um Reel para apresentar o tema Férias Zero Stress e um carrossel com um checklist para salvar.'],
+   highlights:[
+    {type:'post',title:'Encontro de carros',date:'2026-12-03',views:27312,reach:14167,interactions:412},
+    {type:'reel',title:'Até o Papai Noel já passou na AutoZone',views:12877,reach:9929,interactions:139},
+    {type:'reel',title:'Sinais do carro antes da viagem',views:5855,reach:4532,interactions:30,url:'https://instagram.com/reel/Dgs6uJXkgkB/'},
+    {type:'story',title:'Alerta de chuvas intensas',date:'2026-12-07',views:4351,reach:3815},
+    {type:'story',title:'Passe na AutoZone e prepare seu carro',date:'2026-12-07',views:3865,story_clicks:123}]}
+];
+const payload=JSON.parse(document.querySelector('#live-data').textContent);
+const fiscalStart = '2026-09-06';
+const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Sao_Paulo'}).format(new Date());
+let source = 'Fiscal FY2027';
+let period;
+let selected;
+const metricLabels={new_followers:'Novos seguidores',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Alcance',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do perfil',organic_views:'Visualizações orgânicas',paid_views:'Visualizações de anúncios'};
+const countLabels={feed:'Publicações no feed',post:'Posts (sem Reels)',reel:'Reels',stories:'Stories'};
+const int=new Intl.NumberFormat('pt-BR');
+const decimal=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
+const esc=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const number=(n,key)=>!Number.isFinite(n)?'—':key==='engagement'?decimal.format(n)+'%':int.format(n);
+const date=(value)=>value?value.slice(8,10)+'/'+value.slice(5,7):'';
+const range=row=>date(row.start)+' a '+date(row.end)+'/'+row.end.slice(0,4);
+const increment=(iso,days)=>new Date(Date.parse(iso+'T00:00:00Z')+days*86400000).toISOString().slice(0,10);
+const yesterday = increment(today, -1);
+const fiscalWeeks = Array.from({length:52}, (_, index) => {
+  const start = increment(fiscalStart, index * 7);
+  const fiscalEnd = increment(start, 6);
+  const end = start > yesterday ? null : (yesterday < fiscalEnd ? yesterday : fiscalEnd);
+  return {period:'P'+(Math.floor(index / 4)+1), label:'Sem. '+(index % 4+1),
+    start, fiscalEnd, end, partial:end !== fiscalEnd, metrics:{}, counts:{}, source:'API Meta'};
+});
+const activeWeek = fiscalWeeks.find(row => row.start <= today && today <= row.fiscalEnd);
+const dataFor = week => {
+  const match = week.end && payload.weeks?.find(row => row.start === week.start && row.end === week.end);
+  return {...week, ...match, available:Boolean(match), period:week.period, label:week.label,
+    source:week.source, partial:week.partial || Boolean(match?.partial)};
+};
+period = activeWeek?.period ?? (today < fiscalStart ? 'P1' : 'P13');
+selected = activeWeek?.start;
+const duration=row=>(Date.parse(row.end)-Date.parse(row.start))/86400000+1;
+const delta=(current,previous,key)=>{
+  if(!Number.isFinite(current)||!Number.isFinite(previous))return 'Sem base comparável';
+  if(key==='engagement'){
+    const points=current-previous;
+    return (points>0?'+':'')+decimal.format(points)+' p.p.';
+  }
+  if(current===previous)return 'Estável';
+  if(previous===0)return 'Δ '+(current>0?'+':'')+int.format(current)+' · base zero';
+  const change=(current/previous-1)*100;
+  return (change>0?'+':'')+decimal.format(change)+'%';
+};
+function buttons(id,label,items,active,onClick){
+  const container=document.getElementById(id);
+  container.replaceChildren();
+  const title=document.createElement('span');
+  title.className='label';
+  title.textContent=label;
+  container.append(title);
+  for(const {value,text} of items){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=text;
+    button.setAttribute('aria-pressed',String(value===active));
+    button.addEventListener('click',()=>{onClick(value);render(id);});
+    container.append(button);
+  }
+}
+function card(label,value,key,prev,comparable,approximate=false,reported){
+  const change=reported?reported+' no P4':comparable?delta(value,prev,key):'Sem base comparável';
+  return '<article class="card"><h3>'+esc(label)+'</h3><div class="val">'+(approximate?'≈ ':'')+
+    number(value,key)+'</div><p class="delta">'+change+'</p></article>';
+}
+function compare(row,prev){
+  if(!prev)return false;
+  return row.source===prev.source&&duration(row)===duration(prev)&&increment(prev.end,1)===row.start&&
+    !row.partial&&!prev.partial;
+}
+function contentCard(item,type){
+  let url='';
+  try{
+    const link=new URL(item.url);
+    if(link.protocol==='https:'&&['instagram.com','www.instagram.com'].includes(link.hostname))url=link.href;
+  }catch{}
+  const stats=[['views','Visualizações'],['reach','Alcance'],['interactions','Interações'],['story_clicks','Cliques no sticker']]
+    .filter(([key])=>Number.isFinite(item[key]))
+    .map(([key,label])=>esc(label)+' <strong>'+number(item[key],key)+'</strong>').join(' · ');
+  return '<article class="card highlight"><small>'+type+(item.date?' · '+date(item.date):'')+'</small><h3>'+
+    esc(item.title)+'</h3><p>'+ (stats||'Insights individuais indisponíveis')+'</p>'+
+    (url?'<a target="_blank" rel="noopener" href="'+esc(url)+'">Ver no Instagram</a>':'')+'</article>';
+}
+function highlights(row){
+  const groups=[['post','Posts'],['reel','Reels'],['story','Stories']];
+  return groups.map(([key,label])=>{
+    const items=(row.highlights||[]).filter(item=>item.type===key);
+    return '<h3>'+label+'</h3>'+(items.length?'<div class="cards">'+items.map(item=>contentCard(item,label)).join('')+'</div>':
+    '<p class="empty">Sem destaques disponíveis.</p>');
+  }).join('');
+}
+function history(rows,row){
+  const keys=['new_followers','views','reach','interactions','engagement','comments','profile_clicks'];
+  const top=Math.max(1,...rows.map(item=>item.metrics.views||0));
+  return '<div class="chart" aria-label="Visualizações por semana">'+rows.map(item=>
+    '<div class="bar" aria-current="'+(item===row)+'"><span>'+esc(item.label)+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+
+    Math.max(0,(item.metrics.views||0)/top*100)+'%"></div></div><strong>'+number(item.metrics.views)+'</strong></div>').join('')+
+    '</div><div class="scroll"><table><thead><tr><th scope="col">Semana</th><th scope="col">Período</th>'+
+    keys.map(key=>'<th scope="col">'+metricLabels[key]+'</th>').join('')+'<th scope="col">Feed</th></tr></thead><tbody>'+
+    rows.map(item=>'<tr aria-current="'+(item===row)+'"><td>'+esc(item.label)+'</td><td>'+range(item.end?item:{...item,end:item.fiscalEnd})+'</td>'+
+    keys.map(key=>'<td>'+(item.source==='P4 publicado'&&item.label==='Sem. 3'&&key==='reach'?'≈ ':'')+
+    number(item.metrics[key],key)+'</td>').join('')+'<td>'+number(item.counts?.feed)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function analysis(row,prev,comparable){
+  if(row.analysis)return esc(row.analysis);
+  const items=['views','interactions','profile_clicks'].filter(key=>
+    Number.isFinite(row.metrics[key])&&Number.isFinite(prev?.metrics[key])&&prev.metrics[key]>0);
+  if(comparable&&items.length)return items.map(key=>metricLabels[key]+' '+delta(row.metrics[key],prev.metrics[key],key)).join(' · ')+'.';
+  return 'O painel calcula variações quando há duas semanas completas e consecutivas da mesma fonte.';
+}
+// O coletor deve consultar start/end inclusivos e inserir os resultados em #live-data.
+function render(focusGroup){
+  const historical = source === 'Histórico P4';
+  const periods = historical ? ['P4'] : Array.from({length:13}, (_, index) => 'P'+(index+1));
+  const rows = historical ? seed : fiscalWeeks.filter(week => week.period === period).map(dataFor);
+  const row = rows.find(item => item.start === selected) || (historical ? rows.at(-1) : rows[0]);
+  selected = row.start;
+  const previous = rows[rows.indexOf(row)-1];
+  const comparable = Boolean(row.end && previous?.end && (historical || (row.available && previous.available)) && compare(row,previous));
+  buttons('sources','Dados',['Fiscal FY2027','Histórico P4'].map(value=>({value,text:value})),source,value=>{
+    source=value;
+    period=value==='Histórico P4'?'P4':(activeWeek?.period ?? (today < fiscalStart ? 'P1' : 'P13'));
+    selected=value==='Histórico P4'?null:activeWeek?.start;
+  });
+  buttons('periods','Período',periods.map(value=>({value,text:value})),period,value=>{period=value;selected=null;});
+  buttons('weeks','Semana',rows.map(item=>({value:item.start,text:item.label})),selected,value=>{selected=value;});
+  if(focusGroup)document.querySelector('#'+focusGroup+' [aria-pressed=true]')?.focus();
+  const status = historical ? range(row)+' · P4 publicado' :
+    row.end ? range(row)+(row.partial?' · Parcial até ontem':' · Semana fechada')+
+      (row.available?' · API Meta':' · Coleta da API pendente') :
+      range({...row,end:row.fiscalEnd})+' · '+(row.start===today?'Semana iniciada hoje. Dados a partir de amanhã.':'Semana futura');
+  document.querySelector('#status').textContent = status+(row.collectionWarning?' · '+row.collectionWarning:'');
+  const target=document.querySelector('#dashboard');
+  if(!historical && !row.available){
+    target.innerHTML='<h2 class="section-title">Métricas da semana</h2><p class="empty">'+
+      (row.end?'Aguardando dados da API para as datas exibidas.':'Ainda não há dias encerrados nesta semana.')+'</p>'+
+      '<h2 class="section-title">Histórico do período</h2>'+history(rows,row);
+    return;
+  }
+  const kpis=Object.entries(metricLabels).slice(0,!historical?10:8);
+  const notes=historical&&row.label==='Sem. 3'?'O relatório P4 Semana 3 cobre nove dias. As variações marcadas “no P4” são as do relatório original e comparam janelas de duração diferente. O alcance foi publicado arredondado em 32,9 mil.':
+    historical?'Valores históricos conforme publicados no relatório P4.':
+    'Engajamento = interações ÷ alcance × 100. A base de seguidores usa a última captura da semana. O painel exibe — para dados indisponíveis.'+
+    (Number.isFinite(row.metrics.profile_button_taps)?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':'');
+  const next=row.actions||[
+    ...(Number.isFinite(row.metrics.profile_clicks)?['Acompanhar toques no link do perfil junto com visitas ao site usando UTMs.']:['Validar a disponibilidade de toques no link do perfil na Meta.']),
+    ...(Number.isFinite(row.counts?.stories)?['Comparar alcance dos Stories capturados e avaliar a posição do link nas sequências.']:['Conferir cobertura da coleta de Stories antes de comparar o volume semanal.']),
+    'Cruzar as mudanças dos indicadores com o calendário de conteúdo e campanhas.'];
+  target.innerHTML='<h2 class="section-title">Métricas da semana</h2><div class="kpis">'+
+    kpis.map(([key,label])=>card(label,row.metrics[key],key,previous?.metrics[key],comparable,key==='reach'&&row.source==='P4 publicado'&&row.label==='Sem. 3',row.reported?.[key])).join('')+
+    '</div><p class="muted note">'+notes+'</p>'+
+    '<h2 class="section-title">Análise</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>'+
+    '<h2 class="section-title">Volume de publicações</h2><div class="cards">'+Object.entries(countLabels).map(([key,label])=>
+      card(label,row.counts?.[key],key,previous?.counts?.[key],comparable)).join('')+'</div>'+
+    (row.storiesCaptured!=null?'<p class="muted note">Stories capturados na semana: '+number(row.storiesCaptured)+
+      '. A contagem no KPI exige cobertura regular durante toda a semana.</p>':'')+
+    '<h2 class="section-title">Destaques</h2>'+
+    (!historical?'<p class="muted note">Conteúdos publicados na semana. Seleção por visualizações e, em Stories, também por cliques no sticker quando retornados. Métricas acumuladas até a captura.</p>':'')+
+    highlights(row)+'<h2 class="section-title">Histórico</h2>'+history(rows,row)+
+    '<h2 class="section-title">Próximos passos</h2><div class="card highlight"><ul>'+next.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>';
+}
+render();
+</script>
+</body>
+</html>

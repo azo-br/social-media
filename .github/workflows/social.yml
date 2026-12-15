@@ -1,0 +1,43 @@
+name: AutoZone Social
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */4 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autozone-social-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Coletar Insights e gerar HTML
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_IG_ACCOUNT_ID: ${{ vars.META_IG_ACCOUNT_ID }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
+          META_NEW_FOLLOWERS_BUCKET: ${{ vars.META_NEW_FOLLOWERS_BUCKET }}
+          META_PROFILE_LINK_BUCKET: ${{ vars.META_PROFILE_LINK_BUCKET }}
+          META_CONFIRM_VIEWS_SPLIT: ${{ vars.META_CONFIRM_VIEWS_SPLIT }}
+        run: python3 collect.py
+
+      - name: Salvar histórico e dashboard
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add state/archive.json index.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Atualiza histórico de redes sociais'
+            git pull --rebase
+            git push
+          fi

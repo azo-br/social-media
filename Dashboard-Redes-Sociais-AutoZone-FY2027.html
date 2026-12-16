@@ -6,6 +6,7 @@
 <title>AutoZone Brasil | Dashboard de Redes Sociais</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:white;color:#111;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:25px 20px 42px}.container{max-width:1120px;margin:auto}header{border-bottom:3px solid #111;padding-bottom:14px}h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}p{margin:0}small,.muted{color:#555;font-size:12px}.subtitle{margin-top:5px;color:#555}.filters{display:flex;gap:12px 22px;flex-wrap:wrap;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:6px;padding:12px 15px;margin:16px 0}.filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.label{font-size:11px;font-weight:800;text-transform:uppercase;margin-right:4px;color:#555}button{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid #ccc;border-radius:4px;padding:6px 12px;background:#fff;color:#111;cursor:pointer}button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}button:focus-visible,a:focus-visible{outline:2px solid #555;outline-offset:3px}.status{border-left:3px solid #111;background:#f7f7f7;padding:9px 12px;font-size:12px;color:#333}.section-title{font-size:13px;text-transform:uppercase;font-weight:800;margin:24px 0 10px;padding-bottom:6px;border-bottom:1.5px solid #111}.kpis,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.card{border:1px solid #dedede;border-radius:6px;padding:12px;min-width:0}.card h3{font-size:13px;margin:0 0 5px}.val{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0}.delta{font-weight:700;font-size:12px}.highlight{background:#f7f7f7}.highlight h3{overflow-wrap:anywhere}.layout{display:grid;grid-template-columns:2fr 1fr;gap:12px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}th{background:#111;color:white;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid #ddd}tr:nth-child(even) td{background:#f7f7f7}tr[aria-current=true] td{font-weight:800}.chart{display:grid;gap:6px;margin:12px 0 16px}.bar{display:grid;grid-template-columns:95px 1fr 76px;gap:10px;align-items:center;font-size:12px}.track{background:#f5f5f5;height:9px}.fill{height:100%;background:#777}.bar[aria-current=true] .fill{background:#111}.bar strong{text-align:right}.note{margin:7px 0}.empty{color:#555;background:#fafafa;padding:12px;border:1px dashed #d5d5d5;border-radius:6px}ul{padding-left:18px;margin:7px 0 0}li+li{margin-top:5px}a{color:#111;text-underline-offset:3px}footer{margin-top:26px;padding-top:10px;border-top:1px solid #ddd;color:#555;font-size:12px}@media(max-width:650px){body{padding:17px 12px}.layout{grid-template-columns:1fr}.kpis,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.val{font-size:23px}}@media(max-width:350px){.cards{grid-template-columns:1fr}}
+button:disabled{background:#f7f7f7;color:#767676;border-color:#d6d6d6;border-style:dashed;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -35,7 +36,7 @@ const seed=[
     {type:'story',title:'Passe na AutoZone e prepare seu carro',date:'2026-12-07',views:3865,story_clicks:123}]}
 ];
 const payload=JSON.parse(document.querySelector('#live-data').textContent);
-const fiscalStart = '2026-09-06';
+const fiscalStart = '2026-08-30';
 const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Sao_Paulo'}).format(new Date());
 let source = 'Fiscal FY2027';
 let period;
@@ -84,11 +85,16 @@ function buttons(id,label,items,active,onClick){
   title.className='label';
   title.textContent=label;
   container.append(title);
-  for(const {value,text} of items){
+  for(const {value,text,opensOn} of items){
     const button=document.createElement('button');
     button.type='button';
     button.textContent=text;
-    button.setAttribute('aria-pressed',String(value===active));
+    button.disabled=Boolean(opensOn && opensOn>today);
+    if(button.disabled){
+      button.title='Disponível a partir de '+date(opensOn)+'/'+opensOn.slice(0,4);
+      button.setAttribute('aria-label',text+' · '+button.title);
+    }
+    button.setAttribute('aria-pressed',String(!button.disabled && value===active));
     button.addEventListener('click',()=>{onClick(value);render(id);});
     container.append(button);
   }
@@ -146,7 +152,9 @@ function analysis(row,prev,comparable){
 // O coletor deve consultar start/end inclusivos e inserir os resultados em #live-data.
 function render(focusGroup){
   const historical = source === 'Histórico P4';
-  const periods = historical ? ['P4'] : Array.from({length:13}, (_, index) => 'P'+(index+1));
+  const periods = historical ? [{value:'P4',text:'P4'}] : fiscalWeeks
+    .filter((_, index) => index % 4 === 0)
+    .map(({period:value,start:opensOn}) => ({value,text:value,opensOn}));
   const rows = historical ? seed : fiscalWeeks.filter(week => week.period === period).map(dataFor);
   const row = rows.find(item => item.start === selected) || (historical ? rows.at(-1) : rows[0]);
   selected = row.start;
@@ -157,8 +165,8 @@ function render(focusGroup){
     period=value==='Histórico P4'?'P4':(activeWeek?.period ?? (today < fiscalStart ? 'P1' : 'P13'));
     selected=value==='Histórico P4'?null:activeWeek?.start;
   });
-  buttons('periods','Período',periods.map(value=>({value,text:value})),period,value=>{period=value;selected=null;});
-  buttons('weeks','Semana',rows.map(item=>({value:item.start,text:item.label})),selected,value=>{selected=value;});
+  buttons('periods','Período',periods,period,value=>{period=value;selected=null;});
+  buttons('weeks','Semana',rows.map(item=>({value:item.start,text:item.label,opensOn:historical?null:item.start})),selected,value=>{selected=value;});
   if(focusGroup)document.querySelector('#'+focusGroup+' [aria-pressed=true]')?.focus();
   const status = historical ? range(row)+' · P4 publicado' :
     row.end ? range(row)+(row.partial?' · Parcial até ontem':' · Semana fechada')+

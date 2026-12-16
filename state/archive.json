@@ -674,17 +674,17 @@
           "date": "2026-12-10",
           "title": "Atenção, apaixonados por carros! 🚗💨 A agenda de encontros na AutoZone está no ar! Marque aqui nos comentários quem não pode perder esse enco",
           "url": "https://www.instagram.com/p/DgxcrGNnLoM/",
-          "views": 27274,
-          "reach": 12687,
-          "interactions": 475
+          "views": 27427,
+          "reach": 12790,
+          "interactions": 476
         },
         {
           "type": "post",
           "date": "2026-12-11",
           "title": "Na AutoZone, você garante o cuidado que o seu carro precisa sem pagar nada pela mão de obra em serviços essenciais. Arraste para o lado e co",
           "url": "https://www.instagram.com/p/Dgz_kT3HBqj/",
-          "views": 6124,
-          "reach": 2598,
+          "views": 6170,
+          "reach": 2630,
           "interactions": 41
         },
         {
@@ -692,8 +692,8 @@
           "date": "2026-12-09",
           "title": "Faróis em dia, carro revisado e família segura: é assim que se garante um caminho tranquilo. Passe na AutoZone mais próxima antes de viajar ",
           "url": "https://www.instagram.com/p/DgvD6BYll0n/",
-          "views": 4599,
-          "reach": 2033,
+          "views": 4616,
+          "reach": 2046,
           "interactions": 22
         },
         {
@@ -701,62 +701,71 @@
           "date": "2026-12-08",
           "title": "Antes de viajar, fique atento aos sinais que o seu carro dá: 🔴 Freios ou Óleo do Motor: Sinal vermelho exige parada imediata. Segurança em p",
           "url": "https://www.instagram.com/reel/Dgs6uJXkgkB/",
-          "views": 6617,
-          "reach": 4946,
+          "views": 6637,
+          "reach": 4969,
           "interactions": 35
         }
       ]
     },
     "2026-12-13": {
       "start": "2026-12-13",
-      "end": "2026-12-14",
+      "end": "2026-12-15",
       "period": "API Meta",
       "label": "13/12/26",
       "source": "Instagram Insights",
       "partial": true,
       "metrics": {
-        "views": 321011,
-        "reach": 216005,
-        "interactions": 1694,
-        "comments": 32,
+        "views": 427528,
+        "reach": 278245,
+        "interactions": 2795,
+        "comments": 53,
         "profile_button_taps": 0,
-        "profile_clicks": 929,
-        "engagement": 0.7842411055299645,
-        "followers": 336201
+        "profile_clicks": 1386,
+        "engagement": 1.0045104134845189,
+        "followers": 336264
       },
       "counts": {
-        "feed": 3,
-        "post": 1,
+        "feed": 4,
+        "post": 2,
         "reel": 2
       },
-      "storiesCaptured": 3,
+      "storiesCaptured": 6,
       "highlights": [
         {
           "type": "post",
           "date": "2026-12-14",
           "title": "Dá uma olhada nas máquinas que passaram por aqui e roubaram a cena no nosso estacionamento! Quer ver a sua máquina brilhando por aqui também",
           "url": "https://www.instagram.com/p/Dg7-xaZn8YC/",
-          "views": 29844,
-          "reach": 14530,
-          "interactions": 499
+          "views": 30297,
+          "reach": 14733,
+          "interactions": 504
+        },
+        {
+          "type": "post",
+          "date": "2026-12-15",
+          "title": "Férias combinam com descanso, não com imprevistos! Prepare seu porta-malas antes de pegar a estrada, arraste para o lado e confira o checkli",
+          "url": "https://www.instagram.com/p/Dg-_4irjpGp/",
+          "views": 2247,
+          "reach": 1000,
+          "interactions": 11
         },
         {
           "type": "reel",
           "date": "2026-12-13",
           "title": "🚗🔥 A inauguração da AutoZone de Petrópolis foi um sucesso absoluto! Que encontro de carros inesquecível, com a presença ilustre do público d",
           "url": "https://www.instagram.com/reel/Dg5JhOKTZlv/",
-          "views": 4333,
-          "reach": 3201,
-          "interactions": 207
+          "views": 4402,
+          "reach": 3245,
+          "interactions": 210
         },
         {
           "type": "reel",
           "date": "2026-12-14",
           "title": "🏁🔥 Velocidade, adrenalina e muita emoção para fechar o ano! O último grande encontro da temporada reuniu Ultimate Drift e Stock Car no Autód",
           "url": "https://www.instagram.com/reel/Dg8Xo0UBC9k/",
-          "views": 3426,
-          "reach": 2696,
-          "interactions": 80
+          "views": 3500,
+          "reach": 2765,
+          "interactions": 81
         },
         {
           "type": "story",
@@ -891,34 +900,35 @@
       "type": "story",
       "date": "2026-12-15",
       "title": "Story · 15/12 às 18h34",
-      "views": 1196,
-      "reach": 996,
-      "interactions": 0,
-      "story_clicks": 19
+      "views": 1521,
+      "reach": 1277,
+      "interactions": 10,
+      "story_clicks": 25
     },
     "18122170514003936": {
       "type": "story",
       "date": "2026-12-15",
       "title": "Story · 15/12 às 18h34",
-      "views": 1260,
-      "reach": 1008,
-      "interactions": 1,
+      "views": 1594,
+      "reach": 1364,
+      "interactions": 9,
       "story_clicks": 0
     },
     "17968264275251076": {
       "type": "story",
       "date": "2026-12-15",
       "title": "Story · 15/12 às 18h34",
-      "views": 1395,
-      "reach": 1189,
-      "interactions": 2,
+      "views": 1758,
+      "reach": 1580,
+      "interactions": 9,
       "story_clicks": 0
     }
   },
   "polls": [
     "2026-12-15T16:01:54-03:00",
     "2026-12-15T18:33:10-03:00",
-    "2026-12-15T22:31:55-03:00"
+    "2026-12-15T22:31:55-03:00",
+    "2026-12-16T02:00:03-03:00"
   ],
   "probes": {
     "2026-09-27": {
@@ -1078,12 +1088,12 @@
         "NON_FOLLOWER": 1055
       },
       "views": {
-        "REEL": 36852,
         "CAROUSEL_ITEM": 284,
-        "POST": 1773,
         "CAROUSEL_CONTAINER": 55338,
+        "AD": 99676,
         "STORY": 102834,
-        "AD": 99676
+        "REEL": 36852,
+        "POST": 1773
       },
       "profile_links_taps": {}
     },
@@ -1093,12 +1103,12 @@
         "NON_FOLLOWER": 279
       },
       "views": {
-        "AD": 72688,
-        "POST": 549,
-        "CAROUSEL_ITEM": 102,
-        "REEL": 10984,
-        "STORY": 205714,
-        "CAROUSEL_CONTAINER": 30974
+        "REEL": 28003,
+        "CAROUSEL_ITEM": 153,
+        "POST": 855,
+        "CAROUSEL_CONTAINER": 43594,
+        "STORY": 215640,
+        "AD": 139283
       },
       "profile_links_taps": {}
     },
@@ -1119,6 +1129,6 @@
     }
   },
   "account": "17841406165492228",
-  "followers": 336201,
-  "updatedAt": "2026-12-15T22:31:55-03:00"
+  "followers": 336264,
+  "updatedAt": "2026-12-16T02:00:03-03:00"
 }

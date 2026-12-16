@@ -281,6 +281,10 @@ def captured_media(graph, item, story=False):
         "title": title or f"{kind_label} · {stamp:%d/%m às %Hh%M}",
     }
 
+    image = item.get("thumbnail_url") or (item.get("media_url") if item.get("media_type") != "VIDEO" else None)
+    if image:
+        featured["image"] = image
+
     if not story and item.get("permalink"):
         featured["url"] = item["permalink"]
 
@@ -406,7 +410,7 @@ def weekly_rows(graph, state, account, now, backfill):
     try:
         for page in graph.pages(
             f"{account}/media",
-            fields="id,caption,media_product_type,permalink,timestamp",
+            fields="id,caption,media_product_type,permalink,timestamp,media_type,media_url,thumbnail_url",
             limit=100,
         ):
             for item in page:
@@ -508,7 +512,7 @@ def weekly_rows(graph, state, account, now, backfill):
                 reverse=True,
             )
 
-            top.extend(ranked[:3])
+            top.extend(ranked)
 
             if kind == "story":
                 best = max(
@@ -623,7 +627,7 @@ def main():
             item
             for page in graph.pages(
                 f"{account}/stories",
-                fields="id,timestamp",
+                fields="id,timestamp,media_type,media_url,thumbnail_url",
                 limit=100,
             )
             for item in page

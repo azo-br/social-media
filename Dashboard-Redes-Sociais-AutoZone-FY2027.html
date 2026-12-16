@@ -11,12 +11,12 @@ button:disabled{background:#f7f7f7;color:#767676;border-color:#d6d6d6;border-sty
 </head>
 <body>
 <main class="container">
-<header><h1>AutoZone Brasil | Redes Sociais</h1><p class="subtitle">Instagram · Dashboard semanal</p></header>
-<div class="filters"><div class="filter" id="sources"></div><div class="filter" id="periods"></div><div class="filter" id="weeks"></div></div>
+<header><h1>AutoZone Brasil | Redes Sociais — Fiscal Year 2027</h1><p class="subtitle">Instagram · Dashboard semanal</p></header>
+<div class="filters"><div class="filter" id="periods"></div><div class="filter" id="weeks"></div></div>
 <p class="status" id="status" role="status"></p>
 <noscript>Ative o JavaScript para navegar pelas semanas e carregar os dados.</noscript>
 <div id="dashboard"></div>
-<footer>AutoZone Brasil · <a href="https://relatorio-autozone-p4-semana3.netlify.app/" target="_blank" rel="noopener">Relatório P4 Semana 3</a></footer>
+<footer>AutoZone Brasil</footer>
 </main>
 <script id="live-data" type="application/json">{"weeks":[]}</script>
 <script>
@@ -118,8 +118,10 @@ function contentCard(item,type){
   const stats=[['views','Visualizações'],['reach','Alcance'],['interactions','Interações'],['story_clicks','Cliques no sticker']]
     .filter(([key])=>Number.isFinite(item[key]))
     .map(([key,label])=>esc(label)+' <strong>'+number(item[key],key)+'</strong>').join(' · ');
-  return '<article class="card highlight"><small>'+type+(item.date?' · '+date(item.date):'')+'</small><h3>'+
-    esc(item.title)+'</h3><p>'+ (stats||'Insights individuais indisponíveis')+'</p>'+
+  let img='';
+  try { const picture=new URL(item.image); if(picture.protocol==='https:') img=picture.href; } catch {}
+  return '<article class="card highlight">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="Publicação no Instagram" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px" onerror="this.hidden=true">':'')+'<small>'+type+(item.date?' · '+date(item.date):'')+'</small><h3>'+
+    esc(item.title.replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u200D]/gu,'').trim())+'</h3><p>'+ (stats||'Insights individuais indisponíveis')+'</p>'+
     (url?'<a target="_blank" rel="noopener" href="'+esc(url)+'">Ver no Instagram</a>':'')+'</article>';
 }
 function highlights(row){
@@ -147,7 +149,7 @@ function analysis(row,prev,comparable){
   const items=['views','interactions','profile_clicks'].filter(key=>
     Number.isFinite(row.metrics[key])&&Number.isFinite(prev?.metrics[key])&&prev.metrics[key]>0);
   if(comparable&&items.length)return items.map(key=>metricLabels[key]+' '+delta(row.metrics[key],prev.metrics[key],key)).join(' · ')+'.';
-  return 'O painel calcula variações quando há duas semanas completas e consecutivas da mesma fonte.';
+  return ''; 
 }
 // O coletor deve consultar start/end inclusivos e inserir os resultados em #live-data.
 function render(focusGroup){
@@ -160,19 +162,14 @@ function render(focusGroup){
   selected = row.start;
   const previous = rows[rows.indexOf(row)-1];
   const comparable = Boolean(row.end && previous?.end && (historical || (row.available && previous.available)) && compare(row,previous));
-  buttons('sources','Dados',['Fiscal FY2027','Histórico P4'].map(value=>({value,text:value})),source,value=>{
-    source=value;
-    period=value==='Histórico P4'?'P4':(activeWeek?.period ?? (today < fiscalStart ? 'P1' : 'P13'));
-    selected=value==='Histórico P4'?null:activeWeek?.start;
-  });
   buttons('periods','Período',periods,period,value=>{period=value;selected=null;});
   buttons('weeks','Semana',rows.map(item=>({value:item.start,text:item.label,opensOn:historical?null:item.start})),selected,value=>{selected=value;});
   if(focusGroup)document.querySelector('#'+focusGroup+' [aria-pressed=true]')?.focus();
   const status = historical ? range(row)+' · P4 publicado' :
     row.end ? range(row)+(row.partial?' · Parcial até ontem':' · Semana fechada')+
-      (row.available?' · API Meta':' · Coleta da API pendente') :
+      (row.available?'':' · Dados indisponíveis') :
       range({...row,end:row.fiscalEnd})+' · '+(row.start===today?'Semana iniciada hoje. Dados a partir de amanhã.':'Semana futura');
-  document.querySelector('#status').textContent = status+(row.collectionWarning?' · '+row.collectionWarning:'');
+  document.querySelector('#status').textContent = status;
   const target=document.querySelector('#dashboard');
   if(!historical && !row.available){
     target.innerHTML='<h2 class="section-title">Métricas da semana</h2><p class="empty">'+
@@ -192,13 +189,12 @@ function render(focusGroup){
   target.innerHTML='<h2 class="section-title">Métricas da semana</h2><div class="kpis">'+
     kpis.map(([key,label])=>card(label,row.metrics[key],key,previous?.metrics[key],comparable,key==='reach'&&row.source==='P4 publicado'&&row.label==='Sem. 3',row.reported?.[key])).join('')+
     '</div><p class="muted note">'+notes+'</p>'+
-    '<h2 class="section-title">Análise</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>'+
+    (analysis(row,previous,comparable)?'<h2 class="section-title">Análise</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>':'')+
     '<h2 class="section-title">Volume de publicações</h2><div class="cards">'+Object.entries(countLabels).map(([key,label])=>
       card(label,row.counts?.[key],key,previous?.counts?.[key],comparable)).join('')+'</div>'+
     (row.storiesCaptured!=null?'<p class="muted note">Stories capturados na semana: '+number(row.storiesCaptured)+
       '. A contagem no KPI exige cobertura regular durante toda a semana.</p>':'')+
     '<h2 class="section-title">Destaques</h2>'+
-    (!historical?'<p class="muted note">Conteúdos publicados na semana. Seleção por visualizações e, em Stories, também por cliques no sticker quando retornados. Métricas acumuladas até a captura.</p>':'')+
     highlights(row)+'<h2 class="section-title">Histórico</h2>'+history(rows,row)+
     '<h2 class="section-title">Próximos passos</h2><div class="card highlight"><ul>'+next.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>';
 }

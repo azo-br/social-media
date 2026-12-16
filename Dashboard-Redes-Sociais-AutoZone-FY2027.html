@@ -9,6 +9,7 @@
 button:disabled{background:#f7f7f7;color:#767676;border-color:#d6d6d6;border-style:dashed;cursor:not-allowed}
 .content-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.content-grid .card{min-width:0}@media(max-width:800px){.content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){.content-grid{grid-template-columns:1fr}}
 .filters{flex-direction:column;align-items:flex-start;gap:12px}.update-time{font-size:11px;color:#777;margin:5px 0 0}
+.post-metrics{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin:10px 0 8px;padding-top:8px;border-top:1px solid #e2e2e2;font-size:12px}.post-metrics dt{color:#555;margin:0}.post-metrics dd{margin:0;font-weight:700;text-align:right;color:#111}
 </style>
 </head>
 <body>
@@ -117,13 +118,19 @@ function contentCard(item,type){
     const link=new URL(item.url);
     if(link.protocol==='https:'&&['instagram.com','www.instagram.com'].includes(link.hostname))url=link.href;
   }catch{}
-  const stats=[['views','Visualizações'],['reach','Alcance'],['interactions','Interações'],['story_clicks','Cliques no sticker']]
-    .filter(([key])=>Number.isFinite(item[key]))
-    .map(([key,label])=>esc(label)+' <strong>'+number(item[key],key)+'</strong>').join(' · ');
+  const metricRows=[
+    ['Alcance', Number.isFinite(item.reach) ? number(item.reach,'reach') : '—'],
+    ['Curtidas e reações', Number.isFinite(item.likes) ? number(item.likes,'likes') : '—'],
+    ['Compartilhamentos', Number.isFinite(item.shares) ? number(item.shares,'shares') : '—'],
+    ['Visualizações', Number.isFinite(item.views) ? number(item.views,'views') : '—'],
+    ['Cliques no link', Number.isFinite(item.story_clicks) ? number(item.story_clicks,'story_clicks') : '—'],
+  ];
+  const statsHtml='<dl class="post-metrics">'+metricRows.map(([label,val])=>'<dt>'+esc(label)+'</dt><dd>'+val+'</dd>').join('')+'</dl>';
   let img='';
   try { const picture=new URL(item.image); if(picture.protocol==='https:') img=picture.href; } catch {}
-  return '<article class="card highlight">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="Publicação no Instagram" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px" onerror="this.hidden=true">':'')+'<small>'+type+(item.date?' · '+date(item.date):'')+'</small><h3>'+
-    esc(item.title.replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u200D]/gu,'').trim())+'</h3><p>'+ (stats||'Insights individuais indisponíveis')+'</p>'+
+  const pubDate = item.published_at || (item.date ? date(item.date) : '');
+  return '<article class="card highlight">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="Publicação no Instagram" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px" onerror="this.hidden=true">':'')+'<small>'+type+(pubDate?' · '+esc(pubDate):'')+'</small><h3>'+
+    esc(item.title.replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u200D]/gu,'').trim())+'</h3>'+statsHtml+
     (url?'<a target="_blank" rel="noopener" href="'+esc(url)+'">Ver no Instagram</a>':'')+'</article>';
 }
 function highlights(row){
@@ -162,7 +169,8 @@ function render(focusGroup){
   const rows = historical ? seed : fiscalWeeks.filter(week => week.period === period).map(dataFor);
   const row = rows.find(item => item.start === selected) || (historical ? rows.at(-1) : rows[0]);
   selected = row.start;
-  const previous = rows[rows.indexOf(row)-1];
+  const fiscalIdx = fiscalWeeks.findIndex(w => w.start === row.start);
+  const previous = historical ? rows[rows.indexOf(row)-1] : (fiscalIdx > 0 ? dataFor(fiscalWeeks[fiscalIdx - 1]) : null);
   const comparable = Boolean(row.end && previous?.end && (historical || (row.available && previous.available)) && compare(row,previous));
   buttons('periods','Período',periods,period,value=>{period=value;selected=null;});
   buttons('weeks','Semana',rows.map(item=>({value:item.start,text:item.label,opensOn:historical?null:item.start})),selected,value=>{selected=value;});

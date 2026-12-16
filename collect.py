@@ -207,6 +207,8 @@ def account_metrics(graph, account, start, stop):
 
     if follow_key in follows:
         metrics["new_followers"] = follows[follow_key]
+    elif "FOLLOWER" in follows:
+        metrics["new_followers"] = follows["FOLLOWER"]
     elif "FOLLOW" in follows:
         metrics["new_followers"] = follows["FOLLOW"]
 
@@ -278,6 +280,7 @@ def captured_media(graph, item, story=False):
     featured = {
         "type": kind,
         "date": stamp.date().isoformat(),
+        "published_at": stamp.strftime("%d/%m/%Y %H:%M"),
         "title": title or f"{kind_label} · {stamp:%d/%m às %Hh%M}",
     }
 
@@ -288,10 +291,16 @@ def captured_media(graph, item, story=False):
     if not story and item.get("permalink"):
         featured["url"] = item["permalink"]
 
+    like_count = integer(item.get("like_count"))
+    if like_count is not None:
+        featured["likes"] = like_count
+
     field_names = {
         "views": "views",
         "reach": "reach",
         "total_interactions": "interactions",
+        "likes": "likes",
+        "shares": "shares",
     }
 
     if story:
@@ -397,6 +406,10 @@ def weekly_rows(graph, state, account, now, backfill):
         current - i * WEEK
         for i in range(backfill)
         if (current - i * WEEK).isoformat() not in state["weeks"]
+        or any(
+            h.get("type") in {"post", "reel"} and ("likes" not in h or "shares" not in h)
+            for h in state["weeks"].get((current - i * WEEK).isoformat(), {}).get("highlights", [])
+        )
     )
 
     starts = sorted(
@@ -410,7 +423,7 @@ def weekly_rows(graph, state, account, now, backfill):
     try:
         for page in graph.pages(
             f"{account}/media",
-            fields="id,caption,media_product_type,permalink,timestamp,media_type,media_url,thumbnail_url",
+            fields="id,caption,media_product_type,permalink,timestamp,media_type,media_url,thumbnail_url,like_count,comments_count",
             limit=100,
         ):
             for item in page:

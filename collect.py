@@ -490,7 +490,7 @@ def weekly_rows(graph, state, account, now, backfill):
             if start_key <= entry["date"] <= end.isoformat()
         ]
 
-        if story_coverage(
+        if stories or story_coverage(
             state["polls"],
             midnight(start),
             midnight(stop),

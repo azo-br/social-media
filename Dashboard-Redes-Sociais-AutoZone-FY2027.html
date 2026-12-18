@@ -103,15 +103,15 @@ function buttons(id,label,items,active,onClick){
     container.append(button);
   }
 }
-function card(label,value,key,prev,comparable,approximate=false,reported){
-  const change=reported?reported+' no P4':comparable?delta(value,prev,key):'Sem base comparável';
+function card(label,value,key,prev,comparable,approximate=false,reported,partial=false){
+  const diff=comparable?delta(value,prev,key):'Sem base comparável';
+  const change=reported?reported+' no P4':(partial&&diff!=='Sem base comparável'?diff+' (parcial)':diff);
   return '<article class="card"><h3>'+esc(label)+'</h3><div class="val">'+(approximate?'≈ ':'')+
     number(value,key)+'</div><p class="delta">'+change+'</p></article>';
 }
 function compare(row,prev){
   if(!prev)return false;
-  return row.source===prev.source&&duration(row)===duration(prev)&&increment(prev.end,1)===row.start&&
-    !row.partial&&!prev.partial;
+  return row.source===prev.source&&increment(prev.end,1)===row.start&&!prev.partial;
 }
 function contentCard(item,type){
   let url='';
@@ -201,11 +201,14 @@ function render(focusGroup){
     ...(Number.isFinite(row.counts?.stories)?['Comparar alcance dos Stories capturados e avaliar a posição do link nas sequências.']:['Conferir cobertura da coleta de Stories antes de comparar o volume semanal.']),
     'Cruzar as mudanças dos indicadores com o calendário de conteúdo e campanhas.'];
   target.innerHTML='<h2 class="section-title">Métricas da semana</h2><div class="kpis">'+
-    kpis.map(([key,label])=>card(label,row.metrics[key],key,previous?.metrics[key],comparable,key==='reach'&&row.source==='P4 publicado'&&row.label==='Sem. 3',row.reported?.[key])).join('')+
+    kpis.map(([key,label])=>card(label,row.metrics[key],key,previous?.metrics[key],comparable,key==='reach'&&row.source==='P4 publicado'&&row.label==='Sem. 3',row.reported?.[key],row.partial)).join('')+
     '</div><p class="muted note">'+notes+'</p>'+
     (analysis(row,previous,comparable)?'<h2 class="section-title">Análise</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>':'')+
-    '<h2 class="section-title">Volume de publicações</h2><div class="cards">'+Object.entries(countLabels).map(([key,label])=>
-      card(label,row.counts?.[key],key,previous?.counts?.[key],comparable)).join('')+'</div>'+
+    '<h2 class="section-title">Volume de publicações</h2><div class="cards">'+Object.entries(countLabels).map(([key,label])=>{
+      const val=key==='stories'?(row.counts?.stories??(row.storiesCaptured>0?row.storiesCaptured:undefined)):row.counts?.[key];
+      const prevVal=key==='stories'?(previous?.counts?.stories??(previous?.storiesCaptured>0?previous.storiesCaptured:undefined)):previous?.counts?.[key];
+      return card(label,val,key,prevVal,comparable,false,undefined,row.partial);
+    }).join('')+'</div>'+
     (row.storiesCaptured!=null?'<p class="muted note">Stories capturados na semana: '+number(row.storiesCaptured)+
       '. A contagem no KPI exige cobertura regular durante toda a semana.</p>':'')+
     '<h2 class="section-title">Destaques</h2>'+

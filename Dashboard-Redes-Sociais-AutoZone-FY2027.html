@@ -10,48 +10,11 @@ button:disabled{background:#f7f7f7;color:#767676;border-color:#d6d6d6;border-sty
 .content-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.content-grid .card{min-width:0}@media(max-width:800px){.content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){.content-grid{grid-template-columns:1fr}}
 .filters{flex-direction:column;align-items:flex-start;gap:12px}.update-time{font-size:11px;color:#777;margin:5px 0 0}
 .post-metrics{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin:10px 0 8px;padding-top:8px;border-top:1px solid #e2e2e2;font-size:12px}.post-metrics dt{color:#555;margin:0}.post-metrics dd{margin:0;font-weight:700;text-align:right;color:#111}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.btn-refresh{background:#111;color:#fff;border-color:#111;padding:8px 14px;display:inline-flex;align-items:center;gap:6px}
-.btn-refresh:hover:not(:disabled){background:#2c2c2c}
-.btn-config{padding:8px 10px;line-height:1}
-.refresh-status{font-size:12px;margin:10px 0 0;padding:8px 12px;border-radius:4px;border:1px solid #ddd;background:#f7f7f7;color:#222}
-.refresh-status:empty{display:none}
-.refresh-status[data-tone="error"]{border-color:#c62828;background:#fff5f5;color:#9b1c1c}
-.refresh-status[data-tone="ok"]{border-color:#2e7d32;background:#f3faf4;color:#1b5e20}
-dialog{border:1px solid #ccc;border-radius:8px;padding:20px;max-width:460px;width:calc(100% - 32px);color:#111}
-dialog:modal{overscroll-behavior:contain}
-dialog::backdrop{background:rgba(0,0,0,.45);overflow:hidden;overscroll-behavior:contain}
-dialog h1{font-size:18px;margin:0 0 8px}
-dialog p{font-size:13px;color:#444;margin:0 0 12px}
-dialog input{width:100%;font:inherit;padding:8px 10px;border:1px solid #bbb;border-radius:4px;margin-bottom:14px}
-.dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.btn-primary{background:#111;color:#fff;border-color:#111}
 </style>
 </head>
 <body>
 <main class="container">
-<header>
-  <div><h1>AutoZone Brasil | Redes Sociais — Fiscal Year 2027</h1><p class="subtitle">Instagram · Dashboard semanal</p></div>
-  <div class="header-actions">
-    <button type="button" id="refresh-btn" class="btn-refresh">Atualizar Dados</button>
-    <button type="button" id="token-btn" class="btn-config" title="Configurar token da API" aria-label="Configurar token da API">⚙</button>
-  </div>
-</header>
-<p class="refresh-status" id="refresh-status" role="status" aria-live="polite"></p>
-<dialog id="token-dialog" aria-labelledby="token-dialog-title" closedby="any">
-  <h1 id="token-dialog-title">Configurar atualização via API</h1>
-  <p>Informe um GitHub Personal Access Token (Fine-grained) com permissão <strong>Actions: Read and write</strong> no repositório <code>azo-br/social-media</code>. O token fica salvo apenas neste navegador.</p>
-  <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Gerar token no GitHub</a></p>
-  <form method="dialog" id="token-form">
-    <input id="token-input" type="password" placeholder="github_pat_... ou ghp_..." autocomplete="off" autofocus>
-    <div class="dialog-actions">
-      <button type="submit" value="clear" id="token-clear">Remover token</button>
-      <button type="submit" value="cancel">Cancelar</button>
-      <button type="submit" value="save" class="btn-primary">Salvar e atualizar</button>
-    </div>
-  </form>
-</dialog>
+<header><h1>AutoZone Brasil | Redes Sociais — Fiscal Year 2027</h1><p class="subtitle">Instagram · Dashboard semanal</p></header>
 <div class="filters"><div class="filter" id="periods"></div><div class="filter" id="weeks"></div></div>
 <p class="status" id="status" role="status"></p><p class="update-time" id="update-time"></p>
 <noscript>Ative o JavaScript para navegar pelas semanas e carregar os dados.</noscript>
@@ -251,191 +214,21 @@ function render(focusGroup){
 }
 render();
 
-const GH_OWNER = 'azo-br';
-const GH_REPO = 'social-media';
-const GH_WORKFLOW = 'social.yml';
-const TOKEN_KEY = 'azo_social_gh_token';
-const refreshBtn = document.getElementById('refresh-btn');
-const tokenBtn = document.getElementById('token-btn');
-const refreshStatus = document.getElementById('refresh-status');
-const tokenDialog = document.getElementById('token-dialog');
-const tokenInput = document.getElementById('token-input');
-const tokenClear = document.getElementById('token-clear');
-let updating = false;
-
-if (!('closedBy' in HTMLDialogElement.prototype)) {
-  const outside = (e, d) => {
-    const r = d.getBoundingClientRect();
-    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-  };
-  let pressedOutside = false;
-  tokenDialog.addEventListener('pointerdown', e => { pressedOutside = outside(e, tokenDialog); });
-  tokenDialog.addEventListener('pointerup', e => { if (pressedOutside && outside(e, tokenDialog)) tokenDialog.close(); });
-}
-
-function setRefreshStatus(message, tone = '', linkUrl = '', linkLabel = '') {
-  refreshStatus.dataset.tone = tone;
-  refreshStatus.textContent = message;
-  if (linkUrl) {
-    const a = document.createElement('a');
-    a.href = linkUrl;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = linkLabel || 'Ver log no GitHub Actions';
-    refreshStatus.append(' ', a);
-  }
-}
-
-function applyArchive(archive) {
-  if (!archive || !archive.weeks) return false;
-  const weeks = Array.isArray(archive.weeks)
-    ? archive.weeks
-    : Object.values(archive.weeks).sort((a, b) => a.start.localeCompare(b.start));
-  if (!weeks.length) return false;
-  payload.weeks = weeks;
-  if (archive.updatedAt) payload.updatedAt = archive.updatedAt;
-  if (activeWeek) {
-    period = activeWeek.period;
-    selected = activeWeek.start;
-  }
-  render();
-  return true;
-}
-
-async function fetchLatestArchive(token) {
-  const headers = { Accept: 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28' };
-  if (token) headers.Authorization = 'Bearer ' + token;
-  const urls = [
-    `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/state/archive.json?ref=main&t=${Date.now()}`,
-    `./state/archive.json?t=${Date.now()}`
-  ];
-  for (const url of urls) {
-    try {
-      const res = await fetch(url, { headers: url.startsWith('https://api.github.com') ? headers : {}, cache: 'no-store' });
-      if (res.ok) return await res.json();
-    } catch {}
-  }
-  return null;
-}
-
-async function syncOnLoad() {
-  const token = localStorage.getItem(TOKEN_KEY) || '';
-  const archive = await fetchLatestArchive(token);
-  if (archive?.updatedAt && archive.updatedAt !== payload.updatedAt) {
-    applyArchive(archive);
-  }
-}
-
-function openTokenDialog() {
-  const saved = localStorage.getItem(TOKEN_KEY) || '';
-  tokenInput.value = saved;
-  tokenClear.hidden = !saved;
-  tokenDialog.showModal();
-}
-
-tokenDialog.addEventListener('close', () => {
-  const action = tokenDialog.returnValue;
-  tokenDialog.returnValue = '';
-  if (action === 'clear') {
-    localStorage.removeItem(TOKEN_KEY);
-    setRefreshStatus('Token removido deste navegador.');
-    return;
-  }
-  if (action === 'save') {
-    const token = tokenInput.value.trim();
-    if (!token) {
-      setRefreshStatus('Informe um token válido para atualizar via API.', 'error');
-      return;
-    }
-    localStorage.setItem(TOKEN_KEY, token);
-    triggerUpdate();
-  }
-});
-
-async function triggerUpdate() {
-  if (updating) return;
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (!token) {
-    openTokenDialog();
-    return;
-  }
-  updating = true;
-  refreshBtn.disabled = true;
-  refreshBtn.textContent = 'Atualizando...';
-  setRefreshStatus('Disparando coleta via API Meta...');
-  const ghHeaders = {
-    Authorization: 'Bearer ' + token,
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-    'Content-Type': 'application/json'
-  };
-  const startedAt = Date.now() - 10000;
+(async function syncOnLoad() {
   try {
-    const dispatchRes = await fetch(
-      `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/dispatches`,
-      { method: 'POST', headers: ghHeaders, body: JSON.stringify({ ref: 'main' }) }
-    );
-    if (dispatchRes.status === 401 || dispatchRes.status === 403) {
-      setRefreshStatus('Token inválido ou sem permissão Actions (write). Clique em ⚙ para reconfigurar.', 'error');
-      return;
-    }
-    if (!dispatchRes.ok) {
-      setRefreshStatus(`Erro ao disparar atualização (HTTP ${dispatchRes.status}).`, 'error');
-      return;
-    }
-    setRefreshStatus('Coleta iniciada. Aguardando resposta da API Meta...');
-    let run = null;
-    for (let attempt = 0; attempt < 45; attempt++) {
-      await new Promise(resolve => setTimeout(resolve, 4000));
-      const runsRes = await fetch(
-        `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/runs?event=workflow_dispatch&per_page=5&t=${Date.now()}`,
-        { headers: ghHeaders, cache: 'no-store' }
-      );
-      if (!runsRes.ok) continue;
-      const runsData = await runsRes.json();
-      run = (runsData.workflow_runs || []).find(item => Date.parse(item.created_at) >= startedAt);
-      if (!run) continue;
-      if (run.status === 'queued') {
-        setRefreshStatus('Na fila de execução. Aguardando início...');
-      } else if (run.status === 'in_progress') {
-        setRefreshStatus('Coletando últimos dados da semana na API Meta...');
-      } else if (run.status === 'completed') {
-        if (run.conclusion === 'success') {
-          setRefreshStatus('Carregando últimos dados da semana...');
-          const archive = await fetchLatestArchive(token);
-          if (archive && applyArchive(archive)) {
-            setRefreshStatus('Dados atualizados com sucesso!', 'ok');
-          } else {
-            setRefreshStatus('Coleta concluída. Recarregue a página em instantes para ver os dados.', 'ok');
-          }
-        } else {
-          setRefreshStatus(
-            `A coleta falhou (${run.conclusion}). Verifique se o META_TOKEN está válido no GitHub.`,
-            'error',
-            run.html_url,
-            'Abrir log da execução'
-          );
-        }
-        return;
-      }
-    }
-    setRefreshStatus(
-      'A coleta continua em andamento. Aguarde alguns instantes e recarregue a página.',
-      '',
-      run?.html_url || `https://github.com/${GH_OWNER}/${GH_REPO}/actions`
-    );
-  } catch (err) {
-    setRefreshStatus('Falha de rede ao executar a atualização.', 'error');
-  } finally {
-    updating = false;
-    refreshBtn.disabled = false;
-    refreshBtn.textContent = 'Atualizar Dados';
-  }
-}
-
-refreshBtn.addEventListener('click', triggerUpdate);
-tokenBtn.addEventListener('click', openTokenDialog);
-syncOnLoad();
+    const res = await fetch(`./state/archive.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const archive = await res.json();
+    if (!archive?.weeks || archive.updatedAt === payload.updatedAt) return;
+    const weeks = Array.isArray(archive.weeks)
+      ? archive.weeks
+      : Object.values(archive.weeks).sort((a, b) => a.start.localeCompare(b.start));
+    if (!weeks.length) return;
+    payload.weeks = weeks;
+    if (archive.updatedAt) payload.updatedAt = archive.updatedAt;
+    render();
+  } catch {}
+})();
 </script>
 </body>
 </html>

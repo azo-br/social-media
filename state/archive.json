@@ -1299,6 +1299,285 @@
           "shares": 0
         }
       ]
+    },
+    "2026-08-30": {
+      "start": "2026-08-30",
+      "end": "2026-09-05",
+      "period": "API Meta",
+      "label": "30/08/26",
+      "source": "Instagram Insights",
+      "partial": false,
+      "metrics": {
+        "views": 971283,
+        "reach": 549821,
+        "interactions": 6709,
+        "comments": 207,
+        "profile_button_taps": 0,
+        "new_followers": 4893,
+        "profile_clicks": 5382,
+        "organic_views": 245739,
+        "engagement": 1.2202153064360945,
+        "followers": 297310
+      },
+      "counts": {
+        "feed": 6,
+        "post": 4,
+        "reel": 2
+      },
+      "storiesCaptured": 0,
+      "highlights": [
+        {
+          "type": "post",
+          "date": "2026-09-03",
+          "published_at": "03/09/2026 18:17",
+          "title": "Se você é apaixonado por carro, esse mês tem muita coisa rolando nas lojas AutoZone. 🔧​ Confira a agenda completa nas telas e descubra o enc",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/792909944_18391900564205517_6227729702102028936_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=9BKy6YzdtksQ7kNvwHvOoEg&_nc_oc=AdpUtp6VQ7BDmY_9sJVAn2FlYe6_NYGOG3jFuCXDeSV_LR-HXvta1ud6CJTX4Ryel9Vst9ULUbjDnSo8P4EewhiN&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWwrEO5I4iD7UHTKl6rwfFkgA6d0DVqdAPHLVbg31W0-g&oe=6B2B4527",
+          "url": "https://www.instagram.com/p/Dc1wlGMn3Yc/",
+          "likes": 649,
+          "views": 38976,
+          "reach": 18798,
+          "interactions": 938,
+          "shares": 174
+        },
+        {
+          "type": "post",
+          "date": "2026-09-05",
+          "published_at": "05/09/2026 12:00",
+          "title": "Peça de Porsche com preço que cabe no bolso? 👀​ ​O Grupo VW compartilha diversas tecnologias e componentes entre os carros da linha. Resulta",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/793000396_18392064340205517_5801835326925918510_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=cV9ukWQcYiQQ7kNvwG_H6VZ&_nc_oc=Ado8IQ3FJJVdKRTDZbrYlF_MdPjgf11u0f3Oy43RDKzkdu98sL4v6691A338TQjqwIa0EFQ7hHNuwkWT2_5XKlsH&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQV1b5mIrqXXfZsmD9N1FcXcu4Bo-hvrACM-CpubRIgcLA&oe=6B2B6073",
+          "url": "https://www.instagram.com/p/Dc6PADsnwu4/",
+          "likes": 196,
+          "views": 23547,
+          "reach": 11166,
+          "interactions": 240,
+          "shares": 27
+        },
+        {
+          "type": "post",
+          "date": "2026-09-02",
+          "published_at": "02/09/2026 16:19",
+          "title": "Feriado chegando! Bora dar aquele check no carro antes de pegar a estrada? 🚗💨 Óleo, bateria, freio, farol... tudo em dia? Passe na AutoZone ",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/791044236_18391743703205517_1268258603795795327_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=FWNMrR64kYgQ7kNvwFIk4Xo&_nc_oc=AdqZZsJpZnLUa8jOe4y_-9YdNWJ57Hdkb7kUO3Kxv3obqqpZC69k3IrSXojhUE_HVvLuzHfHPdHkYoavc_v4qQdX&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUKAAAA&oh=00_AQWyEqsW7jKW31OuQ0GzgGJGE-HUF-6Or71GtyfVnLpcow&oe=6B2B50AF",
+          "url": "https://www.instagram.com/p/Dcy-LwyHwAy/",
+          "likes": 42,
+          "views": 16987,
+          "reach": 10489,
+          "interactions": 51,
+          "shares": 3
+        },
+        {
+          "type": "post",
+          "date": "2026-09-04",
+          "published_at": "04/09/2026 18:25",
+          "title": "Parece um detalhe, mas faz diferença na hora de pegar a estrada: bateria fraca, óleo vencido ou palheta gasta são causas comuns de imprevist",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/796250301_18392063257205517_1400838222103697251_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=qkGVQve_0owQ7kNvwH6NPlu&_nc_oc=Adqm5_xxhaHLodfgX0qI4DJik0gH0oA0WvD3llc29XJqbXoIB07lf8i4TD1ghVOtXjEvOMS6p2PScuc2oHq3lIx8&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVIXN_hNmyf7wpSXXcDyzYAOuP-RoZwSCbuOdDCejK8Vw&oe=6B2B6FBC",
+          "url": "https://www.instagram.com/p/Dc4WRIYnxFg/",
+          "likes": 63,
+          "views": 13601,
+          "reach": 7362,
+          "interactions": 71,
+          "shares": 0
+        },
+        {
+          "type": "reel",
+          "date": "2026-08-30",
+          "published_at": "30/08/2026 11:17",
+          "title": "Acelera, Del Castilho! 🚗💨 A espera acabou: a AutoZone chegou com tudo no bairro! Agora você tem a maior e mais completa loja de peças e aces",
+          "image": "https://scontent.cdninstagram.com/v/t51.71878-15/789554175_28349579421350330_7200053988282303578_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=HnVMDHQWTZwQ7kNvwEHZBm3&_nc_oc=Adq2TID37zlQWreseu6PUqS4n8E2mcbDVDTcdSo-52CFzu6gtqnPs9v38nip5E0z1x8DfjME4Agn0pvY-2eJU7lH&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_tpa=Q5bMBQKyR5dFvFKBD2MQU85hZyh3z9GjR_xSsWrotSJ1tVc7G-N6qOSgsRXTiPIP8jAGo-CeHljx6Xu4Gw&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQUcVepBPI_Bm2yvcpBWgcd6cqfi6Gijr7iPfYfP6w5PNQ&oe=6B2B486E",
+          "url": "https://www.instagram.com/reel/Dcqs3WBx0MF/",
+          "likes": 195,
+          "views": 7895,
+          "reach": 6013,
+          "interactions": 256,
+          "shares": 30
+        },
+        {
+          "type": "reel",
+          "date": "2026-08-31",
+          "published_at": "31/08/2026 13:07",
+          "title": "Velocidade, experiências e muita paixão por carros! 🏎️🔥 No festival.interlagos , a AutoZone marcou presença com o Chevette customizado em pa",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/790803556_18391420729205517_8962678064902245970_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=sGtX2gxALAgQ7kNvwFcY_Ho&_nc_oc=AdrqvMpYWurGUsOK4WBbb1aba2RjKfHwDVA2n6Yg_Rc3F_Jco04ZZ4ZUfvAARey3-YAKgHM3ygjVpHDiJw88mvXl&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_tpa=Q5bMBQLW3GbDNOoy9LHZSxsN-lEX8uBrOg1Cc5cBsulrPCbui7Rzdr-uUGpLc_h1ODzV-9ew_BVFhkHclQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQWK8TwCY0JzmzNpdr9DWLYMmZKWK8k1-5djp8z4FBRLXA&oe=6B2B54DE",
+          "url": "https://www.instagram.com/reel/DcteSJZxbY9/",
+          "likes": 100,
+          "views": 5534,
+          "reach": 4957,
+          "interactions": 122,
+          "shares": 11
+        }
+      ]
+    },
+    "2026-09-06": {
+      "start": "2026-09-06",
+      "end": "2026-09-12",
+      "period": "API Meta",
+      "label": "06/09/26",
+      "source": "Instagram Insights",
+      "partial": false,
+      "metrics": {
+        "views": 1022158,
+        "reach": 518287,
+        "interactions": 6070,
+        "comments": 110,
+        "profile_button_taps": 0,
+        "new_followers": 4870,
+        "profile_clicks": 5218,
+        "organic_views": 402651,
+        "engagement": 1.171165782664817,
+        "followers": 301233
+      },
+      "counts": {
+        "feed": 4,
+        "post": 4,
+        "reel": 0
+      },
+      "storiesCaptured": 0,
+      "highlights": [
+        {
+          "type": "post",
+          "date": "2026-09-10",
+          "published_at": "10/09/2026 18:28",
+          "title": "Quem ama carro de verdade sabe o valor de um bom registro!​ Quer o seu carro no nosso próximo carrossel?​ 1️⃣ Tire uma foto do seu carro na ",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/802857988_18392990008205517_3814736691679047905_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=qKgc-4XJFTEQ7kNvwHEMKCB&_nc_oc=AdpFDKm7t4y-pEjPxKcQdtwsfb_Fz_7lqROynxcczQwLm1IUSFgeuU24yM-6NxjPD5lrE9nkEFvsgRjFqh0SGZNH&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQX6RNOhuByyPBVkjVS86eDZArX5vu3DvNalIEZ1XAMu1Q&oe=6B2B6AEE",
+          "url": "https://www.instagram.com/p/DdHzW6bn1bL/",
+          "likes": 504,
+          "views": 31150,
+          "reach": 15364,
+          "interactions": 579,
+          "shares": 40
+        },
+        {
+          "type": "post",
+          "date": "2026-09-11",
+          "published_at": "11/09/2026 17:48",
+          "title": "ALERTA DE CHUVAS INTENSAS: Seu carro está realmente preparado para rodar com segurança?​ Na AutoZone, você encontra tudo o que precisa para ",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/804878002_18393145384205517_3807207794098058324_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=gS7SidO3c68Q7kNvwFj5hyB&_nc_oc=AdqWI6Cr7JgwGZBJDEl3xp3acXf1fUnKDmUAQV20L7tR_56LdXzNRJCg3rCsbdodG8thKoIrPWpfJKpxqFVRV7ml&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWXOd1sgJpKhyFEvzWCiy_DbCUBQNtcePEKy7mAxYalZA&oe=6B2B4F9B",
+          "url": "https://www.instagram.com/p/DdKTjqfn6VL/",
+          "likes": 88,
+          "views": 26034,
+          "reach": 12748,
+          "interactions": 98,
+          "shares": 1
+        },
+        {
+          "type": "post",
+          "date": "2026-09-07",
+          "published_at": "07/09/2026 09:00",
+          "title": "Feriado não deveria ser motivo pra ficar na mão. A AutoZone segue aberta pra te atender, mesmo em dia que muita coisa fecha. 🇧🇷​ Precisou de",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/793580733_18392064538205517_6290410787726029666_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=S9Yb0qxrtSwQ7kNvwH-kogq&_nc_oc=Adqybl_G4C9UAD46GP2E4S7P7Dlqf2ofsCYAwh87JP9FpwlduVwXD4OQaY2GnBfdUtPSTA9zUevnwwJ0L3YWEBuJ&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQV9ccXohiFaGb6_d24njigmmiyfCVvhiaRkuEa5W_ioYA&oe=6B2B41B3",
+          "url": "https://www.instagram.com/p/Dc_EALcnzUM/",
+          "likes": 120,
+          "views": 16457,
+          "reach": 8330,
+          "interactions": 140,
+          "shares": 12
+        },
+        {
+          "type": "post",
+          "date": "2026-09-08",
+          "published_at": "08/09/2026 18:11",
+          "title": "Ferramenta ruim custa caro de um jeito que não aparece na etiqueta: trabalho mais lento, ajuste impreciso, retrabalho. Investir na ferrament",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/800715041_18392691199205517_3823826511025017232_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tbAj2_uJcJkQ7kNvwExVaLy&_nc_oc=Adqxym1ZRNLe-K5Z1zdBSOXr1uXtcO6tokbhxw2xL-VuHt-efE9I_xhi-Wt0h1uVCkuMYBL-6NjqiwpQ2MtSVUvM&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXBslEyCveIjdCSwRNY03BLyibUZ30-EeR4rW2q6uQ-zA&oe=6B2B397A",
+          "url": "https://www.instagram.com/p/DdCn2iWn86B/",
+          "likes": 60,
+          "views": 12221,
+          "reach": 7115,
+          "interactions": 72,
+          "shares": 4
+        }
+      ]
+    },
+    "2026-09-13": {
+      "start": "2026-09-13",
+      "end": "2026-09-19",
+      "period": "API Meta",
+      "label": "13/09/26",
+      "source": "Instagram Insights",
+      "partial": false,
+      "metrics": {
+        "views": 919924,
+        "reach": 506650,
+        "interactions": 12331,
+        "comments": 213,
+        "profile_button_taps": 0,
+        "new_followers": 4519,
+        "profile_clicks": 4579,
+        "organic_views": 237008,
+        "engagement": 2.4338300601993486,
+        "followers": 304980
+      },
+      "counts": {
+        "feed": 5,
+        "post": 3,
+        "reel": 2
+      },
+      "storiesCaptured": 0,
+      "highlights": [
+        {
+          "type": "post",
+          "date": "2026-09-15",
+          "published_at": "15/09/2026 13:58",
+          "title": "Semana do Cliente na AutoZone, com ofertas em vários itens essenciais pro seu carro. 🔧​ Palheta, lâmpada, correia dentada e pastilha de frei",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/810518850_18393783130205517_9002184187679849192_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=YKmtGZXqUhMQ7kNvwF5WQYv&_nc_oc=AdoEct5icfUEOFZJRPrJVV2wR2fnfySSjc7fZ0X4l73jzPf6nloV-GSArIo7Ctppm7HOnBbcCw1v9DojEdeWqNCj&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQV_V65x_tXfwof521sRIT0Q5wTOCdQba0IzwTs9piBYqg&oe=6B2B43A5",
+          "url": "https://www.instagram.com/p/DdUMbiUGl37/",
+          "likes": 101,
+          "views": 14140,
+          "reach": 6734,
+          "interactions": 121,
+          "shares": 13
+        },
+        {
+          "type": "post",
+          "date": "2026-09-16",
+          "published_at": "16/09/2026 18:13",
+          "title": "Equipe a sua garagem com essa super oferta da Semana do Cliente Autozone: Na compra de 2 ferramentas da linha Surebilt e ganhe 50% de descon",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/811303946_18393959050205517_2320981407737509639_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ZZQjL5oHNbUQ7kNvwF9tE0B&_nc_oc=AdqH4I3laPWT5PFxr44GuRdDvYy0tEZ1Ac3oRXs5AD8BvPjNZqEmsxtAfFQ_JFlRIf7oU_-qSu1QG9C34JxoLhaT&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXikhZrZQaAZY6UD781macBi7SBUNMpvvwj02nm7TeDww&oe=6B2B4363",
+          "url": "https://www.instagram.com/p/DdXOZU0GJO6/",
+          "likes": 43,
+          "views": 10070,
+          "reach": 4891,
+          "interactions": 52,
+          "shares": 3
+        },
+        {
+          "type": "post",
+          "date": "2026-09-15",
+          "published_at": "15/09/2026 18:40",
+          "title": "Hoje é Dia do Cliente, e fazemos questão de reconhecer quem move a nossa história: você, que confia na AutoZone para cuidar do seu veículo. ",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/812611876_18393813391205517_2558762439520463943_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tH7QNLlC4hwQ7kNvwGvBMml&_nc_oc=Adq9UM4i1xRdmKZckIdhLujU9ZFBbhCD15-D9TpKrrm5wf_Wzk_0e9iv1CK5Xwf9JVh3_1jC9ir3NXQjXABz6_Hj&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUXw9ddVEtRE1o6u8xXtCN2psyryAHWHdx6KtINuNFqhw&oe=6B2B4B74",
+          "url": "https://www.instagram.com/p/DdUsvHzn-0w/",
+          "likes": 36,
+          "views": 8643,
+          "reach": 4935,
+          "interactions": 41,
+          "shares": 3
+        },
+        {
+          "type": "reel",
+          "date": "2026-09-13",
+          "published_at": "13/09/2026 12:26",
+          "title": "A AutoZone chegou a Cajamar! Nossa nova loja já está de portas abertas em Cajamar, São Paulo, e a inauguração foi daquele jeito: exposição d",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/808192554_18393445900205517_6095704508645818056_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=AuqchjLXeu8Q7kNvwE_jcZg&_nc_oc=Adoisjr8uWfj3D4Yc_nXzQNJ6U36uiI9KpjSK8CgvJZ8fFNfCIb5R-LkqsPp6p3PadVWEphnEICa3l2vUE9STGzf&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_tpa=Q5bMBQI2c6E6LCXPXt1vJqqKsxfxRtvcTJ4TjlDzemeyCx-5mNp8W5YRArSQOj3zOdYRSSJABwtk1z2-wQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQXspHGU0fchy-uRetgLnAVnAEbH0TkPGctM7zSkaZaueA&oe=6B2B3E21",
+          "url": "https://www.instagram.com/reel/DdO4NYTRJho/",
+          "likes": 307,
+          "views": 14986,
+          "reach": 11489,
+          "interactions": 369,
+          "shares": 31
+        },
+        {
+          "type": "reel",
+          "date": "2026-09-18",
+          "published_at": "18/09/2026 18:24",
+          "title": "No drift, o joaobarion dá aula!🔥 Este final de semana, dias 19 e 20 de setembro, vai rolar mais uma etapa do Ultimate Drift, e a torcida já ",
+          "image": "https://scontent.cdninstagram.com/v/t51.82787-15/815733760_18394274902205517_6265133379148471220_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=40IPAh-KjG0Q7kNvwGm6QzO&_nc_oc=Adqz6RX9PmvVUM7N2thGe9_uxhnKaiVXt4geknNzpSzAkXy3Nr_o_URstLwo-wN47bJc3lbLlkWgXe-24ukKG5X1&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mI1jRvVczx18IAKd2zUwvw&_nc_tpa=Q5bMBQJXROzw5f8DoJA6HnRQXaXkcMNCY_BV57Lr9z_CV9Gwlkn02aPIzY7zrqgoAYZ4s0ibc8JX8Sxv8w&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQXlCNqEy1MGbtXkE5FS9kwaFVXlZQRxkZmxa1zhDhSaBQ&oe=6B2B65F6",
+          "url": "https://www.instagram.com/reel/DdcZHL9zf5S/",
+          "likes": 40,
+          "views": 4198,
+          "reach": 3696,
+          "interactions": 42,
+          "shares": 0
+        }
+      ]
     }
   },
   "stories": {
@@ -1574,6 +1853,49 @@
         "REEL": 163150,
         "STORY": 130337,
         "CAROUSEL_CONTAINER": 49743
+      },
+      "profile_links_taps": {}
+    },
+    "2026-08-30": {
+      "follows_and_unfollows": {
+        "FOLLOWER": 4893,
+        "NON_FOLLOWER": 860
+      },
+      "views": {
+        "POST": 2544,
+        "REEL": 52303,
+        "STORY": 108488,
+        "AD": 725544,
+        "CAROUSEL_CONTAINER": 82404
+      },
+      "profile_links_taps": {}
+    },
+    "2026-09-06": {
+      "follows_and_unfollows": {
+        "FOLLOWER": 4870,
+        "NON_FOLLOWER": 947
+      },
+      "views": {
+        "REEL": 21856,
+        "AD": 619507,
+        "CAROUSEL_CONTAINER": 105235,
+        "STORY": 272403,
+        "POST": 3157
+      },
+      "profile_links_taps": {}
+    },
+    "2026-09-13": {
+      "follows_and_unfollows": {
+        "FOLLOWER": 4519,
+        "NON_FOLLOWER": 772
+      },
+      "views": {
+        "IGTV": 3,
+        "POST": 2524,
+        "AD": 682916,
+        "STORY": 95838,
+        "REEL": 66422,
+        "CAROUSEL_CONTAINER": 72221
       },
       "profile_links_taps": {}
     }

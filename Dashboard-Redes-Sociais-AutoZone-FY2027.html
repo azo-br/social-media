@@ -44,7 +44,7 @@ const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Sao_Paulo'}).f
 let source = 'Fiscal FY2027';
 let period;
 let selected;
-const metricLabels={new_followers:'Novos seguidores',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Alcance',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do perfil',organic_views:'Visualizações orgânicas',paid_views:'Visualizações de anúncios'};
+const metricLabels={new_followers:'Novos seguidores',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Alcance',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do perfil',organic_views:'Visualizações orgânicas'};
 const countLabels={feed:'Publicações no feed',post:'Posts (sem Reels)',reel:'Reels',stories:'Stories'};
 const int=new Intl.NumberFormat('pt-BR');
 const decimal=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
@@ -191,7 +191,7 @@ function render(focusGroup){
       '<h2 class="section-title">Histórico do período</h2>'+history(rows,row);
     return;
   }
-  const kpis=Object.entries(metricLabels).slice(0,!historical?10:8);
+  const kpis=Object.entries(metricLabels).slice(0,!historical?9:8);
   const notes=historical&&row.label==='Sem. 3'?'O relatório P4 Semana 3 cobre nove dias. As variações marcadas “no P4” são as do relatório original e comparam janelas de duração diferente. O alcance foi publicado arredondado em 32,9 mil.':
     historical?'Valores históricos conforme publicados no relatório P4.':
     'Engajamento = interações ÷ alcance × 100. A base de seguidores usa a última captura da semana. O painel exibe — para dados indisponíveis.'+

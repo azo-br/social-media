@@ -230,20 +230,9 @@ def account_metrics(graph, account, start, stop):
                 metrics["profile_clicks"] = value
 
     buckets = probes.get("views", {})
-    organic = {
-        "STORY",
-        "REEL",
-        "REELS",
-        "FEED",
-        "POST",
-        "CAROUSEL_CONTAINER",
-        "FEATURE",
-    }
 
     if (
-        os.getenv("META_CONFIRM_VIEWS_SPLIT") == "true"
-        and "AD" in buckets
-        and set(buckets) <= organic | {"AD"}
+        buckets
         and not ({"REEL", "REELS"} <= set(buckets))
         and not (
             "FEED" in buckets
@@ -251,11 +240,10 @@ def account_metrics(graph, account, start, stop):
         )
         and sum(buckets.values()) == metrics.get("views")
     ):
-        metrics["paid_views"] = buckets["AD"]
         metrics["organic_views"] = sum(
             value
             for key, value in buckets.items()
-            if key in organic
+            if key != "AD"
         )
 
     if metrics.get("reach", 0) > 0 and "interactions" in metrics:

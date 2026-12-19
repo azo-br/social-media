@@ -44,7 +44,7 @@ const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Sao_Paulo'}).f
 let source = 'Fiscal FY2027';
 let period;
 let selected;
-const metricLabels={new_followers:'Novos seguidores',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Alcance',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do perfil',organic_views:'Visualizações orgânicas'};
+const metricLabels={new_followers:'Novos seguidores',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do perfil',organic_views:'Visualizações orgânicas'};
 const countLabels={feed:'Publicações no feed',post:'Posts (sem Reels)',reel:'Reels',stories:'Stories'};
 const int=new Intl.NumberFormat('pt-BR');
 const decimal=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
@@ -120,7 +120,7 @@ function contentCard(item,type){
     if(link.protocol==='https:'&&['instagram.com','www.instagram.com'].includes(link.hostname))url=link.href;
   }catch{}
   const metricRows=[
-    ['Alcance', Number.isFinite(item.reach) ? number(item.reach,'reach') : '—'],
+    ['Pessoas Alcançadas', Number.isFinite(item.reach) ? number(item.reach,'reach') : '—'],
     ['Curtidas e reações', Number.isFinite(item.likes) ? number(item.likes,'likes') : '—'],
     ['Compartilhamentos', Number.isFinite(item.shares) ? number(item.shares,'shares') : '—'],
     ['Visualizações', Number.isFinite(item.views) ? number(item.views,'views') : '—'],
@@ -194,7 +194,7 @@ function render(focusGroup){
   const kpis=Object.entries(metricLabels).slice(0,!historical?9:8);
   const notes=historical&&row.label==='Sem. 3'?'O relatório P4 Semana 3 cobre nove dias. As variações marcadas “no P4” são as do relatório original e comparam janelas de duração diferente. O alcance foi publicado arredondado em 32,9 mil.':
     historical?'Valores históricos conforme publicados no relatório P4.':
-    'Engajamento = interações ÷ alcance × 100. A base de seguidores usa a última captura da semana. O painel exibe — para dados indisponíveis.'+
+    'Engajamento = interações ÷ pessoas alcançadas × 100. A base de seguidores usa a última captura da semana. O painel exibe — para dados indisponíveis.'+
     (Number.isFinite(row.metrics.profile_button_taps)?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':'');
   const next=row.actions||[
     ...(Number.isFinite(row.metrics.profile_clicks)?['Acompanhar toques no link do perfil junto com visitas ao site usando UTMs.']:['Validar a disponibilidade de toques no link do perfil na Meta.']),

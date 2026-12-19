@@ -189,6 +189,9 @@ def account_metrics(graph, account, start, stop):
     for metric, dimension in [
         ("follows_and_unfollows", "follow_type"),
         ("views", "media_product_type"),
+        ("reach", "media_product_type"),
+        ("total_interactions", "media_product_type"),
+        ("comments", "media_product_type"),
         ("profile_links_taps", "contact_button_type"),
     ]:
         items = graph.insights(
@@ -251,7 +254,24 @@ def account_metrics(graph, account, start, stop):
             metrics["interactions"] / metrics["reach"] * 100
         )
 
-    return metrics, probes
+    split = {"organic": {}, "paid": {}}
+    for raw_name, out_key in [
+        ("views", "views"),
+        ("reach", "reach"),
+        ("total_interactions", "interactions"),
+        ("comments", "comments"),
+    ]:
+        b = probes.get(raw_name)
+        if b:
+            split["organic"][out_key] = sum(v for k, v in b.items() if k != "AD")
+            split["paid"][out_key] = b.get("AD", 0)
+
+    for mode in ("organic", "paid"):
+        s = split[mode]
+        if s.get("reach", 0) > 0 and "interactions" in s:
+            s["engagement"] = s["interactions"] / s["reach"] * 100
+
+    return metrics, probes, split
 
 
 def captured_media(graph, item, story=False):
@@ -439,7 +459,7 @@ def weekly_rows(graph, state, account, now, backfill):
             continue
 
         if start < today:
-            metrics, probes = account_metrics(
+            metrics, probes, split = account_metrics(
                 graph,
                 account,
                 start,
@@ -448,6 +468,7 @@ def weekly_rows(graph, state, account, now, backfill):
             state["probes"][start_key] = probes
         else:
             metrics = previous.get("metrics", {})
+            split = previous.get("split", {})
 
         if start == current:
             metrics["followers"] = state["followers"]
@@ -542,6 +563,7 @@ def weekly_rows(graph, state, account, now, backfill):
             "source": "Instagram Insights",
             "partial": partial,
             "metrics": metrics,
+            "split": split,
             "counts": counts,
             "storiesCaptured": len(stories),
             "highlights": top,

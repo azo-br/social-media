@@ -17,7 +17,14 @@
         "profile_clicks": 3190,
         "engagement": 3.082783029047434,
         "organic_views": 250300,
-        "followers": 310540
+        "followers": 310540,
+        "lost_followers": 806,
+        "net_followers": 2308,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 51490,
+        "story_reach": 10758,
+        "followers_expected": 310540,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 5,
@@ -95,10 +102,10 @@
       "split": {
         "organic": {
           "views": 250300,
-          "reach": 47142,
+          "reach": 61419,
           "interactions": 5426,
           "comments": 144,
-          "engagement": 11.509906240719529
+          "engagement": 8.83439977857015
         },
         "paid": {
           "views": 332373,
@@ -106,7 +113,8 @@
           "interactions": 3145,
           "comments": 40,
           "engagement": 1.3621440884245903
-        }
+        },
+        "overlap_reach": 14277
       }
     },
     "2026-10-04": {
@@ -126,7 +134,14 @@
         "profile_clicks": 2869,
         "engagement": 1.4706440638369325,
         "organic_views": 147751,
-        "followers": 312205
+        "followers": 312205,
+        "lost_followers": 854,
+        "net_followers": 1665,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 45891,
+        "story_reach": 10064,
+        "followers_expected": 312205,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 6,
@@ -217,10 +232,10 @@
       "split": {
         "organic": {
           "views": 147751,
-          "reach": 20770,
+          "reach": 32392,
           "interactions": 2158,
           "comments": 59,
-          "engagement": 10.389985556090515
+          "engagement": 6.66213879970363
         },
         "paid": {
           "views": 483224,
@@ -228,7 +243,8 @@
           "interactions": 2878,
           "comments": 61,
           "engagement": 0.8947196617599055
-        }
+        },
+        "overlap_reach": 11622
       }
     },
     "2026-10-11": {
@@ -248,7 +264,14 @@
         "profile_clicks": 3736,
         "engagement": 1.3630493609137495,
         "organic_views": 221383,
-        "followers": 314866
+        "followers": 314866,
+        "lost_followers": 926,
+        "net_followers": 2661,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 118036,
+        "story_reach": 13748,
+        "followers_expected": 314866,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 4,
@@ -313,10 +336,10 @@
       "split": {
         "organic": {
           "views": 221383,
-          "reach": 21731,
+          "reach": 37900,
           "interactions": 2303,
           "comments": 36,
-          "engagement": 10.597763563572776
+          "engagement": 6.076517150395778
         },
         "paid": {
           "views": 631558,
@@ -324,7 +347,8 @@
           "interactions": 3671,
           "comments": 74,
           "engagement": 0.8812846446173459
-        }
+        },
+        "overlap_reach": 16169
       }
     },
     "2026-10-18": {
@@ -344,7 +368,14 @@
         "profile_clicks": 3748,
         "engagement": 1.5878813293743392,
         "organic_views": 238341,
-        "followers": 317338
+        "followers": 317338,
+        "lost_followers": 924,
+        "net_followers": 2472,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 106173,
+        "story_reach": 11058,
+        "followers_expected": 317338,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 6,
@@ -435,10 +466,10 @@
       "split": {
         "organic": {
           "views": 238341,
-          "reach": 27601,
+          "reach": 39230,
           "interactions": 2969,
           "comments": 102,
-          "engagement": 10.756856635629145
+          "engagement": 7.568187611521794
         },
         "paid": {
           "views": 599535,
@@ -446,7 +477,8 @@
           "interactions": 4074,
           "comments": 77,
           "engagement": 0.9794540637486597
-        }
+        },
+        "overlap_reach": 11629
       }
     },
     "2026-10-25": {
@@ -466,7 +498,14 @@
         "profile_clicks": 3587,
         "engagement": 1.3193855433041184,
         "organic_views": 193260,
-        "followers": 319582
+        "followers": 319582,
+        "lost_followers": 1254,
+        "net_followers": 2244,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 62586,
+        "story_reach": 10447,
+        "followers_expected": 319582,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 4,
@@ -531,10 +570,10 @@
       "split": {
         "organic": {
           "views": 193260,
-          "reach": 30961,
+          "reach": 35235,
           "interactions": 2812,
           "comments": 69,
-          "engagement": 9.082393979522625
+          "engagement": 7.980701007520931
         },
         "paid": {
           "views": 617858,
@@ -542,7 +581,8 @@
           "interactions": 3488,
           "comments": 48,
           "engagement": 0.7811275289227696
-        }
+        },
+        "overlap_reach": 4274
       }
     },
     "2026-11-01": {
@@ -562,7 +602,14 @@
         "profile_clicks": 4075,
         "engagement": 1.0294362030953992,
         "organic_views": 197624,
-        "followers": 322415
+        "followers": 322415,
+        "lost_followers": 974,
+        "net_followers": 2833,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 90838,
+        "story_reach": 18578,
+        "followers_expected": 322415,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 4,
@@ -627,10 +674,10 @@
       "split": {
         "organic": {
           "views": 197624,
-          "reach": 27683,
+          "reach": 42448,
           "interactions": 1759,
           "comments": 20,
-          "engagement": 6.354080121374128
+          "engagement": 4.143893705239352
         },
         "paid": {
           "views": 612611,
@@ -638,7 +685,8 @@
           "interactions": 2887,
           "comments": 78,
           "engagement": 0.681487706311138
-        }
+        },
+        "overlap_reach": 14765
       }
     },
     "2026-11-08": {
@@ -658,7 +706,14 @@
         "profile_clicks": 4263,
         "engagement": 1.0935642371858463,
         "organic_views": 206321,
-        "followers": 326605
+        "followers": 326605,
+        "lost_followers": 946,
+        "net_followers": 4190,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 85152,
+        "story_reach": 12110,
+        "followers_expected": 326605,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 6,
@@ -749,10 +804,10 @@
       "split": {
         "organic": {
           "views": 206321,
-          "reach": 22282,
+          "reach": 50078,
           "interactions": 2970,
           "comments": 130,
-          "engagement": 13.329144601023247
+          "engagement": 5.930748033068413
         },
         "paid": {
           "views": 1132068,
@@ -760,7 +815,8 @@
           "interactions": 5474,
           "comments": 95,
           "engagement": 0.7299912518403141
-        }
+        },
+        "overlap_reach": 27796
       }
     },
     "2026-11-15": {
@@ -780,7 +836,14 @@
         "profile_clicks": 3086,
         "engagement": 1.9116942687629577,
         "organic_views": 188304,
-        "followers": 328942
+        "followers": 328942,
+        "lost_followers": 963,
+        "net_followers": 2337,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 70201,
+        "story_reach": 11633,
+        "followers_expected": 328942,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 4,
@@ -845,10 +908,10 @@
       "split": {
         "organic": {
           "views": 188304,
-          "reach": 19022,
+          "reach": 30516,
           "interactions": 3844,
           "comments": 95,
-          "engagement": 20.20818000210283
+          "engagement": 12.596670599030016
         },
         "paid": {
           "views": 352837,
@@ -856,7 +919,8 @@
           "interactions": 1624,
           "comments": 21,
           "engagement": 0.6082237544334044
-        }
+        },
+        "overlap_reach": 11494
       }
     },
     "2026-11-22": {
@@ -876,7 +940,14 @@
         "profile_clicks": 5290,
         "engagement": 4.669544170859675,
         "organic_views": 403585,
-        "followers": 333696
+        "followers": 333696,
+        "lost_followers": 1134,
+        "net_followers": 4754,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 157865,
+        "story_reach": 13772,
+        "followers_expected": 333696,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 6,
@@ -967,10 +1038,10 @@
       "split": {
         "organic": {
           "views": 403585,
-          "reach": 49194,
+          "reach": 71473,
           "interactions": 15593,
           "comments": 518,
-          "engagement": 31.6969549132008
+          "engagement": 21.8166300561051
         },
         "paid": {
           "views": 651145,
@@ -978,8 +1049,12 @@
           "interactions": 5687,
           "comments": 132,
           "engagement": 1.398929955107312
-        }
-      }
+        },
+        "overlap_reach": 22279
+      },
+      "annotations": [
+        "Live na semana: 328 interações e 302 comentários de live entram nos KPIs, sem card correspondente nos Destaques."
+      ]
     },
     "2026-11-29": {
       "start": "2026-11-29",
@@ -998,7 +1073,14 @@
         "profile_clicks": 2906,
         "engagement": 4.232685766552017,
         "organic_views": 237133,
-        "followers": 335024
+        "followers": 335024,
+        "lost_followers": 956,
+        "net_followers": 1328,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 107926,
+        "story_reach": 11503,
+        "followers_expected": 335024,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 7,
@@ -1102,10 +1184,10 @@
       "split": {
         "organic": {
           "views": 237133,
-          "reach": 31113,
+          "reach": 48361,
           "interactions": 6856,
           "comments": 60,
-          "engagement": 22.035804968984028
+          "engagement": 14.176712640350697
         },
         "paid": {
           "views": 235083,
@@ -1113,7 +1195,8 @@
           "interactions": 2029,
           "comments": 40,
           "engagement": 1.1347811253852047
-        }
+        },
+        "overlap_reach": 17248
       }
     },
     "2026-12-06": {
@@ -1133,15 +1216,22 @@
         "profile_clicks": 2811,
         "organic_views": 197081,
         "engagement": 3.100631084584903,
-        "followers": 335586
+        "followers": 335586,
+        "lost_followers": 1055,
+        "net_followers": 562,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 102834,
+        "story_reach": 10801,
+        "followers_expected": 335586,
+        "followers_diff": 0
       },
       "split": {
         "organic": {
           "views": 197081,
-          "reach": 23746,
+          "reach": 37416,
           "interactions": 2255,
           "comments": 45,
-          "engagement": 9.49633622504843
+          "engagement": 6.02683344023947
         },
         "paid": {
           "views": 99676,
@@ -1149,7 +1239,8 @@
           "interactions": 914,
           "comments": 13,
           "engagement": 1.1649396500082847
-        }
+        },
+        "overlap_reach": 13670
       },
       "counts": {
         "feed": 4,
@@ -1229,15 +1320,22 @@
         "profile_clicks": 3631,
         "organic_views": 397903,
         "engagement": 1.3898105219186696,
-        "followers": 337549
+        "followers": 337549,
+        "lost_followers": 920,
+        "net_followers": 2141,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 247992,
+        "story_reach": 149957,
+        "followers_expected": 337727,
+        "followers_diff": -178
       },
       "split": {
         "organic": {
           "views": 397903,
-          "reach": 166583,
+          "reach": 190621,
           "interactions": 3453,
           "comments": 90,
-          "engagement": 2.072840565964114
+          "engagement": 1.81144784677449
         },
         "paid": {
           "views": 383016,
@@ -1245,7 +1343,8 @@
           "interactions": 2935,
           "comments": 33,
           "engagement": 1.001542409434632
-        }
+        },
+        "overlap_reach": 24038
       },
       "counts": {
         "feed": 7,
@@ -1510,7 +1609,11 @@
           "story_clicks": 2
         }
       ],
-      "collectionWarning": "Fechamento sujeito a atraso da Meta"
+      "collectionWarning": "Fechamento sujeito a atraso da Meta",
+      "annotations": [
+        "Alcance de story fora da curva: 149957 pessoas contra mediana de 11633 nas semanas anteriores. Valor a confirmar na Meta, sem causa afirmada.",
+        "Base de seguidores é captura dentro da semana, não fechamento de sábado: base anterior + líquido = 337727, captura exibida 337549 (diferença de -178)."
+      ]
     },
     "2026-09-20": {
       "start": "2026-09-20",
@@ -1529,7 +1632,14 @@
         "profile_clicks": 4443,
         "engagement": 2.7576920411790375,
         "organic_views": 345488,
-        "followers": 308232
+        "followers": 308232,
+        "lost_followers": 798,
+        "net_followers": 3252,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 130337,
+        "story_reach": 11744,
+        "followers_expected": 308232,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 5,
@@ -1607,10 +1717,10 @@
       "split": {
         "organic": {
           "views": 345488,
-          "reach": 19707,
+          "reach": 35750,
           "interactions": 10511,
           "comments": 78,
-          "engagement": 53.33637793677374
+          "engagement": 29.401398601398604
         },
         "paid": {
           "views": 845631,
@@ -1618,7 +1728,8 @@
           "interactions": 4214,
           "comments": 57,
           "engagement": 0.8194394209865165
-        }
+        },
+        "overlap_reach": 16043
       }
     },
     "2026-08-30": {
@@ -1638,7 +1749,12 @@
         "profile_clicks": 5382,
         "organic_views": 245739,
         "engagement": 1.2202153064360945,
-        "followers": 297310
+        "followers": 297310,
+        "lost_followers": 860,
+        "net_followers": 4033,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 108488,
+        "story_reach": 17024
       },
       "counts": {
         "feed": 6,
@@ -1729,10 +1845,10 @@
       "split": {
         "organic": {
           "views": 245739,
-          "reach": 26788,
+          "reach": 48974,
           "interactions": 3324,
           "comments": 139,
-          "engagement": 12.408541137822905
+          "engagement": 6.787274880548863
         },
         "paid": {
           "views": 725544,
@@ -1740,7 +1856,8 @@
           "interactions": 3385,
           "comments": 68,
           "engagement": 0.647186697588871
-        }
+        },
+        "overlap_reach": 22186
       }
     },
     "2026-09-06": {
@@ -1760,7 +1877,14 @@
         "profile_clicks": 5218,
         "organic_views": 402651,
         "engagement": 1.171165782664817,
-        "followers": 301233
+        "followers": 301233,
+        "lost_followers": 947,
+        "net_followers": 3923,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 272403,
+        "story_reach": 40874,
+        "followers_expected": 301233,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 4,
@@ -1825,10 +1949,10 @@
       "split": {
         "organic": {
           "views": 402651,
-          "reach": 59340,
+          "reach": 73409,
           "interactions": 2600,
           "comments": 49,
-          "engagement": 4.381530165149983
+          "engagement": 3.54180005176477
         },
         "paid": {
           "views": 619507,
@@ -1836,7 +1960,8 @@
           "interactions": 3470,
           "comments": 61,
           "engagement": 0.7560785885951973
-        }
+        },
+        "overlap_reach": 14069
       }
     },
     "2026-09-13": {
@@ -1856,7 +1981,14 @@
         "profile_clicks": 4579,
         "organic_views": 237008,
         "engagement": 2.4338300601993486,
-        "followers": 304980
+        "followers": 304980,
+        "lost_followers": 772,
+        "net_followers": 3747,
+        "profile_clicks_source": "website_clicks",
+        "story_views": 95838,
+        "story_reach": 11625,
+        "followers_expected": 304980,
+        "followers_diff": 0
       },
       "counts": {
         "feed": 5,
@@ -1934,10 +2066,10 @@
       "split": {
         "organic": {
           "views": 237008,
-          "reach": 25597,
+          "reach": 41933,
           "interactions": 9263,
           "comments": 151,
-          "engagement": 36.187834511856856
+          "engagement": 22.090000715426992
         },
         "paid": {
           "views": 682916,
@@ -1945,7 +2077,8 @@
           "interactions": 3068,
           "comments": 62,
           "engagement": 0.6377675640729816
-        }
+        },
+        "overlap_reach": 16336
       }
     }
   },

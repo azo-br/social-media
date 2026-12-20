@@ -217,10 +217,20 @@ def account_metrics(graph, account, start, stop):
     elif "FOLLOW" in follows:
         metrics["new_followers"] = follows["FOLLOW"]
 
+    for lost_key in ("NON_FOLLOWER", "UNFOLLOW", "UNFOLLOWER"):
+        if lost_key in follows:
+            metrics["lost_followers"] = follows[lost_key]
+            break
+    if "new_followers" in metrics and "lost_followers" in metrics:
+        metrics["net_followers"] = (
+            metrics["new_followers"] - metrics["lost_followers"]
+        )
+
     link_key = os.getenv("META_PROFILE_LINK_BUCKET")
 
     if link_key in probes.get("profile_links_taps", {}):
         metrics["profile_clicks"] = probes["profile_links_taps"][link_key]
+        metrics["profile_clicks_source"] = "profile_links_taps"
     else:
         items = graph.insights(
             account,
@@ -233,6 +243,9 @@ def account_metrics(graph, account, start, stop):
             value = insights_total(items[0])
             if value is not None:
                 metrics["profile_clicks"] = value
+                # profile_links_taps veio vazio: o valor exibido é o
+                # fallback website_clicks, rotulado como tal no dash.
+                metrics["profile_clicks_source"] = "website_clicks"
 
     buckets = probes.get("views", {})
 
@@ -267,15 +280,32 @@ def account_metrics(graph, account, start, stop):
         if b:
             paid_val = b.get("AD", 0)
             split["paid"][out_key] = paid_val
-            if out_key == "reach" and metrics.get("reach") is not None:
-                split["organic"][out_key] = max(0, metrics["reach"] - paid_val)
-            else:
-                split["organic"][out_key] = sum(v for k, v in b.items() if k != "AD")
+            # Orgânico = soma dos formatos orgânicos da API. Não usar
+            # resíduo total-anúncios: ele exclui quem viu os dois e
+            # infla engajamento. A soma dos formatos pode passar do
+            # total deduplicado (mesma pessoa em mais de um formato
+            # ou em orgânico e anúncio); a sobreposição é explicitada.
+            split["organic"][out_key] = sum(
+                v for k, v in b.items() if k != "AD"
+            )
 
     for mode in ("organic", "paid"):
         s = split[mode]
         if s.get("reach", 0) > 0 and "interactions" in s:
             s["engagement"] = s["interactions"] / s["reach"] * 100
+
+    if metrics.get("reach") is not None:
+        split["overlap_reach"] = (
+            split["organic"].get("reach", 0)
+            + split["paid"].get("reach", 0)
+            - metrics["reach"]
+        )
+    story_views = probes.get("views", {}).get("STORY")
+    if story_views is not None:
+        metrics["story_views"] = story_views
+    story_reach = probes.get("reach", {}).get("STORY")
+    if story_reach is not None:
+        metrics["story_reach"] = story_reach
 
     return metrics, probes, split
 
@@ -345,9 +375,9 @@ def captured_media(graph, item, story=False):
 
 
 # --- Temperatura de viralização: Frio / Morno / Quente ---------------------
-# Score de cada conteúdo contra a mediana histórica da própria conta no
-# mesmo formato (post, reel ou story), usando os destaques já arquivados
-# como base. Componentes (média geométrica ponderada das razões):
+# Score de cada conteúdo contra a mediana da própria conta no
+# mesmo formato (post, reel ou story) em semanas fiscais anteriores,
+# sem a própria semana na baseline. Componentes (média geométrica ponderada das razões):
 #   alcance projetado em 24h  35%   visualizações projetadas em 24h  20%
 #   compartilhamentos/alcance 20%   salvamentos/alcance             15%
 #   comentários/alcance        5%   curtidas/alcance                 5%
@@ -387,13 +417,19 @@ def project(value, age_hours, target_hours):
     return value * growth_fraction(target_hours) / growth_fraction(age_hours)
 
 
-def temperature_baseline(state):
-    """Medianas por formato a partir dos destaques arquivados."""
+def temperature_baseline(state, before=None):
+    """Medianas por formato de semanas anteriores a `before`.
+
+    A própria semana avaliada fica fora da baseline (sem contaminação)
+    e não há histórico fixo sobreposto: só destaques arquivados de
+    semanas fiscais anteriores.
+    """
     samples = {}
-    for week in state.get("weeks", {}).values():
+    for start, week in state.get("weeks", {}).items():
+        if before is not None and start >= before:
+            continue
         for item in week.get("highlights", []):
             samples.setdefault(item["type"], []).append(item)
-            samples.setdefault("all", []).append(item)
 
     baseline = {}
     for kind, items in samples.items():
@@ -416,7 +452,9 @@ def temperature_baseline(state):
 
 
 def temperature_score(kind, snapshot, age_hours, baseline):
-    base = baseline.get(kind) or baseline.get("all")
+    # Sem fallback para outro formato: story sem histórico próprio
+    # fica sem leitura até acumular semanas anteriores.
+    base = baseline.get(kind)
     if not base:
         return None
 
@@ -456,7 +494,7 @@ def temperature_level(score):
 def record_snapshots(state, entries, now):
     """Grava snapshots e atualiza grau/predição. Retorna True se algo mudou."""
     temperature = state.setdefault("temperature", {})
-    baseline = temperature_baseline(state)
+    baselines = {}
     changed = False
 
     for entry in entries:
@@ -566,12 +604,20 @@ def record_snapshots(state, entries, now):
         # limitada a 24h para conteúdo maduro comparar o final com a
         # mediana. Métricas iguais às do último snapshot: mantém o
         # grau, sem commit.
-        if same and "level" in record:
-            score = record.get("score")
-        else:
-            score = temperature_score(
-                entry["type"], snapshot, min(age_hours, 24), baseline
+        published_day = published_at.date()
+        week_start = (
+            published_day - (published_day.weekday() + 1) % 7 * DAY
+        ).isoformat()
+        if week_start not in baselines:
+            baselines[week_start] = temperature_baseline(
+                state, before=week_start
             )
+        score = temperature_score(
+            entry["type"],
+            snapshot,
+            min(age_hours, 24),
+            baselines[week_start],
+        )
         new_state = {
             "early": early,
             "score": score,
@@ -644,7 +690,141 @@ def atomic_write(path, text):
     temporary.replace(path)
 
 
+def normalize_state(state):
+    """Recalcula splits e campos derivados a partir dos probes gravados.
+
+    Corrige o histórico sem inventar dado: alcance orgânico como soma
+    dos formatos (com sobreposição explicitada), engajamento sobre a
+    base certa, seguidores perdidos/líquidos, fonte dos cliques,
+    visualizações/alcance de story da conta e anotações de saltos.
+    """
+    weeks = state.get("weeks", {})
+    probes_all = state.get("probes", {})
+    previous_followers = None
+    previous_story_reach = []
+
+    for start in sorted(weeks):
+        week = weeks[start]
+        metrics = week.setdefault("metrics", {})
+        probes = probes_all.get(start, {})
+        annotations = []
+
+        split = {"organic": {}, "paid": {}}
+        for raw_name, out_key in [
+            ("views", "views"),
+            ("reach", "reach"),
+            ("total_interactions", "interactions"),
+            ("comments", "comments"),
+        ]:
+            breakdown_values = probes.get(raw_name)
+            if breakdown_values:
+                split["paid"][out_key] = breakdown_values.get("AD", 0)
+                split["organic"][out_key] = sum(
+                    value
+                    for key, value in breakdown_values.items()
+                    if key != "AD"
+                )
+        if split["organic"] or split["paid"]:
+            for mode in ("organic", "paid"):
+                part = split[mode]
+                if part.get("reach", 0) > 0 and "interactions" in part:
+                    part["engagement"] = (
+                        part["interactions"] / part["reach"] * 100
+                    )
+            if metrics.get("reach") is not None:
+                split["overlap_reach"] = (
+                    split["organic"].get("reach", 0)
+                    + split["paid"].get("reach", 0)
+                    - metrics["reach"]
+                )
+            week["split"] = split
+
+        if metrics.get("reach", 0) > 0 and "interactions" in metrics:
+            metrics["engagement"] = (
+                metrics["interactions"] / metrics["reach"] * 100
+            )
+
+        follows = probes.get("follows_and_unfollows", {})
+        for lost_key in ("NON_FOLLOWER", "UNFOLLOW", "UNFOLLOWER"):
+            if lost_key in follows:
+                metrics["lost_followers"] = follows[lost_key]
+                break
+        if "new_followers" in metrics and "lost_followers" in metrics:
+            metrics["net_followers"] = (
+                metrics["new_followers"] - metrics["lost_followers"]
+            )
+
+        if "profile_clicks" in metrics and not metrics.get(
+            "profile_clicks_source"
+        ):
+            metrics["profile_clicks_source"] = (
+                "profile_links_taps"
+                if probes.get("profile_links_taps")
+                else "website_clicks"
+            )
+
+        if probes.get("views", {}).get("STORY") is not None:
+            metrics["story_views"] = probes["views"]["STORY"]
+        if probes.get("reach", {}).get("STORY") is not None:
+            metrics["story_reach"] = probes["reach"]["STORY"]
+
+        live_interactions = probes.get("total_interactions", {}).get("LIVE")
+        live_comments = probes.get("comments", {}).get("LIVE")
+        if live_interactions:
+            note = (
+                f"Live na semana: {live_interactions} interações"
+            )
+            if live_comments:
+                note += f" e {live_comments} comentários"
+            note += (
+                " de live entram nos KPIs, sem card correspondente "
+                "nos Destaques."
+            )
+            annotations.append(note)
+
+        story_reach = metrics.get("story_reach")
+        if story_reach and len(previous_story_reach) >= 4:
+            typical = median(previous_story_reach)
+            if typical and story_reach > 3 * typical:
+                annotations.append(
+                    "Alcance de story fora da curva: "
+                    f"{story_reach} pessoas contra mediana de "
+                    f"{round(typical)} nas semanas anteriores. "
+                    "Valor a confirmar na Meta, sem causa afirmada."
+                )
+        if story_reach:
+            previous_story_reach.append(story_reach)
+
+        followers = metrics.get("followers")
+        if (
+            previous_followers is not None
+            and followers is not None
+            and "net_followers" in metrics
+        ):
+            expected = previous_followers + metrics["net_followers"]
+            metrics["followers_expected"] = expected
+            metrics["followers_diff"] = followers - expected
+            if followers != expected:
+                annotations.append(
+                    "Base de seguidores é captura dentro da semana, "
+                    "não fechamento de sábado: base anterior + "
+                    f"líquido = {expected}, captura exibida "
+                    f"{followers} (diferença de {followers - expected})."
+                )
+        if followers is not None:
+            previous_followers = followers
+
+        if annotations:
+            week["annotations"] = annotations
+        else:
+            week.pop("annotations", None)
+
+    return state
+
+
+
 def build(state):
+    normalize_state(state)
     public = sorted(
         state["weeks"].values(),
         key=lambda row: row["start"],
@@ -855,6 +1035,8 @@ def weekly_rows(graph, state, account, now, backfill):
             state["weeks"][start_key]["collectionWarning"] = (
                 "Fechamento sujeito a atraso da Meta"
             )
+
+    normalize_state(state)
 
 
 def light_collection(graph, state, account, now):

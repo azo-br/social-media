@@ -1220,27 +1220,27 @@
       "source": "Instagram Insights",
       "partial": true,
       "metrics": {
-        "views": 780914,
+        "views": 780919,
         "reach": 459631,
         "interactions": 6388,
         "comments": 123,
         "profile_button_taps": 0,
-        "new_followers": 2490,
+        "new_followers": 3061,
         "profile_clicks": 3631,
-        "organic_views": 397899,
+        "organic_views": 397903,
         "engagement": 1.3898105219186696,
         "followers": 337549
       },
       "split": {
         "organic": {
-          "views": 397899,
+          "views": 397903,
           "reach": 166583,
           "interactions": 3453,
           "comments": 90,
           "engagement": 2.072840565964114
         },
         "paid": {
-          "views": 383015,
+          "views": 383016,
           "reach": 293048,
           "interactions": 2935,
           "comments": 33,
@@ -1256,95 +1256,123 @@
       "storiesCaptured": 12,
       "highlights": [
         {
+          "id": "18150894106576893",
           "type": "post",
           "date": "2026-12-14",
           "published_at": "14/12/2026 14:23",
+          "published_iso": "2026-12-14T14:23:01-03:00",
           "title": "Dá uma olhada nas máquinas que passaram por aqui e roubaram a cena no nosso estacionamento! Quer ver a sua máquina brilhando por aqui também",
-          "image": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/958125039_18407970538205517_7812771176027752977_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=6aqzd4dHU7sQ7kNvwFQvYGa&_nc_oc=AdqWPxlut7YFiG72VEbSddAQI--dXzuehEFPyOTG3vhaKqSy0qnDmMK5ZKkMtNvED8o&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=PptjweEmxBgzTSxvqfAk3Q&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXYM9aqGYYQkLGmuT1GNszY98NBz3vpQU1JVU5hRXOGWA&oe=6B2DBEDB",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/958125039_18407970538205517_7812771176027752977_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=6aqzd4dHU7sQ7kNvwEcSZ6e&_nc_oc=AdqRAQIATKx4loLKJaMooMuBg9eDXyK2o1xQqgKHiM094jBslYkTMsjcmPhOjZTY3RA&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=kNpWf2vJMbop00sHs_s2Qg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUZuRAEHXGV2saypeIp416I3ZffFqqy1e5j-cj8JhTe4g&oe=6B2E2F5B",
           "url": "https://www.instagram.com/p/Dg7-xaZn8YC/",
-          "likes": 567,
-          "views": 38712,
-          "reach": 18927,
-          "interactions": 652,
-          "shares": 42
+          "likes": 580,
+          "comments": 13,
+          "views": 39829,
+          "reach": 19496,
+          "interactions": 665,
+          "shares": 42,
+          "saved": 23
         },
         {
+          "id": "18294043489293466",
           "type": "post",
           "date": "2026-12-17",
           "published_at": "17/12/2026 10:24",
+          "published_iso": "2026-12-17T10:24:36-03:00",
           "title": "Atenção, apaixonados por carros! 🚗💨 A agenda de encontros na AutoZone está no ar! Marque aqui nos comentários quem não pode perder isso!",
-          "image": "https://scontent-iad3-2.cdninstagram.com/v/t39.30808-6/972103765_1627128752774324_7161726139066876640_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=cpwsMRCS5JUQ7kNvwE5OcWH&_nc_oc=AdqioL_pEbLnyQtFTc9wXjpShgnG3L_n9g_KlSNjSKfJgzerVYajwly-2Hps6sZJHdY&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=PptjweEmxBgzTSxvqfAk3Q&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXluc_7Zj8kB_kMNdKYk4OmyB4Ig4XwloTnOQXStj0Sbw&oe=6B2D8E5C",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t39.30808-6/972103765_1627128752774324_7161726139066876640_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=cpwsMRCS5JUQ7kNvwGt5AGn&_nc_oc=Adp7FHvZ3WnEgcoJo5ENIILZyiW3x91RcyM49KhIOIrEF7w1QZ_gHV_66ocM0k0uj_4&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=kNpWf2vJMbop00sHs_s2Qg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVNtr1P6Ird9nhYF847fqTj1JTQAyWszB87gH3wJvyqZQ&oe=6B2DFEDC",
           "url": "https://www.instagram.com/p/DhDR32iDqKn/",
-          "likes": 70,
-          "views": 7580,
-          "reach": 3245,
-          "interactions": 89,
-          "shares": 8
+          "likes": 71,
+          "comments": 5,
+          "views": 7818,
+          "reach": 3370,
+          "interactions": 90,
+          "shares": 8,
+          "saved": 3
         },
         {
+          "id": "18111454589530639",
           "type": "post",
           "date": "2026-12-15",
           "published_at": "15/12/2026 18:30",
+          "published_iso": "2026-12-15T18:30:27-03:00",
           "title": "Férias combinam com descanso, não com imprevistos! Prepare seu porta-malas antes de pegar a estrada, arraste para o lado e confira o checkli",
-          "image": "https://scontent-iad6-1.cdninstagram.com/v/t39.30808-6/961467579_1625302492956950_1764662056617485587_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ze7zbuuqo_AQ7kNvwES-tv5&_nc_oc=AdrSq2UDQ_mNsdt_Hpu4s0cZ-t439dTExaRVgS4zkDp437IZEhtDExu9pG8wyAmUASg&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=PptjweEmxBgzTSxvqfAk3Q&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVyMsk6y9cDYxK6eIX3qJeC20TvFL-PC-kxAznFxrlODQ&oe=6B2DA968",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t39.30808-6/961467579_1625302492956950_1764662056617485587_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ze7zbuuqo_AQ7kNvwGXieHX&_nc_oc=Adpgz5ip30Su0-l5a2T9yogP1i1_Mwh_-ijDcL8dnuoFxYAd7wP9qa-dNyVrvmiItHw&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=kNpWf2vJMbop00sHs_s2Qg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUX7ZjM9PfsBaKOmQOZ7OSPSO6tZP1CwcmcCAjN7I31Jg&oe=6B2E19E8",
           "url": "https://www.instagram.com/p/Dg-_4irjpGp/",
           "likes": 17,
-          "views": 4773,
-          "reach": 2147,
+          "comments": 0,
+          "views": 4925,
+          "reach": 2298,
           "interactions": 21,
-          "shares": 1
+          "shares": 1,
+          "saved": 2
         },
         {
+          "id": "18139439233674084",
           "type": "post",
           "date": "2026-12-18",
           "published_at": "18/12/2026 17:42",
+          "published_iso": "2026-12-18T17:42:04-03:00",
           "title": "Mais do que trocar peças, é sobre entregar confiança. 🔧 Celebramos quem cuida da nossa segurança em cada quilômetro rodado! Conte sempre com",
-          "image": "https://scontent-iad3-2.cdninstagram.com/v/t39.30808-6/937677031_1628762722610927_624973780183133950_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=FEuJ5ZbbdvsQ7kNvwFzGaZR&_nc_oc=AdomKLFRllnjcHMBFI1PH4crahNkKTyLVwtnMFLB0FwjcR7m5ji91d4dWg1Pi5AVxOk&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=PptjweEmxBgzTSxvqfAk3Q&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVPTD23-XaY9Qv0RrDXCh3le5Zebl_Z8V4kfjKtHfuApg&oe=6B2D9F91",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t39.30808-6/937677031_1628762722610927_624973780183133950_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=FEuJ5ZbbdvsQ7kNvwFejLI5&_nc_oc=AdrcvUX8FXKecMbWfYFkyU6itveYLhySJ_kV61OP7KeMLmV8VHd73zqbySP5S3Pkdf0&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=kNpWf2vJMbop00sHs_s2Qg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVvljtn-XPGuVgMHMxAFLv2uPwoJj-7odSUt0mTx4eO6Q&oe=6B2E1011",
           "url": "https://www.instagram.com/p/DhGou3-ltxM/",
           "likes": 21,
-          "views": 4336,
-          "reach": 1801,
+          "comments": 1,
+          "views": 4843,
+          "reach": 2066,
           "interactions": 27,
-          "shares": 5
+          "shares": 5,
+          "saved": 0
         },
         {
+          "id": "17944133967403585",
           "type": "reel",
           "date": "2026-12-16",
           "published_at": "16/12/2026 17:57",
+          "published_iso": "2026-12-16T17:57:19-03:00",
           "title": "Esqueça o multiverso: a maior ameaça de fim de ano é o carro te deixar na mão! Ainda bem que os verdadeiros heróis usam macacão, carregam Du",
-          "image": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/954633256_18408308176205517_7627526561052238314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=TCkMX2svluYQ7kNvwEB5N7l&_nc_oc=AdpvWtMozYWOunSlP__HZEx09paip-IImKEa5twAt8etJ2gZw7vEAhayHiL5nLJHTrw&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=PptjweEmxBgzTSxvqfAk3Q&_nc_tpa=Q5bMBQJuD9hnx3MaIAEDnevMZwfRFMtzv3Sd6O_iazvcgMc096lJeF7f1zoOYQ-cVpHpuk7fmeeg8OYGOQ&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQVds9y8xJQX0bsa9ID7fD7O5gjwvAhiw7ZBYqhTiYclUA&oe=6B2D93DF",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/954633256_18408308176205517_7627526561052238314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=TCkMX2svluYQ7kNvwGkbaQy&_nc_oc=AdpusAwpHQAcB5i80EDx7ZXUqe5LkHZGoqKhgLxQIuzWaii7rcmYEWrt8OPCQNGMreo&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=kNpWf2vJMbop00sHs_s2Qg&_nc_tpa=Q5bMBQLYQgogdPktefK8fgSt-uVs9djHPinGvEnMJovRYv8FH8yrRj_liRYaOFqyDPzl4ccJxQmOdsUOJg&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQWI_MIgdw3uX6BPtAq1ApGwrZaCuR3QBPenZ_XuFaZOfQ&oe=6B2E045F",
           "url": "https://www.instagram.com/reel/DhBgztqTmyk/",
-          "likes": 223,
-          "views": 11401,
-          "reach": 8378,
-          "interactions": 328,
-          "shares": 73
+          "likes": 224,
+          "comments": 7,
+          "views": 11607,
+          "reach": 8540,
+          "interactions": 329,
+          "shares": 73,
+          "saved": 11
         },
         {
+          "id": "18357235405271270",
           "type": "reel",
           "date": "2026-12-13",
           "published_at": "13/12/2026 12:01",
+          "published_iso": "2026-12-13T12:01:27-03:00",
           "title": "🚗🔥 A inauguração da AutoZone de Petrópolis foi um sucesso absoluto! Que encontro de carros inesquecível, com a presença ilustre do público d",
-          "image": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/958125386_18407785525205517_4191571837077651183_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=FQEB9t8FVbYQ7kNvwEdnTqq&_nc_oc=Adqb064oBMMCc49V8E7QF5aIkXE0eDi4Jekej9NZ5rN2gvPboU9Zzy2IMcCGsDyJfHI&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=PptjweEmxBgzTSxvqfAk3Q&_nc_tpa=Q5bMBQLryHSDiZ-Bu9urolQyj1rtDOwEGrogvgcShAJgaaKgXKuhFPBrWrqgCc-ru_DTBGPAL3hLKlDhAg&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQXW6T_HZAAnAO-KBN9wK7YKtcWoDLk6XBe1rcP_34kpOw&oe=6B2DAAB5",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/958125386_18407785525205517_4191571837077651183_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=FQEB9t8FVbYQ7kNvwENAGaR&_nc_oc=AdqVeMFOB5eL1leulxKGk2Bbez7Fuu7pxIgV16MQdTNjOHjK3UKjJEWJU_vyt4JMxEw&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=kNpWf2vJMbop00sHs_s2Qg&_nc_tpa=Q5bMBQKz9fNrGGaTUc8_yTdSVHLU0PC-dvFBU_bNuugWfxL9Ipt-WydNj0bXhTXwBeDpfhFk7m-1cCFk5w&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQVXIieYSS5s0DEsF808ITA7AvkN8bcJoWvjrc4SGW4kEw&oe=6B2E1B35",
           "url": "https://www.instagram.com/reel/Dg5JhOKTZlv/",
-          "likes": 181,
-          "views": 5201,
-          "reach": 4003,
-          "interactions": 229,
-          "shares": 20
+          "likes": 182,
+          "comments": 12,
+          "views": 5245,
+          "reach": 4025,
+          "interactions": 230,
+          "shares": 20,
+          "saved": 3
         },
         {
+          "id": "18139582691501342",
           "type": "reel",
           "date": "2026-12-14",
           "published_at": "14/12/2026 18:00",
+          "published_iso": "2026-12-14T18:00:06-03:00",
           "title": "🏁🔥 Velocidade, adrenalina e muita emoção para fechar o ano! O último grande encontro da temporada reuniu Ultimate Drift e Stock Car no Autód",
-          "image": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/958291150_18407982430205517_9102380088674663583_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=b6G2sh03_oEQ7kNvwEccyBO&_nc_oc=Adr9dmywdKmrWH3KdROCOypyiIzf4M83FxHYqpry0nH5R1TgtU89Xw7mXL6T65nXbvo&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=PptjweEmxBgzTSxvqfAk3Q&_nc_tpa=Q5bMBQIz8fzsgGQi3j998hrNcyYLVkyAB8_kI-_NVBId9Se2pjZEJZJKfl5lqtZNbWVMdCM5kvbQcPeFSw&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQUSaAx1KU48NtvSZ00WOQLdVQgWU5u4R_HiO3VKrnXEtw&oe=6B2DB108",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/958291150_18407982430205517_9102380088674663583_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=b6G2sh03_oEQ7kNvwHJZiOX&_nc_oc=AdriKS4ZyfQSR2b9Ua8tQHcYr6IfhG-enwEm-gR5lOwK6RxtxVI16QueiSC-FVqDhDY&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=kNpWf2vJMbop00sHs_s2Qg&_nc_tpa=Q5bMBQLhPQq3DNmc9GrC4wvgaTbZzinzi358Ta_9y7HO9WqZcQQLWHyh11IzOBYp1vWI1caT2uV0nM7VGw&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQWN57yy93FpTFnP--Nx_ITXLKjFDDBryEg-EBSgVSgzvQ&oe=6B2E2188",
           "url": "https://www.instagram.com/reel/Dg8Xo0UBC9k/",
           "likes": 81,
-          "views": 4490,
-          "reach": 3815,
+          "comments": 0,
+          "views": 4586,
+          "reach": 3873,
           "interactions": 93,
-          "shares": 7
+          "shares": 7,
+          "saved": 2
         },
         {
           "type": "story",
@@ -2056,6 +2084,61 @@
       "interactions": 8,
       "shares": 0,
       "story_clicks": 0
+    },
+    "18117501572579594": {
+      "id": "18117501572579594",
+      "type": "story",
+      "date": "2026-12-20",
+      "published_at": "20/12/2026 18:09",
+      "published_iso": "2026-12-20T18:09:04-03:00",
+      "title": "Story · 20/12 às 18h09",
+      "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/961433700_945596341880112_5851311471278645792_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=cX7_C1Jy89EQ7kNvwGxzGky&_nc_oc=AdrY6ZuaJCC_KCQp_CzLpE9-z9VgN5i8zF-xsStL8Cort2NLad8nF0QIbMmF86r1Ni0&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=8vs4Fjbg1UrdnGUcr2Hx1Q&_nc_tpa=Q5bMBQKJ0rY4DCl15RqGjRKhwJrMARkNYUCmkhsGV2OMG3wuyFMg_g1xgoGjrhS4B911cj2UBDX0PnaoCw&_nc_ct=FQQlABUKLDwVChUKAAAA&oh=00_AQV4PMvBkWWLDj-9Iz-Qay9UlGcl1LJo9Vtf210WppK7Ig&oe=6B2E25DD"
+    },
+    "18127223809737193": {
+      "id": "18127223809737193",
+      "type": "story",
+      "date": "2026-12-20",
+      "published_at": "20/12/2026 18:07",
+      "published_iso": "2026-12-20T18:07:47-03:00",
+      "title": "Story · 20/12 às 18h07",
+      "image": "https://scontent-dfw5-3.cdninstagram.com/v/t51.71878-15/961633720_994378920167521_8864654933285008716_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=Uj0UdTUu4ugQ7kNvwHKJ_aS&_nc_oc=Adq0itIoE4XWAihnqOxeYfwreFSbzl07Kob--5lhCJk6IIzi5hnyXnqLStcvJSBT1vQ&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=8vs4Fjbg1UrdnGUcr2Hx1Q&_nc_tpa=Q5bMBQLI84MWqxcUtWHqan4D44rA68OV7UtzD6ZhoyNTzwq-kvgW5zVwQ5gE4W7z0vqtpDJyYwCcKSHhmQ&_nc_ct=FQQlABUKLDwVChUKAAAA&oh=00_AQXAtgNQ_ofxOBee2GX0WBF5QTdHshqAoKmAohfauzyReQ&oe=6B2E2B81"
+    },
+    "18135573481856107": {
+      "id": "18135573481856107",
+      "type": "story",
+      "date": "2026-12-20",
+      "published_at": "20/12/2026 18:05",
+      "published_iso": "2026-12-20T18:05:51-03:00",
+      "title": "Story · 20/12 às 18h05",
+      "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/968421765_3015620935437555_3296788551692241003_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=CcWkHX8wmHEQ7kNvwHmNV5m&_nc_oc=AdrBGktaWxaaJfLK2YsFtaTRIEBZJHl6G3aJsZfKSuBpyzATV2etCxZ-XcU1dsjfJu4&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=8vs4Fjbg1UrdnGUcr2Hx1Q&_nc_tpa=Q5bMBQL559OiyiIKbrYvx9rZbOMrfq9P5jFnMnKm8zeXOr5tNLMIlW9mEEEImC_PnAcS-tGQgPHG2D56kw&_nc_ct=FQQlABUKLDwVChUKAAAA&oh=00_AQVhJmkpXtQ8DMmOaWoQGtFvrQeoPHk9IjSTmZhbgp8Qug&oe=6B2E10B3",
+      "views": 140,
+      "reach": 13,
+      "interactions": 3,
+      "shares": 0,
+      "story_clicks": 0
+    },
+    "18423918253084400": {
+      "id": "18423918253084400",
+      "type": "story",
+      "date": "2026-12-20",
+      "published_at": "20/12/2026 18:00",
+      "published_iso": "2026-12-20T18:00:33-03:00",
+      "title": "Story · 20/12 às 18h00",
+      "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/958151775_4768188370089192_6910484907198193756_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=E-MyXXVyjFYQ7kNvwEa4uu7&_nc_oc=AdrCo8M-gO0lOmzjEW9O3889WRgpGmtYjT6t_K0Za9O9uHNTZCK3WxitqhHKNipRM1Y&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=8vs4Fjbg1UrdnGUcr2Hx1Q&_nc_tpa=Q5bMBQKDpG3jq6YyohPfvDJywtJtW8uLKYN4AyvO--yAzWajfkFhR-2DZ_QzOlLqVBKC9eDtOstwfrRzMw&_nc_ct=FQQlABUKLDwVChUKAAAA&oh=00_AQVgUAC5qyPqz4ETyQZ1ztim61xyMzorUmDupcVIW6wJig&oe=6B2E13FB"
+    },
+    "18033578915924112": {
+      "id": "18033578915924112",
+      "type": "story",
+      "date": "2026-12-20",
+      "published_at": "20/12/2026 17:57",
+      "published_iso": "2026-12-20T17:57:48-03:00",
+      "title": "Story · 20/12 às 17h57",
+      "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/958289282_2289575968575954_6167769355477302415_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=TnM0FDWX4Q4Q7kNvwF7N6is&_nc_oc=AdoY5ZaBvEgWf4qFTQWwSjN-2DL7F8NoJ3qrWtvsufT3dKffVd6TmhOwGuIDGfrhZxQ&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=8vs4Fjbg1UrdnGUcr2Hx1Q&_nc_tpa=Q5bMBQLsjIycBF25ELjMkwNzSXmSCBC_I-Y3cl4Bnbd0cpq5ZapJ0IBxR4MvMgKjAiUWlMbD_G217odAlA&_nc_ct=FQQlABUKLDwVChUKAAAA&oh=00_AQXKGApzQBnyT_di61B_dDrhzH_6l0eIeJZR1bs43tMMiA&oe=6B2E0E37",
+      "views": 289,
+      "reach": 19,
+      "interactions": 3,
+      "shares": 0,
+      "story_clicks": 0
     }
   },
   "polls": [
@@ -2082,7 +2165,8 @@
     "2026-12-20T00:42:39-03:00",
     "2026-12-20T01:55:00-03:00",
     "2026-12-20T05:56:04-03:00",
-    "2026-12-20T10:08:07-03:00"
+    "2026-12-20T10:08:07-03:00",
+    "2026-12-20T18:15:53-03:00"
   ],
   "probes": {
     "2026-09-27": {
@@ -2474,31 +2558,31 @@
     },
     "2026-12-13": {
       "follows_and_unfollows": {
-        "FOLLOWER": 2490,
-        "NON_FOLLOWER": 803
+        "FOLLOWER": 3061,
+        "NON_FOLLOWER": 920
       },
       "views": {
-        "CAROUSEL_CONTAINER": 73319,
-        "REEL": 73998,
+        "CAROUSEL_CONTAINER": 73321,
+        "REEL": 73999,
         "STORY": 247992,
-        "AD": 383015,
-        "POST": 2192,
+        "AD": 383016,
+        "POST": 2193,
         "CAROUSEL_ITEM": 398
       },
       "reach": {
         "IGTV": 1,
-        "REEL": 14676,
+        "CAROUSEL_ITEM": 106,
         "CAROUSEL_CONTAINER": 23901,
+        "REEL": 14676,
         "STORY": 149957,
         "AD": 293048,
-        "POST": 1980,
-        "CAROUSEL_ITEM": 106
+        "POST": 1980
       },
       "total_interactions": {
         "POST": 1010,
+        "REEL": 1970,
         "STORY": 473,
-        "AD": 2935,
-        "REEL": 1970
+        "AD": 2935
       },
       "comments": {
         "POST": 31,
@@ -2647,6 +2731,200 @@
     }
   },
   "account": "17841406165492228",
-  "followers": 337687,
-  "updatedAt": "2026-12-20T10:08:07-03:00"
+  "followers": 337853,
+  "updatedAt": "2026-12-20T18:15:53-03:00",
+  "temperature": {
+    "18150894106576893": {
+      "type": "post",
+      "published_iso": "2026-12-14T14:23:01-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00",
+          "views": 39829,
+          "reach": 19496,
+          "likes": 580,
+          "comments": 13,
+          "shares": 42,
+          "saved": 23
+        }
+      ],
+      "early": false,
+      "score": 2.27,
+      "level": "Quente"
+    },
+    "18294043489293466": {
+      "type": "post",
+      "published_iso": "2026-12-17T10:24:36-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00",
+          "views": 7818,
+          "reach": 3370,
+          "likes": 71,
+          "comments": 5,
+          "shares": 8,
+          "saved": 3
+        }
+      ],
+      "early": false,
+      "score": 0.89,
+      "level": "Morno"
+    },
+    "18111454589530639": {
+      "type": "post",
+      "published_iso": "2026-12-15T18:30:27-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00",
+          "views": 4925,
+          "reach": 2298,
+          "likes": 17,
+          "comments": 0,
+          "shares": 1,
+          "saved": 2
+        }
+      ],
+      "early": false,
+      "score": 0.36,
+      "level": "Frio"
+    },
+    "18139439233674084": {
+      "type": "post",
+      "published_iso": "2026-12-18T17:42:04-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00",
+          "views": 4843,
+          "reach": 2066,
+          "likes": 21,
+          "comments": 1,
+          "shares": 5,
+          "saved": 0
+        }
+      ],
+      "early": false,
+      "score": 0.31,
+      "level": "Frio"
+    },
+    "17944133967403585": {
+      "type": "reel",
+      "published_iso": "2026-12-16T17:57:19-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00",
+          "views": 11607,
+          "reach": 8540,
+          "likes": 224,
+          "comments": 7,
+          "shares": 73,
+          "saved": 11
+        }
+      ],
+      "early": false,
+      "score": 1.86,
+      "level": "Quente"
+    },
+    "18357235405271270": {
+      "type": "reel",
+      "published_iso": "2026-12-13T12:01:27-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00",
+          "views": 5245,
+          "reach": 4025,
+          "likes": 182,
+          "comments": 12,
+          "shares": 20,
+          "saved": 3
+        }
+      ],
+      "early": false,
+      "score": 1.11,
+      "level": "Morno"
+    },
+    "18139582691501342": {
+      "type": "reel",
+      "published_iso": "2026-12-14T18:00:06-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00",
+          "views": 4586,
+          "reach": 3873,
+          "likes": 81,
+          "comments": 0,
+          "shares": 7,
+          "saved": 2
+        }
+      ],
+      "early": false,
+      "score": 0.59,
+      "level": "Frio"
+    },
+    "18117501572579594": {
+      "type": "story",
+      "published_iso": "2026-12-20T18:09:04-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00"
+        }
+      ],
+      "early": true,
+      "score": null,
+      "level": null
+    },
+    "18127223809737193": {
+      "type": "story",
+      "published_iso": "2026-12-20T18:07:47-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00"
+        }
+      ],
+      "early": true,
+      "score": null,
+      "level": null
+    },
+    "18135573481856107": {
+      "type": "story",
+      "published_iso": "2026-12-20T18:05:51-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00",
+          "views": 140,
+          "reach": 13,
+          "shares": 0
+        }
+      ],
+      "early": true,
+      "score": 0.06,
+      "level": "Frio"
+    },
+    "18423918253084400": {
+      "type": "story",
+      "published_iso": "2026-12-20T18:00:33-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00"
+        }
+      ],
+      "early": true,
+      "score": null,
+      "level": null
+    },
+    "18033578915924112": {
+      "type": "story",
+      "published_iso": "2026-12-20T17:57:48-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-20T18:15:53-03:00",
+          "views": 289,
+          "reach": 19,
+          "shares": 0
+        }
+      ],
+      "early": true,
+      "score": 0.06,
+      "level": "Frio"
+    }
+  }
 }

@@ -25,6 +25,9 @@ METRICS = {
     "total_interactions": "interactions",
     "comments": "comments",
     "profile_links_taps": "profile_button_taps",
+    # viewers: alcance deduplicado recomendado pela Meta como mais
+    # preciso que reach; gravado como evidência, sem breakdown.
+    "viewers": "viewers",
 }
 
 
@@ -188,13 +191,20 @@ def account_metrics(graph, account, start, stop):
             if value is not None:
                 metrics[METRICS[name]] = value
 
-    for metric, dimension in [
-        ("follows_and_unfollows", "follow_type"),
-        ("views", "media_product_type"),
-        ("reach", "media_product_type"),
-        ("total_interactions", "media_product_type"),
-        ("comments", "media_product_type"),
-        ("profile_links_taps", "contact_button_type"),
+    # Probes de evidência: além do recorte por formato, reach/views por
+    # seguidor/não-seguidor. É o que distingue, numa semana fora da
+    # curva (ex.: alcance de story WK16), audiência nova de não
+    # seguidores (cara de anúncio/placement) de audiência da base.
+    # Nota: views usa "follower_type", reach usa "follow_type".
+    for metric, dimension, probe_key in [
+        ("follows_and_unfollows", "follow_type", "follows_and_unfollows"),
+        ("views", "media_product_type", "views"),
+        ("reach", "media_product_type", "reach"),
+        ("total_interactions", "media_product_type", "total_interactions"),
+        ("comments", "media_product_type", "comments"),
+        ("profile_links_taps", "contact_button_type", "profile_links_taps"),
+        ("reach", "follow_type", "reach_by_follow_type"),
+        ("views", "follower_type", "views_by_follower_type"),
     ]:
         items = graph.insights(
             account,
@@ -205,7 +215,7 @@ def account_metrics(graph, account, start, stop):
         )
 
         if items:
-            probes[metric] = breakdown(items[0])
+            probes[probe_key] = breakdown(items[0])
 
     follows = probes.get("follows_and_unfollows", {})
     follow_key = os.getenv("META_NEW_FOLLOWERS_BUCKET")
@@ -226,26 +236,34 @@ def account_metrics(graph, account, start, stop):
             metrics["new_followers"] - metrics["lost_followers"]
         )
 
-    link_key = os.getenv("META_PROFILE_LINK_BUCKET")
+    # Cliques no link do site x botões de contato são métricas
+    # diferentes e não se substituem:
+    # - profile_links_taps (total em profile_button_taps, breakdown
+    #   contact_button_type em probes) conta só botões de contato do
+    #   perfil: endereço, ligar, e-mail, texto, reservar. NÃO inclui
+    #   o link da bio/site. Total 0 com breakdown vazio nas 16
+    #   semanas é consistente com nenhum toque nesses botões (ou
+    #   botões não configurados), não com falta de permissão: a
+    #   mesma chamada retorna as demais métricas e a Meta devolve
+    #   conjunto vazio, não erro, quando não há dado.
+    # - website_clicks é a métrica de toques no link do site do
+    #   perfil. A Meta retirou a série temporal dela em 08/01/2025
+    #   e ela saiu da tabela atual da API, sem substituta de conta;
+    #   o total_value segue respondendo nesta conta, mas pode parar
+    #   sem aviso. Por isso a fonte fica gravada e rotulada.
+    items = graph.insights(
+        account,
+        ["website_clicks"],
+        context="link do perfil",
+        **params,
+    )
 
-    if link_key in probes.get("profile_links_taps", {}):
-        metrics["profile_clicks"] = probes["profile_links_taps"][link_key]
-        metrics["profile_clicks_source"] = "profile_links_taps"
-    else:
-        items = graph.insights(
-            account,
-            ["website_clicks"],
-            context="link do perfil",
-            **params,
-        )
-
-        if items:
-            value = insights_total(items[0])
-            if value is not None:
-                metrics["profile_clicks"] = value
-                # profile_links_taps veio vazio: o valor exibido é o
-                # fallback website_clicks, rotulado como tal no dash.
-                metrics["profile_clicks_source"] = "website_clicks"
+    if items:
+        value = insights_total(items[0])
+        if value is not None:
+            metrics["profile_clicks"] = value
+            metrics["profile_clicks_source"] = "website_clicks"
+            probes["website_clicks"] = {"total": value}
 
     buckets = probes.get("views", {})
 
@@ -370,6 +388,22 @@ def captured_media(graph, item, story=False):
 
         if key and value is not None:
             featured[key] = value
+
+    # Evidência de cliques no link da bio por conteúdo:
+    # profile_activity com breakdown action_type inclui
+    # BIO_LINK_CLICKED. Não substitui o total da conta
+    # (website_clicks), mas permite conferir a ordem de grandeza
+    # quando a métrica de conta parar de responder.
+    activity = graph.insights(
+        item["id"],
+        ["profile_activity"],
+        context=kind,
+        breakdown="action_type",
+    )
+    if activity:
+        actions = breakdown(activity[0])
+        if "BIO_LINK_CLICKED" in actions:
+            featured["bio_link_clicks"] = actions["BIO_LINK_CLICKED"]
 
     return featured
 
@@ -757,11 +791,10 @@ def normalize_state(state):
         if "profile_clicks" in metrics and not metrics.get(
             "profile_clicks_source"
         ):
-            metrics["profile_clicks_source"] = (
-                "profile_links_taps"
-                if probes.get("profile_links_taps")
-                else "website_clicks"
-            )
+            # profile_links_taps nunca foi fonte de clique no link
+            # do site (é botão de contato); a fonte gravada é
+            # website_clicks.
+            metrics["profile_clicks_source"] = "website_clicks"
 
         if probes.get("views", {}).get("STORY") is not None:
             metrics["story_views"] = probes["views"]["STORY"]
@@ -786,11 +819,30 @@ def normalize_state(state):
         if story_reach and len(previous_story_reach) >= 4:
             typical = median(previous_story_reach)
             if typical and story_reach > 3 * typical:
+                story_views = metrics.get("story_views")
+                ratio = (
+                    f" Visualizações/alcance de story: "
+                    f"{story_views / story_reach:.2f}, contra "
+                    "4,56–11,46 nas semanas anteriores e cerca de "
+                    "1,3 no bucket AD: padrão de audiência paga, "
+                    "não de story orgânico."
+                    if story_views
+                    else ""
+                )
                 annotations.append(
                     "Alcance de story fora da curva: "
                     f"{story_reach} pessoas contra mediana de "
-                    f"{round(typical)} nas semanas anteriores. "
-                    "Valor a confirmar na Meta, sem causa afirmada."
+                    f"{round(typical)} nas semanas anteriores."
+                    + ratio
+                    + " Hipótese a confirmar na Meta: anúncio em "
+                    "placement de Stories ou story impulsionado "
+                    "classificado no bucket STORY do breakdown "
+                    "media_product_type, em vez de AD. Os stories "
+                    "orgânicos capturados na semana somam só uma "
+                    "fração dessas visualizações. Sem causa "
+                    "afirmada; probes reach_by_follow_type e "
+                    "views_by_follower_type gravam a evidência "
+                    "nas próximas coletas."
                 )
         if story_reach:
             previous_story_reach.append(story_reach)

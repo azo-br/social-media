@@ -64,7 +64,7 @@ const viewMetrics=row=>{
   if(traffic==='paid')return row.split.paid||{};
   return row.split.organic||{};
 };
-const metricLabels={new_followers:'Novos seguidores (bruto)',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do perfil',organic_views:'Visualizações orgânicas'};
+const metricLabels={new_followers:'Novos seguidores (bruto)',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do site',organic_views:'Visualizações orgânicas'};
 const countLabels={feed:'Publicações no feed',post:'Posts (sem Reels)',reel:'Reels',stories:'Stories capturados'};
 const int=new Intl.NumberFormat('pt-BR');
 const decimal=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -302,9 +302,9 @@ function render(focusGroup){
     'Todos: total deduplicado da conta. Visualizações, Interações e Comentários são a soma de orgânico + pago; em Pessoas Alcançadas, orgânico (soma dos formatos) + pago passa deste total pela sobreposição de pessoas entre formatos e anúncio.'+overlapNote+' Engajamento = interações ÷ pessoas alcançadas × 100.';
   const clicksFallback=row.metrics.profile_clicks_source==='website_clicks';
   const accountNotes='Consolidado geral do perfil (Orgânico + Tráfego Pago). A API do Instagram não separa seguidores nem cliques por origem de tráfego. Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado.'+
-    (clicksFallback?' Cliques exibidos são o fallback website_clicks da API, porque profile_links_taps veio vazio; não são necessariamente toques no link do perfil.':'')+
+    (clicksFallback?' Cliques no link do site vêm de website_clicks, a métrica de toques no link do perfil; a Meta retirou a série dela em 2025 e ela pode parar de responder, sem substituta de conta. profile_links_taps é outra métrica, só botões de contato (endereço, ligar, e-mail, texto), e não inclui o link do site.':'')+
     (row.metrics.profile_button_taps>0?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':
-     row.metrics.profile_button_taps===0?' Ações nos botões do perfil: 0 na API nesta semana (métrica possivelmente indisponível, a confirmar).':'');
+     row.metrics.profile_button_taps===0?' Botões de contato do perfil (profile_links_taps): 0 toques registrados nesta semana.':'');
   const next=row.actions||[
     ...(Number.isFinite(row.metrics.profile_clicks)?['Acompanhar toques no link do perfil junto com visitas ao site usando UTMs.']:['Validar a disponibilidade de toques no link do perfil na Meta.']),
     ...(Number.isFinite(row.counts?.stories)?['Comparar alcance dos Stories capturados e avaliar a posição do link nas sequências.']:['Conferir cobertura da coleta de Stories antes de comparar o volume semanal.']),
@@ -313,7 +313,7 @@ function render(focusGroup){
     kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable,false,row.reported?.[key],deltaSuffix)).join('')+
     '</div><p class="muted note">'+notes+'</p>'+
     '<h2 class="section-title">Métricas gerais da conta (Orgânico + Tráfego Pago)</h2><div class="kpis">'+
-    accountKpis.map(([key,label])=>card(key==='profile_clicks'&&clicksFallback?'Cliques no site (fallback website_clicks)':label,row.metrics[key],key,previous?.metrics[key],comparable,false,row.reported?.[key],deltaSuffix)).join('')+
+    accountKpis.map(([key,label])=>card(key==='profile_clicks'&&clicksFallback?'Cliques no link do site (website_clicks)':label,row.metrics[key],key,previous?.metrics[key],comparable,false,row.reported?.[key],deltaSuffix)).join('')+
     '</div><p class="muted note">'+accountNotes+'</p>'+
     (analysis(row,previous,comparable)?'<h2 class="section-title">Análise ('+modeLabel+')</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>':'')+
     '<h2 class="section-title">Volume de publicações</h2><div class="cards">'+Object.entries(countLabels).map(([key,label])=>{

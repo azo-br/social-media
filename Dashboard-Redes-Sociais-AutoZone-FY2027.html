@@ -226,9 +226,9 @@ function render(focusGroup){
     trafficModes.map(([val,label])=>'<button type="button" data-traffic="'+val+'" aria-pressed="'+(traffic===val)+'">'+label+'</button>').join('')+'</div>';
   const notes=historical&&row.label==='Sem. 3'?'O relatório P4 Semana 3 cobre nove dias. As variações marcadas “no P4” são as do relatório original e comparam janelas de duração diferente. O alcance foi publicado arredondado em 32,9 mil.':
     historical?'Valores históricos conforme publicados no relatório P4.':
-    traffic==='organic'?'Recorte 100% Orgânico (Post, Reel, Story e Carrossel). Visualizações, Interações e Comentários somam exatamente com Tráfego Pago = Todos. Em Pessoas Alcançadas, a API retorna o alcance por formato orgânico (pode haver sobreposição entre formatos). Engajamento = interações ÷ pessoas alcançadas × 100.':
-    traffic==='paid'?'Recorte 100% Tráfego Pago (anúncios). Visualizações, Interações e Comentários somam exatamente com Orgânico = Todos. Pessoas Alcançadas mostra o alcance único em anúncios. Engajamento = interações ÷ pessoas alcançadas × 100.':
-    'Consolidado de conteúdo (Orgânico + Tráfego Pago). Pessoas Alcançadas é deduplicado pela Meta entre orgânico e anúncios. Engajamento = interações ÷ pessoas alcançadas × 100.';
+    traffic==='organic'?'Recorte 100% Orgânico. Visualizações, Pessoas Alcançadas, Interações e Comentários somam exatamente com Tráfego Pago = Todos (Pessoas Alcançadas orgânicas calculadas por diferença deduplicada: Total − Anúncios). Engajamento = interações ÷ pessoas alcançadas × 100.':
+    traffic==='paid'?'Recorte 100% Tráfego Pago (anúncios). Visualizações, Pessoas Alcançadas, Interações e Comentários somam exatamente com Orgânico = Todos. Engajamento = interações ÷ pessoas alcançadas × 100.':
+    'Consolidado de conteúdo (Orgânico + Tráfego Pago = Todos em Visualizações, Pessoas Alcançadas, Interações e Comentários). Engajamento = interações ÷ pessoas alcançadas × 100.';
   const accountNotes='Consolidado geral do perfil (Orgânico + Tráfego Pago). A API do Instagram não separa seguidores nem cliques no link do perfil por origem de tráfego.'+
     (row.metrics.profile_button_taps>0?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':'');
   const next=row.actions||[

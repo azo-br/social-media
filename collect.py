@@ -263,8 +263,12 @@ def account_metrics(graph, account, start, stop):
     ]:
         b = probes.get(raw_name)
         if b:
-            split["organic"][out_key] = sum(v for k, v in b.items() if k != "AD")
-            split["paid"][out_key] = b.get("AD", 0)
+            paid_val = b.get("AD", 0)
+            split["paid"][out_key] = paid_val
+            if out_key == "reach" and metrics.get("reach") is not None:
+                split["organic"][out_key] = max(0, metrics["reach"] - paid_val)
+            else:
+                split["organic"][out_key] = sum(v for k, v in b.items() if k != "AD")
 
     for mode in ("organic", "paid"):
         s = split[mode]

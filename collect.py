@@ -1,12 +1,14 @@
 """Read Instagram Insights, archive weekly data and build the static dashboard."""
 import argparse
 import json
+import math
 import os
 import re
 import sys
 import time
 from datetime import date, datetime, time as clock, timedelta
 from pathlib import Path
+from statistics import median
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -290,9 +292,11 @@ def captured_media(graph, item, story=False):
     }[kind]
 
     featured = {
+        "id": item["id"],
         "type": kind,
         "date": stamp.date().isoformat(),
         "published_at": stamp.strftime("%d/%m/%Y %H:%M"),
+        "published_iso": stamp.isoformat(timespec="seconds"),
         "title": title or f"{kind_label} · {stamp:%d/%m às %Hh%M}",
     }
 
@@ -307,12 +311,18 @@ def captured_media(graph, item, story=False):
     if like_count is not None:
         featured["likes"] = like_count
 
+    comments_count = integer(item.get("comments_count"))
+    if comments_count is not None:
+        featured["comments"] = comments_count
+
     field_names = {
         "views": "views",
         "reach": "reach",
         "total_interactions": "interactions",
         "likes": "likes",
         "shares": "shares",
+        "saved": "saved",
+        "comments": "comments",
     }
 
     if story:
@@ -332,6 +342,268 @@ def captured_media(graph, item, story=False):
             featured[key] = value
 
     return featured
+
+
+# --- Temperatura de viralização: Frio / Morno / Quente ---------------------
+# Score de cada conteúdo contra a mediana histórica da própria conta no
+# mesmo formato (post, reel ou story), usando os destaques já arquivados
+# como base. Componentes (média geométrica ponderada das razões):
+#   alcance projetado em 24h  35%   visualizações projetadas em 24h  20%
+#   compartilhamentos/alcance 20%   salvamentos/alcance             15%
+#   comentários/alcance        5%   curtidas/alcance                 5%
+# A projeção usa a curva de crescimento f(t) = (t/(t+3h))^0,7, que
+# concentra boa parte do alcance nas primeiras horas: o valor observado
+# na idade t é escalado por f(24h)/f(t). Componentes sem dado
+# (ex.: salvamentos indisponíveis) saem e os pesos são renormalizados.
+# Graus: Frio < 0,8x a mediana; Morno 0,8x-1,5x; Quente > 1,5x.
+# A predição nasce do primeiro snapshot entre 20 e 90 minutos de idade:
+# alcance previsto em 24h e 7 dias pela mesma curva, faixa de +-50% e
+# confiança baixa explícita até haver histórico de snapshots precoces.
+# No fechamento, previsto vs real = real / previsto x 100.
+# Conteúdo sem snapshot na janela de leitura precoce não recebe grau:
+# aparece como "sem leitura precoce", nunca como Frio.
+TEMP_METRICS = ("views", "reach", "likes", "comments", "shares", "saved")
+TEMP_WEIGHTS = {
+    "reach": 0.35,
+    "views": 0.20,
+    "shares_rate": 0.20,
+    "saved_rate": 0.15,
+    "comments_rate": 0.05,
+    "likes_rate": 0.05,
+}
+
+
+def growth_fraction(age_hours):
+    age = max(age_hours, 0.05)
+    return (age / (age + 3)) ** 0.7
+
+
+def project(value, age_hours, target_hours):
+    if value is None:
+        return None
+    return value * growth_fraction(target_hours) / growth_fraction(age_hours)
+
+
+def temperature_baseline(state):
+    """Medianas por formato a partir dos destaques arquivados."""
+    samples = {}
+    for week in state.get("weeks", {}).values():
+        for item in week.get("highlights", []):
+            samples.setdefault(item["type"], []).append(item)
+            samples.setdefault("all", []).append(item)
+
+    baseline = {}
+    for kind, items in samples.items():
+        entry = {}
+        for key in ("views", "reach"):
+            values = [i[key] for i in items if i.get(key)]
+            if len(values) >= 3:
+                entry[key] = median(values)
+        for key in ("shares", "saved", "comments", "likes"):
+            rates = [
+                i[key] / i["reach"]
+                for i in items
+                if i.get("reach") and i.get(key) is not None
+            ]
+            if len(rates) >= 3:
+                entry[key + "_rate"] = median(rates)
+        if entry:
+            baseline[kind] = entry
+    return baseline
+
+
+def temperature_score(kind, snapshot, age_hours, baseline):
+    base = baseline.get(kind) or baseline.get("all")
+    if not base:
+        return None
+
+    ratios = {}
+    for key in ("reach", "views"):
+        projected = project(snapshot.get(key), age_hours, 24)
+        if projected is not None and base.get(key):
+            ratios[key] = projected / base[key]
+    reach = snapshot.get("reach")
+    if reach:
+        for key in ("shares", "saved", "comments", "likes"):
+            rate_key = key + "_rate"
+            if snapshot.get(key) is not None and base.get(rate_key):
+                ratios[rate_key] = (snapshot[key] / reach) / base[rate_key]
+
+    if not ratios:
+        return None
+
+    weight = sum(TEMP_WEIGHTS[key] for key in ratios)
+    score = math.exp(
+        sum(TEMP_WEIGHTS[key] * math.log(max(ratio, 0.01)) for key, ratio in ratios.items())
+        / weight
+    )
+    return round(score, 2)
+
+
+def temperature_level(score):
+    if score is None:
+        return None
+    if score < 0.8:
+        return "Frio"
+    if score <= 1.5:
+        return "Morno"
+    return "Quente"
+
+
+def record_snapshots(state, entries, now):
+    """Grava snapshots e atualiza grau/predição. Retorna True se algo mudou."""
+    temperature = state.setdefault("temperature", {})
+    baseline = temperature_baseline(state)
+    changed = False
+
+    for entry in entries:
+        media_id = entry.get("id")
+        published = entry.get("published_iso")
+        if not media_id or not published:
+            continue
+        published_at = datetime.fromisoformat(published)
+        age_hours = (now - published_at).total_seconds() / 3600
+        if age_hours < 0 or age_hours > 24 * 8:
+            continue
+
+        record = temperature.setdefault(
+            media_id,
+            {
+                "type": entry["type"],
+                "published_iso": published,
+                "snapshots": [],
+            },
+        )
+        snapshot = {"at": now.isoformat(timespec="seconds")}
+        for key in TEMP_METRICS:
+            if entry.get(key) is not None:
+                snapshot[key] = entry[key]
+
+        last = record["snapshots"][-1] if record["snapshots"] else None
+        same = last and all(
+            last.get(key) == snapshot.get(key) for key in TEMP_METRICS
+        )
+        if not same:
+            record["snapshots"].append(snapshot)
+            # Mantém o primeiro snapshot (base da predição) e os recentes.
+            if len(record["snapshots"]) > 97:
+                record["snapshots"] = (
+                    record["snapshots"][:1] + record["snapshots"][-96:]
+                )
+            changed = True
+        else:
+            snapshot = last
+
+        # Predição: primeiro snapshot entre 20 e 90 minutos.
+        if "prediction" not in record:
+            for snap in record["snapshots"]:
+                snap_age = (
+                    datetime.fromisoformat(snap["at"]) - published_at
+                ).total_seconds() / 3600
+                if 20 / 60 <= snap_age <= 1.5 and snap.get("reach"):
+                    reach_24 = project(snap["reach"], snap_age, 24)
+                    reach_7d = project(snap["reach"], snap_age, 24 * 7)
+                    record["prediction"] = {
+                        "based_on_age_min": round(snap_age * 60),
+                        "reach_24h": round(reach_24),
+                        "reach_24h_range": [
+                            round(reach_24 * 0.5),
+                            round(reach_24 * 1.5),
+                        ],
+                        "reach_7d": round(reach_7d),
+                        "reach_7d_range": [
+                            round(reach_7d * 0.5),
+                            round(reach_7d * 1.5),
+                        ],
+                        "confidence": "baixa",
+                    }
+                    changed = True
+                    break
+
+        # Fechamento previsto vs real em 24h e 7 dias.
+        prediction = record.get("prediction")
+        if prediction:
+            for label, hours in (("24h", 24), ("7d", 24 * 7)):
+                key = "closure_" + label
+                if key in record or age_hours < hours:
+                    continue
+                actual = next(
+                    (
+                        snap.get("reach")
+                        for snap in record["snapshots"]
+                        if (
+                            datetime.fromisoformat(snap["at"]) - published_at
+                        ).total_seconds()
+                        / 3600
+                        >= hours
+                    ),
+                    None,
+                )
+                if actual and prediction.get("reach_" + label):
+                    record[key] = {
+                        "actual_reach": actual,
+                        "predicted_reach": prediction["reach_" + label],
+                        "pct_of_prediction": round(
+                            actual / prediction["reach_" + label] * 100
+                        ),
+                    }
+                    changed = True
+
+        # Grau atual: só com leitura precoce (snapshot até 48h de idade).
+        early = any(
+            (
+                datetime.fromisoformat(snap["at"]) - published_at
+            ).total_seconds()
+            / 3600
+            <= 48
+            for snap in record["snapshots"]
+        )
+        # Métricas iguais às do último snapshot: mantém o grau, sem commit.
+        if same and "level" in record:
+            score = record.get("score")
+        else:
+            score = (
+                temperature_score(entry["type"], snapshot, age_hours, baseline)
+                if early
+                else None
+            )
+        new_state = {
+            "early": early,
+            "score": score,
+            "level": temperature_level(score),
+        }
+        if any(record.get(key) != value for key, value in new_state.items()):
+            record.update(new_state)
+            changed = True
+
+    # Limpa registros com mais de 60 dias.
+    cutoff = now - timedelta(days=60)
+    for media_id in list(temperature):
+        published = temperature[media_id].get("published_iso")
+        if published and datetime.fromisoformat(published) < cutoff:
+            del temperature[media_id]
+            changed = True
+
+    return changed
+
+
+def public_temperature(state):
+    """Visão pública (sem snapshots) para embutir no HTML."""
+    result = {}
+    for media_id, record in state.get("temperature", {}).items():
+        result[media_id] = {
+            key: record[key]
+            for key in (
+                "early",
+                "score",
+                "level",
+                "prediction",
+                "closure_24h",
+                "closure_7d",
+            )
+            if key in record
+        }
+    return result
 
 
 def story_coverage(polls, start, stop):
@@ -376,6 +648,7 @@ def build(state):
     packed = json.dumps(
         {
             "weeks": public,
+            "temperature": public_temperature(state),
             "updatedAt": state.get("updatedAt"),
         },
         ensure_ascii=False,
@@ -579,9 +852,70 @@ def weekly_rows(graph, state, account, now, backfill):
             )
 
 
+def light_collection(graph, state, account, now):
+    """Coleta leve: só conteúdos das últimas 48h, para leitura precoce.
+
+    Atualiza snapshots/temperatura e insere conteúdo novo nos destaques
+    da semana corrente. Retorna True se algo mudou (senão, sem commit).
+    """
+    cutoff = now - timedelta(hours=48)
+    entries = []
+
+    for page in graph.pages(
+        f"{account}/media",
+        fields="id,caption,media_product_type,permalink,timestamp,media_type,media_url,thumbnail_url,like_count,comments_count",
+        limit=50,
+    ):
+        for item in page:
+            stamp = datetime.fromisoformat(item["timestamp"]).astimezone(ZONE)
+            if stamp >= cutoff:
+                entries.append(captured_media(graph, item))
+        # A listagem vem da mais nova para a mais antiga.
+        if page and datetime.fromisoformat(
+            page[-1]["timestamp"]
+        ).astimezone(ZONE) < cutoff:
+            break
+
+    try:
+        for page in graph.pages(
+            f"{account}/stories",
+            fields="id,timestamp,media_type,media_url,thumbnail_url",
+            limit=100,
+        ):
+            for item in page:
+                entry = captured_media(graph, item, story=True)
+                record = state["stories"].get(item["id"], {})
+                state["stories"][item["id"]] = record | entry
+                entries.append(entry)
+    except GraphError as error:
+        if error.code not in {10, 100, 200}:
+            raise
+        graph.missing.add(("conta", "stories", error.code))
+
+    changed = record_snapshots(state, entries, now)
+
+    # Conteúdo novo entra nos destaques da semana sem esperar a coleta cheia.
+    today = now.date()
+    current = today - (today.weekday() + 1) % 7 * DAY
+    week = state["weeks"].get(current.isoformat())
+    if week is not None:
+        known = {item.get("id") for item in week.get("highlights", [])}
+        for entry in entries:
+            if entry["date"] >= current.isoformat() and entry["id"] not in known:
+                week.setdefault("highlights", []).append(entry)
+                changed = True
+
+    return changed
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument(
+        "--light",
+        action="store_true",
+        help="Coleta leve de 15 min: snapshots de conteúdos das últimas 48h",
+    )
     parser.add_argument("--discover", action="store_true")
     parser.add_argument(
         "--backfill",
@@ -649,6 +983,19 @@ def main():
     state["account"] = profile["id"]
     state["followers"] = integer(profile.get("followers_count"))
 
+    if args.light:
+        if light_collection(graph, state, account, now):
+            state["updatedAt"] = now.isoformat(timespec="seconds")
+            atomic_write(
+                archive,
+                json.dumps(state, indent=2, ensure_ascii=False) + "\n",
+            )
+            build(state)
+            print("Coleta leve: snapshots atualizados.")
+        else:
+            print("Coleta leve: nada mudou.")
+        return
+
     try:
         stories = [
             item
@@ -674,6 +1021,17 @@ def main():
         graph.missing.add(("conta", "stories", error.code))
 
     weekly_rows(graph, state, account, now, args.backfill)
+
+    record_snapshots(
+        state,
+        [
+            item
+            for week in state["weeks"].values()
+            for item in week.get("highlights", [])
+        ]
+        + list(state["stories"].values()),
+        now,
+    )
 
     if not any(
         "views" in row["metrics"]

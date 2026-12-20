@@ -14,6 +14,12 @@ button:disabled{background:#f7f7f7;color:#767676;border-color:#d6d6d6;border-sty
 .section-head .section-title{margin:0;padding:0;border:0}
 .traffic-filter{display:flex;gap:6px;flex-wrap:wrap}
 .traffic-filter button{font-size:11.5px;padding:4px 10px}
+.temp{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin:6px 0 2px;border:1px solid}
+.temp-frio{background:#eef4fb;color:#24507e;border-color:#b9d2ea}
+.temp-morno{background:#fdf3e0;color:#8a5a00;border-color:#ecd29a}
+.temp-quente{background:#fdecec;color:#9c1c1c;border-color:#f2b8b8}
+.temp-none{background:#f7f7f7;color:#666;border-color:#ddd}
+.temp-detail{font-size:11px;color:#555;margin:2px 0 6px}
 </style>
 </head>
 <body>
@@ -144,15 +150,33 @@ function contentCard(item,type){
   ] : [
     ['Pessoas Alcançadas', Number.isFinite(item.reach) ? number(item.reach,'reach') : '—'],
     ['Curtidas e reações', Number.isFinite(item.likes) ? number(item.likes,'likes') : '—'],
+    ['Comentários', Number.isFinite(item.comments) ? number(item.comments,'comments') : '—'],
     ['Compartilhamentos', Number.isFinite(item.shares) ? number(item.shares,'shares') : '—'],
+    ['Salvamentos', Number.isFinite(item.saved) ? number(item.saved,'saved') : '—'],
     ['Visualizações', Number.isFinite(item.views) ? number(item.views,'views') : '—'],
   ];
   const statsHtml='<dl class="post-metrics">'+metricRows.map(([label,val])=>'<dt>'+esc(label)+'</dt><dd>'+val+'</dd>').join('')+'</dl>';
   let img='';
   try { const picture=new URL(item.image); if(picture.protocol==='https:') img=picture.href; } catch {}
   const pubDate = item.published_at || (item.date ? date(item.date) : '');
+  const temp = item.id ? payload.temperature?.[item.id] : null;
+  let tempHtml = '';
+  if (temp?.level) {
+    const cls = 'temp-' + temp.level.toLowerCase();
+    tempHtml = '<span class="temp ' + cls + '">' + esc(temp.level) +
+      (Number.isFinite(temp.score) ? ' · ' + decimal.format(temp.score) + 'x a mediana' : '') + '</span>';
+    const parts = [];
+    if (temp.prediction) parts.push('Previsto 24h: ' + number(temp.prediction.reach_24h) + ' de alcance (faixa ' +
+      number(temp.prediction.reach_24h_range?.[0]) + '–' + number(temp.prediction.reach_24h_range?.[1]) +
+      ', confiança baixa) · 7 dias: ' + number(temp.prediction.reach_7d));
+    if (temp.closure_24h) parts.push('24h: ' + temp.closure_24h.pct_of_prediction + '% do previsto');
+    if (temp.closure_7d) parts.push('7 dias: ' + temp.closure_7d.pct_of_prediction + '% do previsto');
+    if (parts.length) tempHtml += '<p class="temp-detail">' + esc(parts.join(' · ')) + '</p>';
+  } else if (item.id) {
+    tempHtml = '<span class="temp temp-none">Sem leitura precoce</span>';
+  }
   return '<article class="card highlight">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="Publicação no Instagram" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px" onerror="this.hidden=true">':'')+'<small>'+type+(pubDate?' · '+esc(pubDate):'')+'</small><h3>'+
-    esc(item.title.replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u200D]/gu,'').trim())+'</h3>'+statsHtml+
+    esc(item.title.replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u200D]/gu,'').trim())+'</h3>'+tempHtml+statsHtml+
     (url?'<a target="_blank" rel="noopener" href="'+esc(url)+'">Ver no Instagram</a>':'')+'</article>';
 }
 function highlights(row){
@@ -249,6 +273,7 @@ function render(focusGroup){
     }).join('')+'</div>'+
     '<p class="muted note">Stories são capturados automaticamente a cada 4h enquanto ativos (janela de 24h da API).</p>'+
     '<h2 class="section-title">Destaques</h2>'+
+    '<p class="muted note">Temperatura de viralização em 3 graus contra a mediana histórica da conta no mesmo formato: Frio abaixo de 0,8x, Morno de 0,8x a 1,5x, Quente acima de 1,5x. A leitura precoce usa snapshots a cada 15 minutos nas primeiras 48h; conteúdo sem snapshot nessa janela aparece como sem leitura precoce. A predição de alcance nasce do primeiro snapshot entre 20 e 90 minutos, com faixa larga e confiança baixa até fechar 24h e 7 dias.</p>'+
     highlights(row)+'<h2 class="section-title">Histórico ('+modeLabel+')</h2>'+history(rows,row)+
     '<h2 class="section-title">Próximos passos</h2><div class="card highlight"><ul>'+next.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>';
   for(const btn of target.querySelectorAll('#traffic-filter button')){
@@ -269,6 +294,7 @@ render();
       : Object.values(archive.weeks).sort((a, b) => a.start.localeCompare(b.start));
     if (!weeks.length) return;
     payload.weeks = weeks;
+    if (archive.temperature) payload.temperature = archive.temperature;
     if (archive.updatedAt) payload.updatedAt = archive.updatedAt;
     render();
   } catch {}

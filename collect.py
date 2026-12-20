@@ -356,12 +356,15 @@ def captured_media(graph, item, story=False):
 # na idade t é escalado por f(24h)/f(t). Componentes sem dado
 # (ex.: salvamentos indisponíveis) saem e os pesos são renormalizados.
 # Graus: Frio < 0,8x a mediana; Morno 0,8x-1,5x; Quente > 1,5x.
-# A predição nasce do primeiro snapshot entre 20 e 90 minutos de idade:
-# alcance previsto em 24h e 7 dias pela mesma curva, faixa de +-50% e
-# confiança baixa explícita até haver histórico de snapshots precoces.
+# A coleta roda de 4 em 4 horas. O grau é calculado das métricas atuais
+# contra a mediana do formato (idade limitada a 24h na projeção, para
+# conteúdo maduro comparar o resultado final com a mediana), então todo
+# conteúdo com métricas suficientes tem grau, inclusive já publicado.
+# A predição nasce do primeiro snapshot disponível nas primeiras horas
+# (entre 20 minutos e cerca de 6h de idade): alcance previsto em 24h e
+# 7 dias pela mesma curva, faixa de +-50% e confiança baixa explícita.
 # No fechamento, previsto vs real = real / previsto x 100.
-# Conteúdo sem snapshot na janela de leitura precoce não recebe grau:
-# aparece como "sem leitura precoce", nunca como Frio.
+# Conteúdo sem métricas suficientes aparece como "sem leitura".
 TEMP_METRICS = ("views", "reach", "likes", "comments", "shares", "saved")
 TEMP_WEIGHTS = {
     "reach": 0.35,
@@ -494,13 +497,14 @@ def record_snapshots(state, entries, now):
         else:
             snapshot = last
 
-        # Predição: primeiro snapshot entre 20 e 90 minutos.
+        # Predição: primeiro snapshot das primeiras horas (até ~6h,
+        # compatível com a coleta de 4 em 4 horas).
         if "prediction" not in record:
             for snap in record["snapshots"]:
                 snap_age = (
                     datetime.fromisoformat(snap["at"]) - published_at
                 ).total_seconds() / 3600
-                if 20 / 60 <= snap_age <= 1.5 and snap.get("reach"):
+                if 20 / 60 <= snap_age <= 6 and snap.get("reach"):
                     reach_24 = project(snap["reach"], snap_age, 24)
                     reach_7d = project(snap["reach"], snap_age, 24 * 7)
                     record["prediction"] = {
@@ -549,23 +553,24 @@ def record_snapshots(state, entries, now):
                     }
                     changed = True
 
-        # Grau atual: só com leitura precoce (snapshot até 48h de idade).
+        # Leitura inicial: snapshot nas primeiras ~6h (coleta de 4h).
         early = any(
             (
                 datetime.fromisoformat(snap["at"]) - published_at
             ).total_seconds()
             / 3600
-            <= 48
+            <= 6
             for snap in record["snapshots"]
         )
-        # Métricas iguais às do último snapshot: mantém o grau, sem commit.
+        # Grau das métricas atuais, com ou sem leitura inicial: idade
+        # limitada a 24h para conteúdo maduro comparar o final com a
+        # mediana. Métricas iguais às do último snapshot: mantém o
+        # grau, sem commit.
         if same and "level" in record:
             score = record.get("score")
         else:
-            score = (
-                temperature_score(entry["type"], snapshot, age_hours, baseline)
-                if early
-                else None
+            score = temperature_score(
+                entry["type"], snapshot, min(age_hours, 24), baseline
             )
         new_state = {
             "early": early,
@@ -853,7 +858,7 @@ def weekly_rows(graph, state, account, now, backfill):
 
 
 def light_collection(graph, state, account, now):
-    """Coleta leve: só conteúdos das últimas 48h, para leitura precoce.
+    """Coleta leve opcional: só conteúdos das últimas 48h.
 
     Atualiza snapshots/temperatura e insere conteúdo novo nos destaques
     da semana corrente. Retorna True se algo mudou (senão, sem commit).
@@ -914,7 +919,7 @@ def main():
     parser.add_argument(
         "--light",
         action="store_true",
-        help="Coleta leve de 15 min: snapshots de conteúdos das últimas 48h",
+        help="Coleta leve opcional: snapshots de conteúdos das últimas 48h",
     )
     parser.add_argument("--discover", action="store_true")
     parser.add_argument(

@@ -14,7 +14,7 @@ button:disabled{background:#f7f7f7;color:#767676;border-color:#d6d6d6;border-sty
 .section-head .section-title{margin:0;padding:0;border:0}
 .traffic-filter{display:flex;gap:6px;flex-wrap:wrap}
 .traffic-filter button{font-size:11.5px;padding:4px 10px}
-.temp{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin:6px 0 2px;border:1px solid}
+.temp{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin:0 0 8px;border:1px solid}
 .temp-frio{background:#eef4fb;color:#24507e;border-color:#b9d2ea}
 .temp-morno{background:#fdf3e0;color:#8a5a00;border-color:#ecd29a}
 .temp-quente{background:#fdecec;color:#9c1c1c;border-color:#f2b8b8}
@@ -135,7 +135,44 @@ function compare(row,prev){
   if(!prev)return false;
   return row.source===prev.source&&increment(prev.end,1)===row.start&&prev.end===prev.fiscalEnd;
 }
-function contentCard(item,type){
+const medianOf=values=>{if(!values.length)return null;const sorted=[...values].sort((x,y)=>x-y);const mid=Math.floor(sorted.length/2);return sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;};
+function temperatureBaseline(){
+  const samples={};
+  const add=item=>{if(!item?.type)return;(samples[item.type]??=[]).push(item);(samples.all??=[]).push(item);};
+  for(const row of [...(payload.weeks||[]),...seed])for(const item of row.highlights||[])add(item);
+  const baseline={};
+  for(const [kind,items] of Object.entries(samples)){
+    const entry={};
+    for(const key of ['reach','views']){
+      const values=items.map(i=>i[key]).filter(v=>Number.isFinite(v)&&v>0);
+      if(values.length>=3)entry[key]=medianOf(values);
+    }
+    for(const key of ['shares','saved','comments','likes']){
+      const rates=items.filter(i=>i.reach>0&&Number.isFinite(i[key])).map(i=>i[key]/i.reach);
+      if(rates.length>=3)entry[key+'_rate']=medianOf(rates);
+    }
+    if(Object.keys(entry).length)baseline[kind]=entry;
+  }
+  return baseline;
+}
+const TEMP_WEIGHTS={reach:.35,views:.20,shares_rate:.20,saved_rate:.15,comments_rate:.05,likes_rate:.05};
+function currentTemperature(item,baseline){
+  const base=baseline[item.type]||baseline.all;
+  if(!base||!(item.reach>0||item.views>0))return null;
+  const ratios={};
+  for(const key of ['reach','views'])if(item[key]>0&&base[key]>0)ratios[key]=item[key]/base[key];
+  if(item.reach>0)for(const key of ['shares','saved','comments','likes']){
+    const rateKey=key+'_rate';
+    if(Number.isFinite(item[key])&&base[rateKey]>0)ratios[rateKey]=(item[key]/item.reach)/base[rateKey];
+  }
+  const keys=Object.keys(ratios);
+  if(!keys.length)return null;
+  const weight=keys.reduce((sum,key)=>sum+TEMP_WEIGHTS[key],0);
+  const score=Math.exp(keys.reduce((sum,key)=>sum+TEMP_WEIGHTS[key]*Math.log(Math.max(ratios[key],.01)),0)/weight);
+  const rounded=Math.round(score*100)/100;
+  return {score:rounded,level:rounded<.8?'Frio':rounded<=1.5?'Morno':'Quente'};
+}
+function contentCard(item,type,baseline){
   let url='';
   try{
     const link=new URL(item.url);
@@ -159,31 +196,33 @@ function contentCard(item,type){
   let img='';
   try { const picture=new URL(item.image); if(picture.protocol==='https:') img=picture.href; } catch {}
   const pubDate = item.published_at || (item.date ? date(item.date) : '');
-  const temp = item.id ? payload.temperature?.[item.id] : null;
+  const recorded = item.id ? payload.temperature?.[item.id] : null;
+  const temp = recorded?.level ? recorded : currentTemperature(item, baseline);
   let tempHtml = '';
   if (temp?.level) {
     const cls = 'temp-' + temp.level.toLowerCase();
-    tempHtml = '<span class="temp ' + cls + '">' + esc(temp.level) +
-      (Number.isFinite(temp.score) ? ' · ' + decimal.format(temp.score) + 'x a mediana' : '') + '</span>';
+    tempHtml = '<div><span class="temp ' + cls + '">Temperatura: ' + esc(temp.level) +
+      (Number.isFinite(temp.score) ? ' · ' + decimal.format(temp.score) + 'x a mediana' : '') + '</span></div>';
     const parts = [];
-    if (temp.prediction) parts.push('Previsto 24h: ' + number(temp.prediction.reach_24h) + ' de alcance (faixa ' +
-      number(temp.prediction.reach_24h_range?.[0]) + '–' + number(temp.prediction.reach_24h_range?.[1]) +
-      ', confiança baixa) · 7 dias: ' + number(temp.prediction.reach_7d));
-    if (temp.closure_24h) parts.push('24h: ' + temp.closure_24h.pct_of_prediction + '% do previsto');
-    if (temp.closure_7d) parts.push('7 dias: ' + temp.closure_7d.pct_of_prediction + '% do previsto');
+    if (recorded?.prediction) parts.push('Previsto 24h: ' + number(recorded.prediction.reach_24h) + ' de alcance (faixa ' +
+      number(recorded.prediction.reach_24h_range?.[0]) + '–' + number(recorded.prediction.reach_24h_range?.[1]) +
+      ', confiança baixa) · 7 dias: ' + number(recorded.prediction.reach_7d));
+    if (recorded?.closure_24h) parts.push('24h: ' + recorded.closure_24h.pct_of_prediction + '% do previsto');
+    if (recorded?.closure_7d) parts.push('7 dias: ' + recorded.closure_7d.pct_of_prediction + '% do previsto');
     if (parts.length) tempHtml += '<p class="temp-detail">' + esc(parts.join(' · ')) + '</p>';
-  } else if (item.id) {
-    tempHtml = '<span class="temp temp-none">Sem leitura precoce</span>';
+  } else {
+    tempHtml = '<div><span class="temp temp-none">Temperatura: sem leitura</span></div>';
   }
-  return '<article class="card highlight">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="Publicação no Instagram" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px" onerror="this.hidden=true">':'')+'<small>'+type+(pubDate?' · '+esc(pubDate):'')+'</small><h3>'+
-    esc(item.title.replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u200D]/gu,'').trim())+'</h3>'+tempHtml+statsHtml+
+  return '<article class="card highlight">'+tempHtml+(img?'<img loading="lazy" src="'+esc(img)+'" alt="Publicação no Instagram" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px" onerror="this.hidden=true">':'')+'<small>'+type+(pubDate?' · '+esc(pubDate):'')+'</small><h3>'+
+    esc(item.title.replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u200D]/gu,'').trim())+'</h3>'+statsHtml+
     (url?'<a target="_blank" rel="noopener" href="'+esc(url)+'">Ver no Instagram</a>':'')+'</article>';
 }
 function highlights(row){
+  const baseline=temperatureBaseline();
   const groups=[['post','Posts'],['reel','Reels'],['story','Stories']];
   return groups.map(([key,label])=>{
     const items=(row.highlights||[]).filter(item=>item.type===key);
-    return '<h3>'+label+'</h3>'+(items.length?'<div class="content-grid">'+items.map(item=>contentCard(item,label)).join('')+'</div>':
+    return '<h3>'+label+'</h3>'+(items.length?'<div class="content-grid">'+items.map(item=>contentCard(item,label,baseline)).join('')+'</div>':
     '<p class="empty">Sem destaques disponíveis.</p>');
   }).join('');
 }
@@ -273,7 +312,7 @@ function render(focusGroup){
     }).join('')+'</div>'+
     '<p class="muted note">Stories são capturados automaticamente a cada 4h enquanto ativos (janela de 24h da API).</p>'+
     '<h2 class="section-title">Destaques</h2>'+
-    '<p class="muted note">Temperatura de viralização em 3 graus contra a mediana histórica da conta no mesmo formato: Frio abaixo de 0,8x, Morno de 0,8x a 1,5x, Quente acima de 1,5x. A leitura precoce usa snapshots a cada 15 minutos nas primeiras 48h; conteúdo sem snapshot nessa janela aparece como sem leitura precoce. A predição de alcance nasce do primeiro snapshot entre 20 e 90 minutos, com faixa larga e confiança baixa até fechar 24h e 7 dias.</p>'+
+    '<p class="muted note">Temperatura de viralização em 3 graus contra a mediana histórica da conta no mesmo formato: Frio abaixo de 0,8x, Morno de 0,8x a 1,5x, Quente acima de 1,5x. O grau de cada card vem das métricas atuais, na coleta de 4 em 4 horas. A predição de alcance nasce do primeiro snapshot disponível nas primeiras horas (até cerca de 6h), com faixa larga e confiança baixa até fechar 24h e 7 dias. Card sem métricas suficientes aparece como sem leitura.</p>'+
     highlights(row)+'<h2 class="section-title">Histórico ('+modeLabel+')</h2>'+history(rows,row)+
     '<h2 class="section-title">Próximos passos</h2><div class="card highlight"><ul>'+next.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>';
   for(const btn of target.querySelectorAll('#traffic-filter button')){

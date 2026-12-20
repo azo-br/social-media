@@ -30,7 +30,12 @@ jobs:
           META_NEW_FOLLOWERS_BUCKET: ${{ vars.META_NEW_FOLLOWERS_BUCKET }}
           META_PROFILE_LINK_BUCKET: ${{ vars.META_PROFILE_LINK_BUCKET }}
           META_CONFIRM_VIEWS_SPLIT: ${{ vars.META_CONFIRM_VIEWS_SPLIT }}
-        run: python3 collect.py
+                run: |
+          if [ "${{ github.event.schedule }}" = "*/15 * * * *" ]; then
+            python3 collect.py --light
+          else
+            python3 collect.py
+          fi
 
       - name: Salvar histórico e dashboard
         run: |

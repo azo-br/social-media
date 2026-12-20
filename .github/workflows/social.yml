@@ -5,7 +5,9 @@ on:
   schedule:
     - cron: '23 */4 * * *'
     - cron: '5 3 * * *'
+    # Coleta leve da temperatura: snapshots de conteúdos das últimas 48h.
     - cron: '*/15 * * * *'
+
 permissions:
   contents: write
 
@@ -30,7 +32,7 @@ jobs:
           META_NEW_FOLLOWERS_BUCKET: ${{ vars.META_NEW_FOLLOWERS_BUCKET }}
           META_PROFILE_LINK_BUCKET: ${{ vars.META_PROFILE_LINK_BUCKET }}
           META_CONFIRM_VIEWS_SPLIT: ${{ vars.META_CONFIRM_VIEWS_SPLIT }}
-                run: |
+        run: |
           if [ "${{ github.event.schedule }}" = "*/15 * * * *" ]; then
             python3 collect.py --light
           else

@@ -1615,6 +1615,10 @@ def main():
 
     weekly_rows(graph, state, account, now, args.backfill)
     backfill_ads_attribution(graph, state)
+    # O backfill preenche probes históricos depois da normalização de
+    # weekly_rows; normalizar de novo para o split orgânico/pago de
+    # seguidores entrar também no archive.json gravado, não só no HTML.
+    normalize_state(state)
 
     record_snapshots(
         state,

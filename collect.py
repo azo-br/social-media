@@ -4,6 +4,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import time
 from datetime import date, datetime, time as clock, timedelta
@@ -363,12 +364,70 @@ def ads_attribution(graph, start, stop):
     stage = "adaccounts"
     try:
         if not ad_account:
-            payload = graph.get(
+            # Token de usuário do sistema não aceita me/adaccounts
+            # ("Unsupported get request", código 100). Tenta as
+            # rotas de ativos atribuídos e de negócios antes de
+            # desistir da descoberta automática.
+            rows_acc = []
+            discovery_errors = []
+            for path in (
                 "me/adaccounts",
-                fields="id,name,account_status",
-                limit=50,
-            )
-            rows_acc = payload.get("data", [])
+                "me/assigned_ad_accounts",
+            ):
+                try:
+                    payload = graph.get(
+                        path,
+                        fields="id,name,account_status",
+                        limit=50,
+                    )
+                    rows_acc = payload.get("data", [])
+                    break
+                except GraphError as error:
+                    discovery_errors.append(
+                        {"path": path, "code": error.code}
+                    )
+            if not rows_acc:
+                try:
+                    businesses = graph.get(
+                        "me/businesses", fields="id", limit=50
+                    ).get("data", [])
+                except GraphError as error:
+                    businesses = []
+                    discovery_errors.append(
+                        {"path": "me/businesses", "code": error.code}
+                    )
+                seen = set()
+                for business in businesses:
+                    for edge in (
+                        "owned_ad_accounts",
+                        "client_ad_accounts",
+                    ):
+                        try:
+                            found = graph.get(
+                                f"{business['id']}/{edge}",
+                                fields="id,name,account_status",
+                                limit=50,
+                            ).get("data", [])
+                        except GraphError as error:
+                            discovery_errors.append(
+                                {
+                                    "path": f"business/{edge}",
+                                    "code": error.code,
+                                }
+                            )
+                            continue
+                        for row in found:
+                            if row.get("id") not in seen:
+                                seen.add(row.get("id"))
+                                rows_acc.append(row)
+            if not rows_acc and discovery_errors:
+                graph._ads_attribution_account = ""
+                return {
+                    "status": "indisponivel",
+                    "code": discovery_errors[-1]["code"],
+                    "stage": stage,
+                    "discovery_errors": discovery_errors,
+                }
             active = [
                 row["id"]
                 for row in rows_acc
@@ -1362,6 +1421,59 @@ def light_collection(graph, state, account, now):
     return changed
 
 
+def refresh_base_if_actions():
+    """Evita coletar sobre head defasado no GitHub Actions.
+
+    Run disparada enquanto outra coleta roda fica na fila com o
+    SHA do disparo; quando ela finalmente executa, a run anterior
+    já commitou archive.json/index.html novos. Coletar sobre a
+    base velha faz o passo de salvar falhar no git pull --rebase
+    com conflito (foi o que derrubou a run #56 em 21/12/2026).
+    Antes de ler o archive, sincroniza a árvore com origin/main.
+    Só no Actions: localmente nunca mexe na árvore do usuário.
+    """
+    if os.getenv("GITHUB_ACTIONS") != "true":
+        return
+    try:
+        subprocess.run(
+            ["git", "fetch", "--quiet", "origin", "main"],
+            cwd=ROOT,
+            check=True,
+            timeout=120,
+        )
+        head = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        ).stdout.strip()
+        remote = subprocess.run(
+            ["git", "rev-parse", "FETCH_HEAD"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        ).stdout.strip()
+        if head != remote:
+            print(
+                f"Base defasada ({head[:7]} -> {remote[:7]}); "
+                "sincronizando com origin/main antes de coletar."
+            )
+            subprocess.run(
+                ["git", "reset", "--hard", "--quiet", "FETCH_HEAD"],
+                cwd=ROOT,
+                check=True,
+                timeout=120,
+            )
+    except (OSError, subprocess.SubprocessError) as error:
+        # Sem sincronizar, a coleta ainda pode funcionar se a base
+        # estiver atual; não derruba a run por causa disso.
+        print(f"Aviso: não foi possível sincronizar a base: {error}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--build-only", action="store_true")
@@ -1379,6 +1491,8 @@ def main():
     )
 
     args = parser.parse_args()
+    if not args.build_only:
+        refresh_base_if_actions()
     archive = ROOT / "state/archive.json"
 
     state = (

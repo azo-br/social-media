@@ -60,7 +60,8 @@ const contentKeys=['views','reach','interactions','engagement','comments'];
 const accountKeys=['new_followers','lost_followers','net_followers','followers','profile_clicks'];
 const viewMetrics=row=>{
   if(!row)return {};
-  if(traffic==='all'||!row.split)return row.metrics||{};
+  if(traffic==='all')return row.metrics||{};
+  if(!row.split)return {};
   if(traffic==='paid')return row.split.paid||{};
   return row.split.organic||{};
 };
@@ -306,7 +307,7 @@ function render(focusGroup){
     'Total da conta (Orgânico + Tráfego Pago). A API do Instagram não separa seguidores nem cliques por origem de tráfego, então estes valores só aparecem nesta visão Todos. Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado.':
     'A API do Instagram não separa seguidores nem cliques por origem de tráfego. Para não repetir o total da conta neste recorte '+modeLabel+' — e dar a impressão de que somar Orgânico + Tráfego Pago dobraria o valor —, estes cards ficam sem número aqui. O total da conta está na visão Todos. Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado.')+
     (clicksFallback?' Cliques no link do site vêm de website_clicks, a métrica de toques no link do perfil; a Meta retirou a série dela em 2025 e ela pode parar de responder, sem substituta de conta. profile_links_taps é outra métrica, só botões de contato (endereço, ligar, e-mail, texto), e não inclui o link do site.':'')+
-    (row.metrics.profile_button_taps>0?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':
+    (!accountSeparable?'':row.metrics.profile_button_taps>0?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':
      row.metrics.profile_button_taps===0?' Botões de contato do perfil (profile_links_taps): 0 toques registrados nesta semana.':'');
   const next=row.actions||[
     ...(Number.isFinite(row.metrics.profile_clicks)?['Acompanhar toques no link do perfil junto com visitas ao site usando UTMs.']:['Validar a disponibilidade de toques no link do perfil na Meta.']),
@@ -321,17 +322,20 @@ function render(focusGroup){
       card(key==='profile_clicks'&&clicksFallback?'Cliques no link do site (website_clicks)':label,undefined,key,undefined,false,false,undefined,false,'não separável por origem — ver em Todos')).join('')+
     '</div><p class="muted note">'+accountNotes+'</p>'+
     (analysis(row,previous,comparable)?'<h2 class="section-title">Análise ('+modeLabel+')</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>':'')+
-    '<h2 class="section-title">Volume de publicações</h2><div class="cards">'+Object.entries(countLabels).map(([key,label])=>{
+    (traffic==='paid'?
+    '<h2 class="section-title">Volume de publicações e destaques</h2><p class="empty">Volume publicado e cards de conteúdo são orgânicos e não são repetidos na visão Tráfego Pago. Veja nas visões Orgânico ou Todos.</p>'
+    :
+    '<h2 class="section-title">Volume de publicações (orgânico)</h2><div class="cards">'+Object.entries(countLabels).map(([key,label])=>{
       const val=key==='stories'?(row.storiesCaptured??row.counts?.stories??0):row.counts?.[key];
       const prevVal=key==='stories'?(previous?.storiesCaptured??previous?.counts?.stories??0):previous?.counts?.[key];
       return card(label,val,key,prevVal,comparable,false,undefined,deltaSuffix);
     }).join('')+'</div>'+
-    '<p class="muted note">Volume de feed, posts e reels é o publicado na semana, independente do filtro de tráfego. Stories capturados é o que a coleta de 4 em 4 horas registrou enquanto ativos (janela de 24h da API), não necessariamente o total publicado'+(Number.isFinite(row.metrics.story_views)?': a conta teve '+number(row.metrics.story_views)+' visualizações de story nesta semana':'')+'.</p>'+
+    '<p class="muted note">Volume de feed, posts e reels é o publicado organicamente na semana. Stories capturados é o que a coleta de 4 em 4 horas registrou enquanto ativos (janela de 24h da API), não necessariamente o total publicado'+(Number.isFinite(row.metrics.story_views)?': o bucket de story da API registrou '+number(row.metrics.story_views)+' visualizações nesta semana':'')+'.</p>'+
     '<h2 class="section-title">Destaques (conteúdo orgânico)</h2>'+
-    '<p class="muted note">Cards são o conteúdo orgânico publicado na semana, independente do filtro de tráfego acima; não são anúncios. Métrica de card é acumulada da vida do conteúdo, enquanto KPI é atividade da semana incluindo conteúdo antigo e anúncios: são universos diferentes e os cards não somam com o KPI.</p>'+
+    '<p class="muted note">Cards são o conteúdo orgânico publicado na semana; não são anúncios e por isso não aparecem na visão Tráfego Pago. Métrica de card é acumulada da vida do conteúdo, enquanto KPI é atividade da semana incluindo conteúdo antigo e anúncios: são universos diferentes e os cards não somam com o KPI.</p>'+
     '<p class="muted note">Temperatura de viralização em 3 graus contra a mediana do mesmo formato nas semanas fiscais anteriores (a própria semana fica fora da baseline): Frio abaixo de 0,8x, Morno de 0,8x a 1,5x, Quente acima de 1,5x. O grau vem das métricas atuais, na coleta de 4 em 4 horas. Predição de alcance só existe quando houve snapshot precoce real nas primeiras horas (até cerca de 6h), com faixa larga e confiança baixa até fechar 24h e 7 dias. Card sem métricas ou sem histórico do formato aparece como sem leitura.</p>'+
-    highlights(row)+
-    (row.annotations?.length?'<h2 class="section-title">Anotações da semana</h2><div class="card highlight"><ul>'+row.annotations.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':'')+
+    highlights(row))+
+    (row.annotations?.length?(traffic==='all'?'<h2 class="section-title">Anotações da semana</h2><div class="card highlight"><ul>'+row.annotations.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':'<h2 class="section-title">Anotações da semana</h2><p class="empty">Anotações com números da conta ficam na visão Todos, para não repetir total neste recorte.</p>'):'')+
     '<h2 class="section-title">Histórico ('+modeLabel+')</h2>'+history(rows,row)+
     '<p class="muted note">Não some Pessoas Alcançadas entre semanas: a mesma pessoa alcançada em semanas diferentes seria contada várias vezes. Alcance só é deduplicado dentro de cada semana.</p>'+
     '<h2 class="section-title">Próximos passos</h2><div class="card highlight"><ul>'+next.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>';

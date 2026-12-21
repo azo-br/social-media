@@ -464,10 +464,15 @@ def ads_attribution(graph, start, stop):
                 "until": (stop - DAY).isoformat(),
             }
         )
-        # instagram_profile_follow não é campo do insights; é um
-        # action_type dentro de actions. Tenta do pedido completo
-        # ao mínimo, para um campo recusado não derrubar a leitura.
+        # instagram_profile_follow é campo do Ads Insights (follows
+        # do perfil atribuídos aos anúncios, desde jul/2025); sem
+        # pedir o campo ele não volta, e ele não aparece como
+        # action_type em actions nesta conta. Tenta do pedido
+        # completo ao mínimo, para um campo recusado não derrubar
+        # a leitura inteira.
         attempts = [
+            {"fields": "inline_link_clicks,actions,instagram_profile_follow", "level": "account", "time_range": time_range},
+            {"fields": "instagram_profile_follow,actions", "level": "account", "time_range": time_range},
             {"fields": "inline_link_clicks,actions", "level": "account", "time_range": time_range},
             {"fields": "actions", "level": "account", "time_range": time_range},
             {"fields": "actions", "time_range": time_range},
@@ -517,13 +522,17 @@ def ads_attribution(graph, start, stop):
     for action in row.get("actions", []) or []:
         if action.get("action_type") in (
             "instagram_profile_follow",
+            "onsite_conversion.ig_profile_follow",
             "profile_follow",
             "follow",
         ):
-            try:
-                result["paid_follows"] = int(float(action.get("value", 0)))
-            except (TypeError, ValueError):
-                pass
+            if "paid_follows" not in result:
+                try:
+                    result["paid_follows"] = int(
+                        float(action.get("value", 0))
+                    )
+                except (TypeError, ValueError):
+                    pass
         if action.get("action_type") == "link_click":
             try:
                 result["paid_link_clicks_actions"] = int(
@@ -543,7 +552,11 @@ def backfill_ads_attribution(graph, state):
     """
     for start_key in sorted(state.get("weeks", {})):
         probes = state.setdefault("probes", {}).setdefault(start_key, {})
-        if probes.get("ads_attribution", {}).get("status") == "ok":
+        existing = probes.get("ads_attribution", {})
+        if (
+            existing.get("status") == "ok"
+            and existing.get("paid_follows") is not None
+        ):
             continue
         start = date.fromisoformat(start_key)
         result = ads_attribution(graph, start, start + WEEK)

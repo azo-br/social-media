@@ -325,7 +325,94 @@ def account_metrics(graph, account, start, stop):
     if story_reach is not None:
         metrics["story_reach"] = story_reach
 
+    # Separação orgânico/pago de seguidores: a API de conta do
+    # Instagram NÃO quebra follows_and_unfollows por origem (só
+    # follow_type FOLLOWER/NON_FOLLOWER) nem website_clicks por
+    # origem. A rota real é o Ads Insights: instagram_profile_follow
+    # é o follow atribuído aos anúncios (janela de atribuição da
+    # conta de anúncios). Com ele, orgânico = total - pago atribuído
+    # (derivado, rotulado). Exige conta de anúncios + ads_read no
+    # token; sem isso, grava o motivo e não fabrica split.
+    probes["ads_attribution"] = ads_attribution(graph, start, stop)
+
     return metrics, probes, split
+
+
+def ads_attribution(graph, start, stop):
+    """Follows e cliques de link atribuídos aos anúncios na semana.
+
+    Conta de anúncios: META_AD_ACCOUNT_ID se definida; senão, se o
+    token enxerga exatamente uma conta ativa, usa essa. Com várias,
+    não escolhe sozinho: grava a contagem para configuração manual.
+    """
+    cached = getattr(graph, "_ads_attribution_account", None)
+    if cached is not None:
+        ad_account = cached
+    else:
+        ad_account = os.getenv("META_AD_ACCOUNT_ID", "").strip()
+    if ad_account and not ad_account.startswith("act_"):
+        ad_account = "act_" + ad_account
+    if cached == "":
+        return {"status": "sem_conta_unica"}
+    try:
+        if not ad_account:
+            payload = graph.get(
+                "me/adaccounts",
+                fields="id,account_status",
+                limit=50,
+            )
+            active = [
+                row["id"]
+                for row in payload.get("data", [])
+                if row.get("account_status") == 1
+            ]
+            if len(active) != 1:
+                graph._ads_attribution_account = ""
+                return {
+                    "status": "sem_conta_unica",
+                    "active_ad_accounts": len(active),
+                }
+            ad_account = active[0]
+        graph._ads_attribution_account = ad_account
+        payload = graph.get(
+            f"{ad_account}/insights",
+            fields="instagram_profile_follow,inline_link_clicks,actions",
+            level="account",
+            time_range=json.dumps(
+                {
+                    "since": start.isoformat(),
+                    "until": (stop - DAY).isoformat(),
+                }
+            ),
+        )
+    except GraphError as error:
+        return {"status": "indisponivel", "code": error.code}
+    rows = payload.get("data", [])
+    if not rows:
+        return {"status": "sem_dados", "ad_account": ad_account}
+    row = rows[0]
+    result = {"status": "ok", "ad_account": ad_account}
+    follows = row.get("instagram_profile_follow")
+    if follows is not None:
+        try:
+            result["paid_follows"] = int(float(follows))
+        except (TypeError, ValueError):
+            pass
+    clicks = row.get("inline_link_clicks")
+    if clicks is not None:
+        try:
+            result["paid_link_clicks"] = int(float(clicks))
+        except (TypeError, ValueError):
+            pass
+    for action in row.get("actions", []) or []:
+        if action.get("action_type") == "link_click":
+            try:
+                result["paid_link_clicks_actions"] = int(
+                    float(action.get("value", 0))
+                )
+            except (TypeError, ValueError):
+                pass
+    return result
 
 
 def captured_media(graph, item, story=False):
@@ -371,6 +458,9 @@ def captured_media(graph, item, story=False):
         "shares": "shares",
         "saved": "saved",
         "comments": "comments",
+        # follows por mídia: contas que começaram a seguir a partir
+        # deste conteúdo (atribuição do conteúdo orgânico).
+        "follows": "follows",
     }
 
     if story:
@@ -795,6 +885,63 @@ def normalize_state(state):
             # do site (é botão de contato); a fonte gravada é
             # website_clicks.
             metrics["profile_clicks_source"] = "website_clicks"
+
+        # Seguidores/cliques por origem: só com evidência real.
+        # Pago = instagram_profile_follow do Ads Insights
+        # (atribuído); orgânico = total - pago (derivado). Sem
+        # probe, nenhum split é fabricado. Cliques: cliques no
+        # link do anúncio não são o mesmo universo de
+        # website_clicks (link da bio), então não subtrai: ficam
+        # como métrica própria do recorte pago, e o orgânico de
+        # bio é a soma de BIO_LINK_CLICKED do conteúdo capturado.
+        ads = probes.get("ads_attribution", {})
+        if ads.get("status") == "ok":
+            week.setdefault("split", {"organic": {}, "paid": {}})
+            paid_follows = ads.get("paid_follows")
+            total_follows = metrics.get("new_followers")
+            if (
+                paid_follows is not None
+                and total_follows is not None
+                and 0 <= paid_follows <= total_follows
+            ):
+                week["split"]["paid"]["new_followers"] = paid_follows
+                week["split"]["organic"]["new_followers"] = (
+                    total_follows - paid_follows
+                )
+                week["split"]["followers_source"] = (
+                    "pago atribuído (Ads Insights "
+                    "instagram_profile_follow); orgânico derivado "
+                    "total - pago"
+                )
+            if ads.get("paid_link_clicks") is not None:
+                week["split"]["paid"]["ad_link_clicks"] = ads[
+                    "paid_link_clicks"
+                ]
+        highlights = week.get("highlights", [])
+        content_follows = [
+            item["follows"]
+            for item in highlights
+            if isinstance(item.get("follows"), int)
+        ]
+        if content_follows:
+            week.setdefault("split", {"organic": {}, "paid": {}})
+            week["split"]["organic"]["content_follows"] = sum(
+                content_follows
+            )
+            week["split"]["organic"]["content_follows_items"] = len(
+                content_follows
+            )
+        bio_clicks = [
+            item["bio_link_clicks"]
+            for item in highlights
+            if isinstance(item.get("bio_link_clicks"), int)
+        ]
+        if bio_clicks:
+            week.setdefault("split", {"organic": {}, "paid": {}})
+            week["split"]["organic"]["bio_link_clicks"] = sum(bio_clicks)
+            week["split"]["organic"]["bio_link_clicks_items"] = len(
+                bio_clicks
+            )
 
         if probes.get("views", {}).get("STORY") is not None:
             metrics["story_views"] = probes["views"]["STORY"]

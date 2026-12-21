@@ -307,9 +307,29 @@ function render(focusGroup){
     'Todos: total deduplicado da conta. Visualizações, Interações e Comentários são a soma de orgânico + pago; em Pessoas Alcançadas, orgânico (soma dos formatos) + pago passa deste total pela sobreposição de pessoas entre formatos e anúncio.'+overlapNote+' Engajamento = interações ÷ pessoas alcançadas × 100.';
   const clicksFallback=row.metrics.profile_clicks_source==='website_clicks';
   const accountSeparable=traffic==='all';
+  // Seguidores por origem: pago = follows atribuídos aos anúncios
+  // (Ads Insights instagram_profile_follow), orgânico = total -
+  // pago (derivado). Só existe quando o coletor gravou a atribuição;
+  // sem ela, o card mostra o total rotulado, sem split fabricado.
+  // Cliques: bio orgânico = BIO_LINK_CLICKED do conteúdo capturado;
+  // pago = cliques no link do anúncio (universo diferente de
+  // website_clicks, não subtrai do total).
+  const splitVal=(r,key)=>traffic==='all'?undefined:r?.split?.[traffic]?.[key];
+  const accountCard=(key,label)=>{
+    if(key==='new_followers'&&Number.isFinite(splitVal(row,'new_followers'))){
+      return card(label+' ('+modeLabel.toLowerCase()+(traffic==='paid'?', atribuído':', derivado')+')',splitVal(row,'new_followers'),key,splitVal(previous,'new_followers'),comparable,false,undefined,deltaSuffix);
+    }
+    if(key==='profile_clicks'&&traffic==='organic'&&Number.isFinite(splitVal(row,'bio_link_clicks'))){
+      return card('Cliques no link da bio (conteúdo orgânico)',splitVal(row,'bio_link_clicks'),key,splitVal(previous,'bio_link_clicks'),comparable,false,undefined,deltaSuffix);
+    }
+    if(key==='profile_clicks'&&traffic==='paid'&&Number.isFinite(splitVal(row,'ad_link_clicks'))){
+      return card('Cliques no link do anúncio',splitVal(row,'ad_link_clicks'),key,splitVal(previous,'ad_link_clicks'),comparable,false,undefined,deltaSuffix);
+    }
+    return card(key==='profile_clicks'&&clicksFallback?'Cliques no link do site (website_clicks)':label,row.metrics[key],key,previous?.metrics[key],comparable,false,row.reported?.[key],deltaSuffix,undefined,!accountSeparable);
+  };
   const accountNotes=(accountSeparable?
-    'Total da conta (Orgânico + Tráfego Pago). A API do Instagram não separa seguidores nem cliques por origem de tráfego. Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado.':
-    'A API do Instagram não separa seguidores nem cliques por origem de tráfego. Os cards abaixo, com selo TOTAL DA CONTA e borda tracejada, mostram o total da conta (o mesmo nas visões Orgânico, Tráfego Pago e Todos) — não são valores do recorte '+modeLabel+' e não devem ser somados entre Orgânico e Pago. Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado.')+
+    'Total da conta (Orgânico + Tráfego Pago). A separação de seguidores por origem, quando gravada, está nas visões Orgânico e Tráfego Pago (pago atribuído aos anúncios, orgânico derivado). Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado.':
+    'Seguidores por origem vêm da atribuição de anúncios (Ads Insights): pago é o follow atribuído ao anúncio e orgânico é o total menos o pago (derivado). Semanas sem essa atribuição gravada mostram o total da conta com selo, sem split fabricado. Perdidos, líquidos e base não têm atribuição por origem em nenhuma API e seguem como total da conta. Cliques: no orgânico, cliques no link da bio atribuídos ao conteúdo capturado; no pago, cliques no link do anúncio, que não são o mesmo universo dos cliques no link da bio. Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado.')+
     (clicksFallback?' Cliques no link do site vêm de website_clicks, a métrica de toques no link do perfil; a Meta retirou a série dela em 2025 e ela pode parar de responder, sem substituta de conta. profile_links_taps é outra métrica, só botões de contato (endereço, ligar, e-mail, texto), e não inclui o link do site.':'')+
     (!accountSeparable?'':row.metrics.profile_button_taps>0?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':
      row.metrics.profile_button_taps===0?' Botões de contato do perfil (profile_links_taps): 0 toques registrados nesta semana.':'');
@@ -321,8 +341,7 @@ function render(focusGroup){
     kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable,false,row.reported?.[key],deltaSuffix)).join('')+
     '</div><p class="muted note">'+notes+'</p>'+
     '<h2 class="section-title">Métricas gerais da conta (total da conta'+(accountSeparable?'':', sem separação por origem')+')</h2><div class="kpis">'+
-    accountKpis.map(([key,label])=>
-      card(key==='profile_clicks'&&clicksFallback?'Cliques no link do site (website_clicks)':label,row.metrics[key],key,previous?.metrics[key],comparable,false,row.reported?.[key],deltaSuffix,undefined,!accountSeparable)).join('')+
+    accountKpis.map(([key,label])=>accountCard(key,label)).join('')+
     '</div><p class="muted note">'+accountNotes+'</p>'+
     (analysis(row,previous,comparable)?'<h2 class="section-title">Análise ('+modeLabel+')</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>':'')+
     (traffic==='paid'?

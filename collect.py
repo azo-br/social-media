@@ -376,7 +376,10 @@ def ads_attribution(graph, start, stop):
         graph._ads_attribution_account = ad_account
         payload = graph.get(
             f"{ad_account}/insights",
-            fields="instagram_profile_follow,inline_link_clicks,actions",
+            # instagram_profile_follow não é campo do insights
+            # (pedir como campo retorna erro 100); é um action_type
+            # dentro de actions.
+            fields="inline_link_clicks,actions",
             level="account",
             time_range=json.dumps(
                 {
@@ -404,7 +407,23 @@ def ads_attribution(graph, start, stop):
             result["paid_link_clicks"] = int(float(clicks))
         except (TypeError, ValueError):
             pass
+    result["action_types"] = sorted(
+        {
+            str(action.get("action_type"))
+            for action in row.get("actions", []) or []
+            if action.get("action_type")
+        }
+    )
     for action in row.get("actions", []) or []:
+        if action.get("action_type") in (
+            "instagram_profile_follow",
+            "profile_follow",
+            "follow",
+        ):
+            try:
+                result["paid_follows"] = int(float(action.get("value", 0)))
+            except (TypeError, ValueError):
+                pass
         if action.get("action_type") == "link_click":
             try:
                 result["paid_link_clicks_actions"] = int(

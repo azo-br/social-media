@@ -20,6 +20,11 @@ ZONE = ZoneInfo("America/Sao_Paulo")
 DAY = timedelta(days=1)
 WEEK = 7 * DAY
 CHECK_START = date(2026, 12, 8)
+# Conta de anúncios AutoZone Ads (ID público, não é segredo). Fixa
+# como padrão porque a descoberta me/... é recusada para token de
+# usuário do sistema; META_AD_ACCOUNT_ID continua como override
+# ("auto" força a descoberta automática).
+DEFAULT_AD_ACCOUNT_ID = "383957012015995"
 METRICS = {
     "views": "views",
     "reach": "reach",
@@ -348,15 +353,22 @@ def account_metrics(graph, account, start, stop):
 def ads_attribution(graph, start, stop):
     """Follows e cliques de link atribuídos aos anúncios na semana.
 
-    Conta de anúncios: META_AD_ACCOUNT_ID se definida; senão, se o
-    token enxerga exatamente uma conta ativa, usa essa. Com várias,
-    não escolhe sozinho: grava a contagem para configuração manual.
+    Conta de anúncios: META_AD_ACCOUNT_ID se definida; senão a
+    AutoZone Ads fixa (DEFAULT_AD_ACCOUNT_ID), direto em
+    act_<id>/insights, sem descoberta me/... (recusada para token
+    de usuário do sistema). META_AD_ACCOUNT_ID="auto" força a
+    descoberta: se o token enxerga exatamente uma conta ativa, usa
+    essa; com várias, não escolhe sozinho.
     """
     cached = getattr(graph, "_ads_attribution_account", None)
     if cached is not None:
         ad_account = cached
     else:
-        ad_account = os.getenv("META_AD_ACCOUNT_ID", "").strip()
+        ad_account = os.getenv(
+            "META_AD_ACCOUNT_ID", DEFAULT_AD_ACCOUNT_ID
+        ).strip()
+        if ad_account.lower() == "auto":
+            ad_account = ""
     if ad_account and not ad_account.startswith("act_"):
         ad_account = "act_" + ad_account
     if cached == "":

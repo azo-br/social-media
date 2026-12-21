@@ -32,10 +32,12 @@ METRICS = {
 
 
 class GraphError(Exception):
-    def __init__(self, status, code=None):
+    def __init__(self, status, code=None, subcode=None, message=None):
         super().__init__(f"HTTP {status}, código Meta {code or 'indisponível'}")
         self.status = status
         self.code = code
+        self.subcode = subcode
+        self.message = (message or "")[:300] or None
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -66,21 +68,25 @@ class Graph:
                     payload = json.load(response)
 
                 if "error" in payload:
-                    raise GraphError(400, payload["error"].get("code"))
+                    err = payload["error"]
+                    raise GraphError(400, err.get("code"), err.get("error_subcode"), err.get("message"))
 
                 return payload
 
             except HTTPError as error:
                 try:
-                    code = json.load(error).get("error", {}).get("code")
+                    err = json.load(error).get("error", {})
+                    code = err.get("code")
+                    subcode = err.get("error_subcode")
+                    message = err.get("message")
                 except (ValueError, OSError):
-                    code = None
+                    code = subcode = message = None
 
                 if attempt == 2 or (
                     error.code not in {429, 500, 502, 503, 504}
                     and code not in {4, 17, 32, 613, 80002}
                 ):
-                    raise GraphError(error.code, code) from None
+                    raise GraphError(error.code, code, subcode, message) from None
 
             except (URLError, TimeoutError):
                 if attempt == 2:
@@ -354,16 +360,18 @@ def ads_attribution(graph, start, stop):
         ad_account = "act_" + ad_account
     if cached == "":
         return {"status": "sem_conta_unica"}
+    stage = "adaccounts"
     try:
         if not ad_account:
             payload = graph.get(
                 "me/adaccounts",
-                fields="id,account_status",
+                fields="id,name,account_status",
                 limit=50,
             )
+            rows_acc = payload.get("data", [])
             active = [
                 row["id"]
-                for row in payload.get("data", [])
+                for row in rows_acc
                 if row.get("account_status") == 1
             ]
             if len(active) != 1:
@@ -371,25 +379,46 @@ def ads_attribution(graph, start, stop):
                 return {
                     "status": "sem_conta_unica",
                     "active_ad_accounts": len(active),
+                    "ad_accounts": [
+                        {"id": r.get("id"), "name": r.get("name"), "account_status": r.get("account_status")}
+                        for r in rows_acc
+                    ],
                 }
             ad_account = active[0]
         graph._ads_attribution_account = ad_account
-        payload = graph.get(
-            f"{ad_account}/insights",
-            # instagram_profile_follow não é campo do insights
-            # (pedir como campo retorna erro 100); é um action_type
-            # dentro de actions.
-            fields="inline_link_clicks,actions",
-            level="account",
-            time_range=json.dumps(
-                {
-                    "since": start.isoformat(),
-                    "until": (stop - DAY).isoformat(),
-                }
-            ),
+        stage = "insights"
+        time_range = json.dumps(
+            {
+                "since": start.isoformat(),
+                "until": (stop - DAY).isoformat(),
+            }
         )
+        # instagram_profile_follow não é campo do insights; é um
+        # action_type dentro de actions. Tenta do pedido completo
+        # ao mínimo, para um campo recusado não derrubar a leitura.
+        attempts = [
+            {"fields": "inline_link_clicks,actions", "level": "account", "time_range": time_range},
+            {"fields": "actions", "level": "account", "time_range": time_range},
+            {"fields": "actions", "time_range": time_range},
+        ]
+        payload = None
+        last_error = None
+        for params in attempts:
+            try:
+                payload = graph.get(f"{ad_account}/insights", **params)
+                break
+            except GraphError as error:
+                last_error = error
+        if payload is None:
+            raise last_error
     except GraphError as error:
-        return {"status": "indisponivel", "code": error.code}
+        return {
+            "status": "indisponivel",
+            "code": error.code,
+            "subcode": getattr(error, "subcode", None),
+            "message": getattr(error, "message", None),
+            "stage": stage,
+        }
     rows = payload.get("data", [])
     if not rows:
         return {"status": "sem_dados", "ad_account": ad_account}
@@ -432,6 +461,26 @@ def ads_attribution(graph, start, stop):
             except (TypeError, ValueError):
                 pass
     return result
+
+
+def backfill_ads_attribution(graph, state):
+    """Preenche ads_attribution das semanas históricas sem split.
+
+    O Ads Insights tem histórico; sem isso só as 2 semanas recentes
+    teriam quebra orgânico/pago de seguidores. Mescla no probe sem
+    tocar nos demais dados gravados da semana.
+    """
+    for start_key in sorted(state.get("weeks", {})):
+        probes = state.setdefault("probes", {}).setdefault(start_key, {})
+        if probes.get("ads_attribution", {}).get("status") == "ok":
+            continue
+        start = date.fromisoformat(start_key)
+        result = ads_attribution(graph, start, start + WEEK)
+        probes["ads_attribution"] = result
+        if result.get("status") in {"sem_conta_unica", "indisponivel"}:
+            # Sem conta única ou sem permissão, repetir nas outras
+            # semanas só grava o mesmo erro; para aqui.
+            break
 
 
 def captured_media(graph, item, story=False):
@@ -1426,6 +1475,7 @@ def main():
         graph.missing.add(("conta", "stories", error.code))
 
     weekly_rows(graph, state, account, now, args.backfill)
+    backfill_ads_attribution(graph, state)
 
     record_snapshots(
         state,

@@ -206,7 +206,7 @@ def reconciled_split(metrics, probes):
 
 def reconcile_ads_metrics(split, metrics):
     """Derive residuals except reach, which is summed from non-AD formats."""
-    for key in ("views", "interactions", "comments", "new_followers"):
+    for key in ("interactions", "comments", "new_followers"):
         total, paid = metrics.get(key), split["paid"].get(key)
         if isinstance(total, int) and isinstance(paid, int) and total >= paid:
             split["organic"][key] = total - paid
@@ -232,7 +232,7 @@ def attach_ads(split, ads):
     sources = split.setdefault("paid_sources", {})
     for source, target in (
         ("paid_follows", "new_followers"), ("paid_link_clicks", "ad_link_clicks"),
-        ("paid_impressions", "views"), ("paid_reach", "reach"),
+        ("paid_reach", "reach"),
         ("paid_interactions", "interactions"), ("paid_comments", "comments"),
     ):
         value = ads.get(source)

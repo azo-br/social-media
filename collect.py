@@ -205,13 +205,17 @@ def reconciled_split(metrics, probes):
 
 
 def reconcile_ads_metrics(split, metrics):
-    """Derive residuals except reach, which is summed from non-AD formats."""
-    for key in ("interactions", "comments", "new_followers"):
-        total, paid = metrics.get(key), split["paid"].get(key)
-        if isinstance(total, int) and isinstance(paid, int) and total >= paid:
-            split["organic"][key] = total - paid
-        else:
-            split["organic"].pop(key, None)
+    """Derive organic new_followers from account total minus paid_follows.
+
+    Content metrics (views, reach, interactions, comments) stay on the
+    Instagram Insights media_product_type breakdown so all content KPIs
+    share a single API and definition.
+    """
+    total, paid = metrics.get("new_followers"), split["paid"].get("new_followers")
+    if isinstance(total, int) and isinstance(paid, int) and total >= paid:
+        split["organic"]["new_followers"] = total - paid
+    else:
+        split["organic"].pop("new_followers", None)
     apply_engagement(metrics, split)
 
 
@@ -224,33 +228,70 @@ def apply_engagement(metrics, split):
             part["engagement"] = part["interactions"] / base * 100
 
 
-def attach_ads(split, ads):
-    # Unsegmented historical attribution is retained in probes, not shown as Instagram.
-    if ads.get("status") != "ok" or ads.get("scope") != "instagram":
-        return
-    split["ads_scope"] = "instagram"
+def attach_ads(split, ads, legacy=None):
+    """Attach Ads Insights attribution strictly for followers and ad link clicks.
+
+    - new_followers: total account instagram_profile_follow (without
+      publisher_platform breakdown), because every Instagram profile follow
+      belongs to the Instagram account regardless of which Meta placement
+      served the ad. Falls back to legacy unsegmented capture when available.
+    - ad_link_clicks: scoped strictly to publisher_platform == "instagram".
+    """
     sources = split.setdefault("paid_sources", {})
-    for source, target in (
-        ("paid_follows", "new_followers"), ("paid_link_clicks", "ad_link_clicks"),
-        ("paid_reach", "reach"),
-        ("paid_interactions", "interactions"), ("paid_comments", "comments"),
-    ):
-        value = ads.get(source)
-        if isinstance(value, int) and value >= 0:
-            split["paid"][target] = value
-            sources[target] = source
+    if ads.get("status") == "ok" and ads.get("scope") == "instagram":
+        split["ads_scope"] = "instagram"
+        clicks = ads.get("paid_link_clicks")
+        if isinstance(clicks, int) and clicks >= 0:
+            split["paid"]["ad_link_clicks"] = clicks
+            sources["ad_link_clicks"] = "paid_link_clicks"
+
+    account_follows = ads.get("paid_follows_account")
+    if not isinstance(account_follows, int) and ads.get("follows_scope") == "account_instagram_profile":
+        account_follows = ads.get("paid_follows")
+    if not isinstance(account_follows, int) and isinstance(legacy, dict) and legacy.get("status") == "ok":
+        account_follows = legacy.get("paid_follows")
+
+    if isinstance(account_follows, int) and account_follows >= 0:
+        split["paid"]["new_followers"] = account_follows
+        sources["new_followers"] = "paid_follows_account"
+    elif ads.get("status") == "ok" and ads.get("scope") == "instagram":
+        ig_follows = ads.get("paid_follows")
+        if isinstance(ig_follows, int) and ig_follows >= 0:
+            split["paid"]["new_followers"] = ig_follows
+            sources["new_followers"] = "paid_follows"
 
 
 def check_reconciliation():
-    sample = reconciled_split({"views": 100, "reach": 80}, {"views": {"POST": 60, "AD": 30}, "reach": {"POST": 70, "AD": 20}})
+    sample = reconciled_split(
+        {"views": 100, "reach": 80, "interactions": 50, "comments": 10, "new_followers": 20},
+        {
+            "views": {"POST": 60, "AD": 30},
+            "reach": {"POST": 70, "AD": 20},
+            "total_interactions": {"POST": 35, "AD": 15},
+            "comments": {"POST": 7, "AD": 3},
+        },
+    )
     assert sample["residual"]["views"] == 10
     assert sample["overlap_reach"] == 10
+    assert sample["paid"]["reach"] == 20
+    assert sample["organic"]["interactions"] == 35
+    attach_ads(
+        sample,
+        {"status": "ok", "scope": "instagram", "paid_reach": 99, "paid_interactions": 99, "paid_follows": 5, "paid_follows_account": 8, "paid_link_clicks": 12},
+    )
+    reconcile_ads_metrics(sample, {"new_followers": 20})
+    assert sample["paid"]["reach"] == 20
+    assert sample["paid"]["interactions"] == 15
+    assert sample["paid"]["new_followers"] == 8
+    assert sample["organic"]["new_followers"] == 12
+    assert sample["paid"]["ad_link_clicks"] == 12
     missing = reconciled_split({"views": 30}, {"views": {"POST": 30}})
     assert "views" not in missing["paid"]
-    attach_ads(missing, {"status": "ok", "paid_follows": 5})
+    attach_ads(missing, {"status": "ok", "paid_follows": 5, "paid_link_clicks": 10})
+    assert "ad_link_clicks" not in missing["paid"]
     assert "new_followers" not in missing["paid"]
-    attach_ads(missing, {"status": "ok", "scope": "instagram", "paid_follows": 5})
-    assert missing["paid"]["new_followers"] == 5
+    attach_ads(missing, {"status": "ok", "scope": "instagram", "paid_follows": 5}, {"status": "ok", "paid_follows": 7})
+    assert missing["paid"]["new_followers"] == 7
     assert "new_followers" not in missing["organic"]
 
 
@@ -576,7 +617,7 @@ def ads_attribution(graph, start, stop):
     follows = row.get("instagram_profile_follow")
     if follows is not None:
         try:
-            result["paid_follows"] = int(float(follows))
+            result["paid_follows_instagram"] = int(float(follows))
         except (TypeError, ValueError):
             pass
     clicks = row.get("inline_link_clicks")
@@ -597,9 +638,9 @@ def ads_attribution(graph, start, stop):
             "instagram_profile_follow",
             "onsite_conversion.ig_profile_follow",
         ):
-            if "paid_follows" not in result:
+            if "paid_follows_instagram" not in result:
                 try:
-                    result["paid_follows"] = int(
+                    result["paid_follows_instagram"] = int(
                         float(action.get("value", 0))
                     )
                 except (TypeError, ValueError):
@@ -611,6 +652,42 @@ def ads_attribution(graph, start, stop):
                 )
             except (TypeError, ValueError):
                 pass
+
+    # instagram_profile_follow sem breakdown de publisher_platform:
+    # todo seguidor ganho no perfil do Instagram pertence ao Instagram,
+    # mesmo quando o anúncio foi exibido em outro placement (Facebook/Threads).
+    account_follows = None
+    for follow_params in (
+        {"fields": "instagram_profile_follow,actions", "level": "account", "time_range": time_range},
+        {"fields": "actions", "level": "account", "time_range": time_range},
+    ):
+        try:
+            account_payload = graph.get(f"{ad_account}/insights", **follow_params)
+            account_rows = account_payload.get("data", [])
+            if account_rows:
+                arow = account_rows[0]
+                if arow.get("instagram_profile_follow") is not None:
+                    account_follows = ad_number(arow.get("instagram_profile_follow"))
+                if account_follows is None:
+                    for action in arow.get("actions", []) or []:
+                        if action.get("action_type") in (
+                            "instagram_profile_follow",
+                            "onsite_conversion.ig_profile_follow",
+                        ):
+                            account_follows = ad_number(action.get("value"))
+                            if account_follows is not None:
+                                break
+            break
+        except GraphError:
+            continue
+
+    if account_follows is not None:
+        result["paid_follows_account"] = account_follows
+        result["paid_follows"] = account_follows
+        result["follows_scope"] = "account_instagram_profile"
+    elif "paid_follows_instagram" in result:
+        result["paid_follows"] = result["paid_follows_instagram"]
+        result["follows_scope"] = "instagram"
     return result
 
 
@@ -627,6 +704,7 @@ def backfill_ads_attribution(graph, state):
         if (
             existing.get("status") == "ok"
             and existing.get("scope") == "instagram"
+            and existing.get("follows_scope") == "account_instagram_profile"
             and "paid_impressions" in existing and "paid_reach" in existing
         ):
             continue
@@ -1087,7 +1165,11 @@ def normalize_state(state):
             # website_clicks.
             metrics["profile_clicks_source"] = "website_clicks"
 
-        attach_ads(week["split"], probes.get("ads_attribution", {}))
+        attach_ads(
+            week["split"],
+            probes.get("ads_attribution", {}),
+            probes.get("ads_attribution_legacy"),
+        )
         reconcile_ads_metrics(week["split"], metrics)
         comparison = week.get("comparison")
         if comparison:
@@ -1141,10 +1223,16 @@ def normalize_state(state):
             )
             annotations.append(note)
 
+        anomalies = {}
         story_reach = metrics.get("story_reach")
         if story_reach and len(previous_story_reach) >= 4:
             typical = median(previous_story_reach)
             if typical and story_reach > 3 * typical:
+                anomalies["organic_reach"] = {
+                    "reason": "story_reach_spike",
+                    "story_reach": story_reach,
+                    "median_story_reach": round(typical),
+                }
                 story_views = metrics.get("story_views")
                 ratio = (
                     f" Visualizações/alcance de story: "
@@ -1195,6 +1283,11 @@ def normalize_state(state):
             week["annotations"] = annotations
         else:
             week.pop("annotations", None)
+
+        if anomalies:
+            week["anomalies"] = anomalies
+        else:
+            week.pop("anomalies", None)
 
     return state
 
@@ -1582,6 +1675,10 @@ def main():
 
     if args.build_only:
         build(state)
+        atomic_write(
+            archive,
+            json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+        )
         return
 
     token = os.getenv("META_TOKEN")

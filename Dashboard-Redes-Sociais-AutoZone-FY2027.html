@@ -147,17 +147,13 @@ let source = 'Fiscal FY2027';
 let traffic = 'all';
 let period;
 let selected;
-const trafficModes=[['all','Total da conta'],['organic','Outros formatos'],['paid','Formato AD']];
+const trafficModes=[['all','Todos'],['organic','Orgânico'],['paid','Pago']];
 const contentKeys=['views','reach','interactions','engagement','comments'];
 const accountKeys=['new_followers','lost_followers','net_followers','followers','profile_clicks'];
 const viewMetrics=row=>{
   if(!row)return {};
   if(traffic==='all')return row.metrics||{};
-  if(!row.split)return {};
-  if(traffic==='paid')return row.split.paid||{};
-  const formats={...(row.split.organic||{})};
-  delete formats.engagement;
-  return formats;
+  return {};
 };
 const metricLabels={new_followers:'Novos seguidores (bruto)',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do site',organic_views:'Visualizações orgânicas'};
 const metricLabel=key=>key==='reach'&&traffic==='organic'?'Soma de alcance por formato (não único)':key==='engagement'&&traffic==='organic'?'Taxa de engajamento':metricLabels[key];
@@ -387,6 +383,21 @@ function render(focusGroup){
   const kpis=contentKeys.map(key=>[key,metricLabel(key)]);
   const trafficHtml='<div class="traffic-filter" id="traffic-filter" role="group" aria-label="Origem de tráfego">'+
     trafficModes.map(([val,label])=>'<button type="button" data-traffic="'+val+'" aria-pressed="'+(traffic===val)+'">'+label+'</button>').join('')+'</div>';
+  if(traffic!=='all'){
+    const adClicks=r=>r?.split?.paid?.ad_link_clicks;
+    const attributed=r=>r?.split?.paid?.new_followers;
+    const scope='Dados da conta de anúncios filtrados para posicionamentos no Instagram; podem incluir outros perfis da mesma conta. Cliques em anúncios são diferentes de cliques no link do perfil. Seguidores seguem a atribuição da Meta.';
+    target.innerHTML='<div class="section-head"><h2 class="section-title">Métricas da semana ('+modeLabel+')</h2>'+trafficHtml+'</div>'+
+      '<p class="empty">Visualizações, alcance, interações e comentários por origem não estão disponíveis com uma quebra validada nesta coleta.</p>'+
+      (traffic==='paid' ? '<h2 class="section-title">Resultados atribuídos a anúncios</h2><div class="kpis">'+
+       card('Seguidores atribuídos a anúncios',attributed(row),'new_followers',attributed(previous),comparable,false,undefined,deltaSuffix)+
+       card('Cliques em links de anúncios',adClicks(row),'profile_clicks',adClicks(previous),comparable,false,undefined,deltaSuffix)+
+       '</div><p class="muted note">'+scope+'</p><p class="empty">Seguidores perdidos, líquidos, base e cliques no link do perfil sem quebra por origem disponível.</p>' :
+       '<p class="empty">Seguidores, base e cliques no link do perfil sem quebra orgânica disponível.</p>');
+    for(const btn of target.querySelectorAll('#traffic-filter button'))btn.addEventListener('click',()=>{traffic=btn.dataset.traffic;render('traffic-filter');});
+    if(focusGroup==='traffic-filter')target.querySelector('#traffic-filter [aria-pressed=true]')?.focus();
+    return;
+  }
   const overlap=row.split?.overlap_reach;
   const overlapNote=Number.isFinite(overlap)?' Diferença entre a soma dos recortes e o total único: '+number(overlap)+' contagens (não pessoas distintas).':'';
   const notes=traffic==='organic'?'Soma dos formatos diferentes de AD no detalhamento da conta. Pode incluir distribuição paga; não representa tráfego orgânico. Alcance é soma por formato e pode contar a mesma pessoa mais de uma vez.':traffic==='paid'?'Dados classificados pela Meta no formato AD. Este recorte pode não incluir todo o tráfego pago ou impulsionado.':'Totais da conta retornados diretamente pelo Instagram Insights; alcance estimado de contas únicas.';
@@ -399,7 +410,7 @@ function render(focusGroup){
     }
     return cards;
   };
-  const accountNotes='Os indicadores acima são totais da conta do Instagram, independentemente do formato selecionado. A base de seguidores é uma captura, não fechamento fiscal.';
+  const accountNotes='Os indicadores acima são totais da conta do Instagram. A base de seguidores é uma captura, não fechamento fiscal.';
   const next=row.actions||[
     ...(Number.isFinite(row.metrics.profile_clicks)?['Acompanhar toques no link do perfil junto com visitas ao site usando UTMs.']:['Validar a disponibilidade de toques no link do perfil na Meta.']),
     ...(Number.isFinite(row.counts?.stories)?['Comparar alcance dos Stories capturados e avaliar a posição do link nas sequências.']:['Conferir cobertura da coleta de Stories antes de comparar o volume semanal.']),
@@ -410,10 +421,6 @@ function render(focusGroup){
     '<h2 class="section-title">Métricas gerais da conta (todas as origens)</h2><div class="kpis">'+
     accountCards().join('')+
     '</div><p class="muted note">'+accountNotes+'</p>'+ 
-    '<h2 class="section-title">Resultados da conta de anúncios no Instagram</h2><div class="kpis">'+
-    card('Seguidores atribuídos a anúncios',attributed(row),'new_followers',attributed(previous),comparable,false,undefined,deltaSuffix)+
-    card('Cliques em links de anúncios',adClicks(row),'profile_clicks',adClicks(previous),comparable,false,undefined,deltaSuffix)+
-    '</div><p class="muted note">Dados da conta de anúncios filtrados para posicionamentos no Instagram. Podem abranger anúncios de outros perfis da mesma conta. Cliques em anúncios são diferentes de cliques no link do perfil; seguidores atribuídos seguem as regras de atribuição da Meta.</p>'+ 
     (analysis(row,previous,comparable)?'<h2 class="section-title">Análise ('+modeLabel+')</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>':'')+
     (traffic==='paid'?
     '<h2 class="section-title">Volume de publicações e destaques</h2><p class="empty">Veja as publicações e seus destaques em Total da conta ou Outros formatos.</p>'

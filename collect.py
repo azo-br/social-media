@@ -205,15 +205,36 @@ def reconciled_split(metrics, probes):
     return split
 
 
+def reconcile_ads_metrics(split, metrics):
+    """Derive non-ad residuals from account totals and the best paid data."""
+    for key in ("views", "reach", "interactions", "comments", "new_followers"):
+        total, paid = metrics.get(key), split["paid"].get(key)
+        if isinstance(total, int) and isinstance(paid, int) and total >= paid:
+            split["organic"][key] = total - paid
+        else:
+            split["organic"].pop(key, None)
+    for mode in ("organic", "paid"):
+        part = split[mode]
+        part.pop("engagement", None)
+        if part.get("reach", 0) > 0 and "interactions" in part:
+            part["engagement"] = part["interactions"] / part["reach"] * 100
+
+
 def attach_ads(split, ads):
     # Unsegmented historical attribution is retained in probes, not shown as Instagram.
     if ads.get("status") != "ok" or ads.get("scope") != "instagram":
         return
     split["ads_scope"] = "instagram"
-    for source, target in (("paid_follows", "new_followers"), ("paid_link_clicks", "ad_link_clicks")):
+    sources = split.setdefault("paid_sources", {})
+    for source, target in (
+        ("paid_follows", "new_followers"), ("paid_link_clicks", "ad_link_clicks"),
+        ("paid_impressions", "views"), ("paid_reach", "reach"),
+        ("paid_interactions", "interactions"), ("paid_comments", "comments"),
+    ):
         value = ads.get(source)
         if isinstance(value, int) and value >= 0:
             split["paid"][target] = value
+            sources[target] = source
 
 
 def check_reconciliation():
@@ -367,6 +388,7 @@ def account_metrics(graph, account, start, stop):
     # token; sem isso, grava o motivo e não fabrica split.
     probes["ads_attribution"] = ads_attribution(graph, start, stop)
     attach_ads(split, probes["ads_attribution"])
+    reconcile_ads_metrics(split, metrics)
 
     return metrics, probes, split
 
@@ -492,6 +514,8 @@ def ads_attribution(graph, start, stop):
         # completo ao mínimo, para um campo recusado não derrubar
         # a leitura inteira.
         attempts = [
+            {"fields": "impressions,reach,inline_link_clicks,actions,instagram_profile_follow", "level": "account", "time_range": time_range},
+            {"fields": "impressions,reach,inline_link_clicks,actions", "level": "account", "time_range": time_range},
             {"fields": "inline_link_clicks,actions,instagram_profile_follow", "level": "account", "time_range": time_range},
             {"fields": "instagram_profile_follow,actions", "level": "account", "time_range": time_range},
             {"fields": "inline_link_clicks,actions", "level": "account", "time_range": time_range},
@@ -524,6 +548,32 @@ def ads_attribution(graph, start, stop):
         return {"status": "sem_dados_instagram", "ad_account": ad_account}
     row = matched[0]
     result = {"status": "ok", "ad_account": ad_account, "scope": "instagram"}
+    def ad_number(value):
+        try:
+            n = float(value)
+            return int(n) if math.isfinite(n) and n >= 0 else None
+        except (TypeError, ValueError):
+            return None
+
+    for field, target in (("impressions", "paid_impressions"), ("reach", "paid_reach")):
+        value = ad_number(row.get(field))
+        if value is not None and value >= 0:
+            result[target] = value
+    if "actions" in row:
+        action_values = {
+            action.get("action_type"): ad_number(action.get("value"))
+            for action in (row.get("actions") or [])
+        }
+        # Gross post interactions avoids the broader post_engagement
+        # count, which includes clicks and video views.
+        gross = action_values.get("post_interaction_gross")
+        if gross is not None and gross >= 0:
+            result["paid_interactions"] = gross
+        comment = action_values.get("comment")
+        if comment is not None and comment >= 0:
+            result["paid_comments"] = comment
+        elif "comment" not in action_values:
+            result["paid_comments"] = 0
     follows = row.get("instagram_profile_follow")
     if follows is not None:
         try:
@@ -578,6 +628,7 @@ def backfill_ads_attribution(graph, state):
         if (
             existing.get("status") == "ok"
             and existing.get("scope") == "instagram"
+            and "paid_impressions" in existing and "paid_reach" in existing
         ):
             continue
         start = date.fromisoformat(start_key)
@@ -585,7 +636,10 @@ def backfill_ads_attribution(graph, state):
         result = ads_attribution(graph, start, stop)
         if existing and existing.get("scope") != "instagram":
             probes.setdefault("ads_attribution_legacy", existing)
-        probes["ads_attribution"] = result
+        if result.get("status") == "ok" and result.get("scope") == "instagram":
+            probes["ads_attribution"] = {**(existing if existing.get("scope") == "instagram" else {}), **result}
+        elif existing.get("status") != "ok":
+            probes["ads_attribution"] = result
         if result.get("status") in {"sem_conta_unica", "indisponivel"}:
             # Sem conta única ou sem permissão, repetir nas outras
             # semanas só grava o mesmo erro; para aqui.
@@ -1040,6 +1094,7 @@ def normalize_state(state):
             metrics["profile_clicks_source"] = "website_clicks"
 
         attach_ads(week["split"], probes.get("ads_attribution", {}))
+        reconcile_ads_metrics(week["split"], metrics)
         highlights = week.get("highlights", [])
         content_follows = [
             item["follows"]

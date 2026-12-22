@@ -101,20 +101,21 @@
       ],
       "split": {
         "organic": {
-          "views": 250300,
-          "reach": 61419,
-          "interactions": 5426,
-          "comments": 144,
-          "engagement": 8.83439977857015
+          "views": 277520,
+          "reach": 44217,
+          "interactions": 5402,
+          "comments": 148,
+          "new_followers": 1755,
+          "engagement": 12.217020602935523
         },
         "paid": {
-          "views": 332373,
-          "reach": 230886,
-          "interactions": 3145,
-          "comments": 40,
-          "engagement": 1.3621440884245903,
+          "views": 305153,
+          "reach": 233811,
+          "interactions": 3169,
+          "comments": 36,
           "new_followers": 1359,
-          "ad_link_clicks": 7236
+          "ad_link_clicks": 7236,
+          "engagement": 1.3553682247627357
         },
         "residual": {
           "views": 0,
@@ -122,7 +123,15 @@
           "comments": 0
         },
         "overlap_reach": 14277,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-10-04": {
@@ -239,20 +248,21 @@
       ],
       "split": {
         "organic": {
-          "views": 147751,
-          "reach": 32392,
-          "interactions": 2158,
-          "comments": 59,
-          "engagement": 6.66213879970363
+          "views": 223982,
+          "reach": 40951,
+          "interactions": 2143,
+          "comments": 68,
+          "new_followers": 1506,
+          "engagement": 5.233083441185808
         },
         "paid": {
-          "views": 483224,
-          "reach": 321665,
-          "interactions": 2878,
-          "comments": 61,
-          "engagement": 0.8947196617599055,
+          "views": 406993,
+          "reach": 301484,
+          "interactions": 2893,
+          "comments": 52,
           "new_followers": 1013,
-          "ad_link_clicks": 8024
+          "ad_link_clicks": 8024,
+          "engagement": 0.9595865783922198
         },
         "residual": {
           "views": 0,
@@ -260,7 +270,15 @@
           "comments": 0
         },
         "overlap_reach": 11622,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-10-11": {
@@ -351,20 +369,21 @@
       ],
       "split": {
         "organic": {
-          "views": 221383,
-          "reach": 37900,
-          "interactions": 2303,
-          "comments": 36,
-          "engagement": 6.076517150395778
+          "views": 337957,
+          "reach": 59509,
+          "interactions": 2252,
+          "comments": 44,
+          "new_followers": 1911,
+          "engagement": 3.7843015342217146
         },
         "paid": {
-          "views": 631558,
-          "reach": 416551,
-          "interactions": 3671,
-          "comments": 74,
-          "engagement": 0.8812846446173459,
+          "views": 514984,
+          "reach": 378773,
+          "interactions": 3722,
+          "comments": 66,
           "new_followers": 1676,
-          "ad_link_clicks": 10255
+          "ad_link_clicks": 10255,
+          "engagement": 0.9826465983583835
         },
         "residual": {
           "views": 0,
@@ -372,7 +391,15 @@
           "comments": 0
         },
         "overlap_reach": 16169,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-10-18": {
@@ -489,20 +516,21 @@
       ],
       "split": {
         "organic": {
-          "views": 238341,
-          "reach": 39230,
-          "interactions": 2969,
-          "comments": 102,
-          "engagement": 7.568187611521794
+          "views": 296702,
+          "reach": 55771,
+          "interactions": 2871,
+          "comments": 109,
+          "new_followers": 1333,
+          "engagement": 5.147836689318821
         },
         "paid": {
-          "views": 599535,
-          "reach": 415946,
-          "interactions": 4074,
-          "comments": 77,
-          "engagement": 0.9794540637486597,
+          "views": 541174,
+          "reach": 387776,
+          "interactions": 4172,
+          "comments": 70,
           "new_followers": 2063,
-          "ad_link_clicks": 10175
+          "ad_link_clicks": 10175,
+          "engagement": 1.0758788578973428
         },
         "residual": {
           "views": 0,
@@ -510,7 +538,15 @@
           "comments": 0
         },
         "overlap_reach": 11629,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-10-25": {
@@ -601,20 +637,21 @@
       ],
       "split": {
         "organic": {
-          "views": 193260,
-          "reach": 35235,
-          "interactions": 2812,
-          "comments": 69,
-          "engagement": 7.980701007520931
+          "views": 221905,
+          "reach": 25393,
+          "interactions": 2549,
+          "comments": 71,
+          "new_followers": 1379,
+          "engagement": 10.03819950380026
         },
         "paid": {
-          "views": 617858,
-          "reach": 446534,
-          "interactions": 3488,
-          "comments": 48,
-          "engagement": 0.7811275289227696,
+          "views": 589213,
+          "reach": 452102,
+          "interactions": 3751,
+          "comments": 46,
           "new_followers": 2119,
-          "ad_link_clicks": 10953
+          "ad_link_clicks": 10953,
+          "engagement": 0.8296800279582927
         },
         "residual": {
           "views": 0,
@@ -622,7 +659,15 @@
           "comments": 0
         },
         "overlap_reach": 4274,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-11-01": {
@@ -713,20 +758,21 @@
       ],
       "split": {
         "organic": {
-          "views": 197624,
-          "reach": 42448,
-          "interactions": 1759,
-          "comments": 20,
-          "engagement": 4.143893705239352
+          "views": 237163,
+          "reach": 1054,
+          "interactions": 1626,
+          "comments": 25,
+          "new_followers": 1799,
+          "engagement": 154.26944971537003
         },
         "paid": {
-          "views": 612611,
-          "reach": 423632,
-          "interactions": 2887,
-          "comments": 78,
-          "engagement": 0.681487706311138,
+          "views": 573072,
+          "reach": 450261,
+          "interactions": 3020,
+          "comments": 73,
           "new_followers": 2008,
-          "ad_link_clicks": 11800
+          "ad_link_clicks": 11800,
+          "engagement": 0.6707220922975785
         },
         "residual": {
           "views": 0,
@@ -734,7 +780,15 @@
           "comments": 0
         },
         "overlap_reach": 14765,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-11-08": {
@@ -851,20 +905,21 @@
       ],
       "split": {
         "organic": {
-          "views": 206321,
-          "reach": 50078,
-          "interactions": 2970,
-          "comments": 130,
-          "engagement": 5.930748033068413
+          "views": 285118,
+          "reach": 19910,
+          "interactions": 2729,
+          "comments": 136,
+          "new_followers": 1686,
+          "engagement": 13.70668006027122
         },
         "paid": {
-          "views": 1132068,
-          "reach": 749872,
-          "interactions": 5474,
-          "comments": 95,
-          "engagement": 0.7299912518403141,
+          "views": 1053271,
+          "reach": 752244,
+          "interactions": 5715,
+          "comments": 89,
           "new_followers": 3450,
-          "ad_link_clicks": 21671
+          "ad_link_clicks": 21671,
+          "engagement": 0.7597268971238056
         },
         "residual": {
           "views": 0,
@@ -872,7 +927,15 @@
           "comments": 0
         },
         "overlap_reach": 27796,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-11-15": {
@@ -963,20 +1026,21 @@
       ],
       "split": {
         "organic": {
-          "views": 188304,
-          "reach": 30516,
-          "interactions": 3844,
-          "comments": 95,
-          "engagement": 12.596670599030016
+          "views": 187220,
+          "reach": 1344,
+          "interactions": 3674,
+          "comments": 97,
+          "new_followers": 2171,
+          "engagement": 273.36309523809524
         },
         "paid": {
-          "views": 352837,
-          "reach": 267007,
-          "interactions": 1624,
-          "comments": 21,
-          "engagement": 0.6082237544334044,
+          "views": 353921,
+          "reach": 284685,
+          "interactions": 1794,
+          "comments": 19,
           "new_followers": 1129,
-          "ad_link_clicks": 7672
+          "ad_link_clicks": 7672,
+          "engagement": 0.6301701881026398
         },
         "residual": {
           "views": 0,
@@ -984,7 +1048,15 @@
           "comments": 0
         },
         "overlap_reach": 11494,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-11-22": {
@@ -1101,20 +1173,21 @@
       ],
       "split": {
         "organic": {
-          "views": 403585,
-          "reach": 71473,
-          "interactions": 15593,
-          "comments": 518,
-          "engagement": 21.8166300561051
+          "views": 461190,
+          "reach": 63350,
+          "interactions": 15601,
+          "comments": 533,
+          "new_followers": 2048,
+          "engagement": 24.626677190213105
         },
         "paid": {
-          "views": 651145,
-          "reach": 406525,
-          "interactions": 5687,
-          "comments": 132,
-          "engagement": 1.398929955107312,
+          "views": 593540,
+          "reach": 392369,
+          "interactions": 5679,
+          "comments": 117,
           "new_followers": 3840,
-          "ad_link_clicks": 16608
+          "ad_link_clicks": 16608,
+          "engagement": 1.4473620494993233
         },
         "residual": {
           "views": 0,
@@ -1122,7 +1195,15 @@
           "comments": 0
         },
         "overlap_reach": 22279,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       },
       "annotations": [
         "Live na semana: 328 interações e 302 comentários de live entram nos KPIs, sem card correspondente nos Destaques."
@@ -1255,20 +1336,21 @@
       ],
       "split": {
         "organic": {
-          "views": 237133,
-          "reach": 48361,
-          "interactions": 6856,
-          "comments": 60,
-          "engagement": 14.176712640350697
+          "views": 241839,
+          "reach": 15303,
+          "interactions": 6723,
+          "comments": 62,
+          "new_followers": 1067,
+          "engagement": 43.93256224269751
         },
         "paid": {
-          "views": 235083,
-          "reach": 178801,
-          "interactions": 2029,
-          "comments": 40,
-          "engagement": 1.1347811253852047,
+          "views": 230377,
+          "reach": 194611,
+          "interactions": 2162,
+          "comments": 38,
           "new_followers": 1217,
-          "ad_link_clicks": 5712
+          "ad_link_clicks": 5712,
+          "engagement": 1.1109341198596174
         },
         "residual": {
           "views": 0,
@@ -1276,7 +1358,15 @@
           "comments": 0
         },
         "overlap_reach": 17248,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-12-06": {
@@ -1307,20 +1397,21 @@
       },
       "split": {
         "organic": {
-          "views": 197081,
-          "reach": 37416,
-          "interactions": 2255,
-          "comments": 45,
-          "engagement": 6.02683344023947
+          "views": 199731,
+          "reach": 20548,
+          "interactions": 2235,
+          "comments": 44,
+          "new_followers": 1120,
+          "engagement": 10.876970994744015
         },
         "paid": {
-          "views": 99676,
-          "reach": 78459,
-          "interactions": 914,
-          "comments": 13,
-          "engagement": 1.1649396500082847,
+          "views": 97026,
+          "reach": 81657,
+          "interactions": 934,
+          "comments": 14,
           "new_followers": 497,
-          "ad_link_clicks": 2350
+          "ad_link_clicks": 2350,
+          "engagement": 1.143808859007801
         },
         "residual": {
           "views": 0,
@@ -1328,7 +1419,15 @@
           "comments": 0
         },
         "overlap_reach": 13670,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       },
       "counts": {
         "feed": 4,
@@ -1420,22 +1519,23 @@
       },
       "split": {
         "organic": {
-          "views": 397903,
-          "reach": 190621,
-          "interactions": 3453,
+          "views": 425152,
+          "reach": 172999,
+          "interactions": 3388,
           "comments": 90,
-          "engagement": 1.81144784677449,
+          "new_followers": 1575,
+          "engagement": 1.9583928230799024,
           "content_follows": 10,
           "content_follows_items": 4
         },
         "paid": {
-          "views": 383018,
-          "reach": 293048,
-          "interactions": 2935,
+          "views": 355769,
+          "reach": 286632,
+          "interactions": 3000,
           "comments": 33,
-          "engagement": 1.001542409434632,
           "new_followers": 1486,
-          "ad_link_clicks": 8547
+          "ad_link_clicks": 8547,
+          "engagement": 1.046638198107678
         },
         "residual": {
           "views": 0,
@@ -1443,7 +1543,15 @@
           "comments": 0
         },
         "overlap_reach": 24038,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       },
       "counts": {
         "feed": 7,
@@ -1460,11 +1568,11 @@
           "published_at": "14/12/2026 14:23",
           "published_iso": "2026-12-14T14:23:01-03:00",
           "title": "Dá uma olhada nas máquinas que passaram por aqui e roubaram a cena no nosso estacionamento! Quer ver a sua máquina brilhando por aqui também",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958125039_18407970538205517_7812771176027752977_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMSJ9&_nc_ohc=dJojyiv5GdYQ7kNvwGXn7kR&_nc_oc=Adq6G0PB6O1MDJlt6KqEIkAGignUf9eQX3x1XiHLvAYE_dzg_6SBR8s74OJC3Y8AOB0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ctD-Y249iV_R-JTZ09YgYg&_nc_ct=FQQlFBUGLDwVChUCAAAA&oh=00_AQWe8jMzRcoa5BIrQwycfFCsyRqwm-LLA5I-1rFlA5VFtA&oe=6B309A1B",
+          "image": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/958125039_18407970538205517_7812771176027752977_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=dJojyiv5GdYQ7kNvwHfu6I7&_nc_oc=AdrpqKnt7vNdooh9BGBlJ6VCIIZEXUXEf8rjzp9bgXBzHTTNZlsxr-rxGTAsTyK78ic&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=7ok77inp2SSfO9du9Xzvqw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWrtlFirwdL-5PEQCjsjsIw2BPhT6WAvcyGZGT-1MqkXQ&oe=6B309A1B",
           "url": "https://www.instagram.com/p/Dg7-xaZn8YC/",
           "likes": 620,
           "comments": 13,
-          "views": 42700,
+          "views": 42711,
           "reach": 21123,
           "interactions": 706,
           "shares": 43,
@@ -1478,11 +1586,11 @@
           "published_at": "17/12/2026 10:24",
           "published_iso": "2026-12-17T10:24:36-03:00",
           "title": "Atenção, apaixonados por carros! 🚗💨 A agenda de encontros na AutoZone está no ar! Marque aqui nos comentários quem não pode perder isso!",
-          "image": "https://scontent-sea5-2.cdninstagram.com/v/t39.30808-6/972103765_1627128752774324_7161726139066876640_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMSJ9&_nc_ohc=cpwsMRCS5JUQ7kNvwGs5BZ9&_nc_oc=AdqRs99fHNpYFjNT1ImHnn1fyyrea5FtID5sQK_lm0Rx8Qrxn8hql9rr5sE_kJ2TAi4&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ctD-Y249iV_R-JTZ09YgYg&_nc_ct=FQQlFBUGLDwVChUCAAAA&oh=00_AQUg0b53-Gzm_tfMJKKVMgdvcQfsCOhZiKGpsbZjnetg0w&oe=6B30A1DC",
+          "image": "https://scontent-ord5-2.cdninstagram.com/v/t39.30808-6/972103765_1627128752774324_7161726139066876640_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=cpwsMRCS5JUQ7kNvwGhLvLP&_nc_oc=Adr8zU9KAAYkInilu3X17hSNFOGhjWsCgHAlRfQxm5yb2JLNDwoyc3-B8NLRsUeCecg&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=7ok77inp2SSfO9du9Xzvqw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVUx82K5toamB1Z-F94yM8q__wXgRdnP8Gb8mgnr49ZGQ&oe=6B30A1DC",
           "url": "https://www.instagram.com/p/DhDR32iDqKn/",
           "likes": 76,
           "comments": 5,
-          "views": 8703,
+          "views": 8709,
           "reach": 3989,
           "interactions": 95,
           "shares": 8,
@@ -1496,12 +1604,12 @@
           "published_at": "18/12/2026 17:42",
           "published_iso": "2026-12-18T17:42:04-03:00",
           "title": "Mais do que trocar peças, é sobre entregar confiança. 🔧 Celebramos quem cuida da nossa segurança em cada quilômetro rodado! Conte sempre com",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/937677031_1628762722610927_624973780183133950_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMSJ9&_nc_ohc=pROkUteyLf8Q7kNvwHHMBJx&_nc_oc=AdrujLSWBavdNuCml14PRJGc05V5nmrqYK6Ug_yp9RfP_54FnW1GnMaACmNBrlGkrtQ&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ctD-Y249iV_R-JTZ09YgYg&_nc_ct=FQQlFBUGLDwVChUCAAAA&oh=00_AQXr0Nw4aXvUxGwulW0whxGE9zPV-Hjonl7rlfU89EtPGg&oe=6B307AD1",
+          "image": "https://scontent-ord5-2.cdninstagram.com/v/t39.30808-6/937677031_1628762722610927_624973780183133950_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=pROkUteyLf8Q7kNvwGC-SBj&_nc_oc=Adqlo4zo3EYBs7pw9VppPEKxCLYNFivFtn0FXLBz-BurtygxjpHzDzIkuRS3kRWkeyM&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=7ok77inp2SSfO9du9Xzvqw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQU4KcFcT85_qyObfrbj50TZ0j6RkH9HMup0QBXwGznSZg&oe=6B307AD1",
           "url": "https://www.instagram.com/p/DhGou3-ltxM/",
           "likes": 23,
           "comments": 1,
-          "views": 5956,
-          "reach": 2711,
+          "views": 5967,
+          "reach": 2719,
           "interactions": 30,
           "shares": 5,
           "saved": 0,
@@ -1514,11 +1622,11 @@
           "published_at": "15/12/2026 18:30",
           "published_iso": "2026-12-15T18:30:27-03:00",
           "title": "Férias combinam com descanso, não com imprevistos! Prepare seu porta-malas antes de pegar a estrada, arraste para o lado e confira o checkli",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/961467579_1625302492956950_1764662056617485587_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMSJ9&_nc_ohc=j9xfJmwAtTUQ7kNvwGTik3R&_nc_oc=AdrrmQVwEYwbZbJ9FsgLXAgfLvuVK7LRZmaLrhccPIUceCQB0PLGReozhnSMchE8sPw&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ctD-Y249iV_R-JTZ09YgYg&_nc_ct=FQQlFBUGLDwVChUCAAAA&oh=00_AQXKE9PXyfsckormVKcIT6h7KR1rRc_1pxQ7MUUw1Ef7Vw&oe=6B3084A8",
+          "image": "https://scontent-ord5-1.cdninstagram.com/v/t39.30808-6/961467579_1625302492956950_1764662056617485587_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=j9xfJmwAtTUQ7kNvwHIP4QG&_nc_oc=AdqsqgUQYroftJXn1byidA65v5waNUldxSdYyTk6E9xIKCaJ7EpV7xJ9NuWeDrPjR-g&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=7ok77inp2SSfO9du9Xzvqw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUiX_qE2oQkZ7iDlI-0baholKZrdYowHXTmB45MO98Y2w&oe=6B3084A8",
           "url": "https://www.instagram.com/p/Dg-_4irjpGp/",
           "likes": 17,
           "comments": 0,
-          "views": 5488,
+          "views": 5493,
           "reach": 2674,
           "interactions": 22,
           "shares": 2,
@@ -1532,11 +1640,11 @@
           "published_at": "16/12/2026 17:57",
           "published_iso": "2026-12-16T17:57:19-03:00",
           "title": "Esqueça o multiverso: a maior ameaça de fim de ano é o carro te deixar na mão! Ainda bem que os verdadeiros heróis usam macacão, carregam Du",
-          "image": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/954633256_18408308176205517_7627526561052238314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzEifQ%3D%3D&_nc_ohc=5kw_qwz7KG8Q7kNvwFa2OQe&_nc_oc=AdqVQmrsSP_p5NVGkeXsQjhbw6YVstGG5gq2xPMmBW3l9oqmjNJ4BOZjBUX4EKqb3vk&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ctD-Y249iV_R-JTZ09YgYg&_nc_tpa=Q5bMBQJsbFTwZRe4InLOszdV1aNZ3hQCG7XfbTHpNbXWcvHllEcDW_pxgsurVxPW2kfaMBSPu0yCnnKG3g&_nc_ct=FQQlBhUGLDwVChUOAAAA&oh=00_AQUfuDb8akiyuyhXheVAfdLjkXS1XaEgRr_3UbVv_fkOVw&oe=6B306F1F",
+          "image": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/954633256_18408308176205517_7627526561052238314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=5kw_qwz7KG8Q7kNvwHdkcaa&_nc_oc=AdoAsr5fF1FN_eubE6OaSInsbKFxtBm5SUs-UfqZy5hrL6Xjo-mjIoU4RF6ecO2hivE&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=7ok77inp2SSfO9du9Xzvqw&_nc_tpa=Q5bMBQJhYUq0WoYHG_kYUDA5zt5ebSY3ACV01Y1kpJO8rz7E08UE2oCONst8FIUyCCtunvFLZDdwLddMvA&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQWJKOjKU0SIqyxi2TVu1L_eudhtmcx-Z6iQwOiRRPiMbg&oe=6B30A75F",
           "url": "https://www.instagram.com/reel/DhBgztqTmyk/",
           "likes": 231,
           "comments": 7,
-          "views": 12145,
+          "views": 12148,
           "reach": 8944,
           "interactions": 339,
           "shares": 76,
@@ -1549,11 +1657,11 @@
           "published_at": "13/12/2026 12:01",
           "published_iso": "2026-12-13T12:01:27-03:00",
           "title": "🚗🔥 A inauguração da AutoZone de Petrópolis foi um sucesso absoluto! Que encontro de carros inesquecível, com a presença ilustre do público d",
-          "image": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958125386_18407785525205517_4191571837077651183_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzEifQ%3D%3D&_nc_ohc=FQEB9t8FVbYQ7kNvwHF5g4_&_nc_oc=AdqUVeOzHRmxUmeLsLOH5Ottl4wxe-5OK33NI7hb4m19W-0iG71B2yyuGiZgoRKtScM&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ctD-Y249iV_R-JTZ09YgYg&_nc_tpa=Q5bMBQLx_sBdSjgclRA782aFL21iugEPKvBooFVOuKxjznY-LtyiKTDaWfKDLiSbot6tLpHAmWW-K_HFLQ&_nc_ct=FQQlBhUGLDwVChUOAAAA&oh=00_AQVgjagQN1pbkOwwtL849YukD1X_pYGmq4-cjgRyHbwO4g&oe=6B3085F5",
+          "image": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/958125386_18407785525205517_4191571837077651183_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=FQEB9t8FVbYQ7kNvwFRXMnt&_nc_oc=Adoi5aZ9vnmehk2ciYZACESOqfjJHNUhDmvrKAXGbnVAmuzF42_TfQs4fniYu2PzHog&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=7ok77inp2SSfO9du9Xzvqw&_nc_tpa=Q5bMBQIhhwq2yedlLHxvZZWI7KzlAcyK4NOLwIc5Wy56RbJ_C_zzQDmGrQaXfwePMumtym6pvzlyGRzn9A&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQXSeOXU4VEiHGWLWwUaQy2EcFVyqcTJxvVmnyBCMJxnKg&oe=6B3085F5",
           "url": "https://www.instagram.com/reel/Dg5JhOKTZlv/",
           "likes": 182,
           "comments": 12,
-          "views": 5411,
+          "views": 5412,
           "reach": 4196,
           "interactions": 230,
           "shares": 20,
@@ -1566,7 +1674,7 @@
           "published_at": "14/12/2026 18:00",
           "published_iso": "2026-12-14T18:00:06-03:00",
           "title": "🏁🔥 Velocidade, adrenalina e muita emoção para fechar o ano! O último grande encontro da temporada reuniu Ultimate Drift e Stock Car no Autód",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958291150_18407982430205517_9102380088674663583_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzEifQ%3D%3D&_nc_ohc=JSd1MRTEdp8Q7kNvwFFj-cK&_nc_oc=AdoWlCJfsSLLj7vT9VxoTiMry4w1a3emVImBE3f8oZGpsG9tWjcmGDObRao-KBVlgxk&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ctD-Y249iV_R-JTZ09YgYg&_nc_tpa=Q5bMBQJq1l4_mivCUTt9vQiEHuOZhxged46llnDNd5H0KpPfvEyauze0SgBawkwz490qLN7yQIvyz4_AjQ&_nc_ct=FQQlBhUGLDwVChUOAAAA&oh=00_AQXuHJ1UDQ4R03l09rMXRL_p0DonZdvyKp4fv56KCFfE9A&oe=6B308C48",
+          "image": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/958291150_18407982430205517_9102380088674663583_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=JSd1MRTEdp8Q7kNvwEX-v0q&_nc_oc=AdpYNDymKWo50A8Jkq8G2_CV37kSyFOIFCbKP8JF_f4ArIM9tCEF58PChN7pBBl1MHQ&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=7ok77inp2SSfO9du9Xzvqw&_nc_tpa=Q5bMBQLh17HBDQudKX2lLsEQCgKHnfhx4V6-IdkJTzxeCGAcapYokARc_p8ieMdOndcjtHD7PGTWN620ug&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQV_PnVBZM4KFWV69HPO-oZjpFaSY8pbZ4Gcy7WY6RPutQ&oe=6B308C48",
           "url": "https://www.instagram.com/reel/Dg8Xo0UBC9k/",
           "likes": 81,
           "comments": 0,
@@ -1818,20 +1926,19 @@
       ],
       "split": {
         "organic": {
-          "views": 345488,
-          "reach": 35750,
-          "interactions": 10511,
+          "views": 402651,
+          "interactions": 10447,
           "comments": 78,
-          "engagement": 29.401398601398604
+          "new_followers": 1832
         },
         "paid": {
-          "views": 845631,
-          "reach": 514254,
-          "interactions": 4214,
+          "views": 788468,
+          "reach": 540130,
+          "interactions": 4278,
           "comments": 57,
-          "engagement": 0.8194394209865165,
           "new_followers": 2218,
-          "ad_link_clicks": 12351
+          "ad_link_clicks": 12351,
+          "engagement": 0.7920315479606761
         },
         "residual": {
           "views": 0,
@@ -1839,7 +1946,15 @@
           "comments": 0
         },
         "overlap_reach": 16043,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-08-30": {
@@ -1954,20 +2069,21 @@
       ],
       "split": {
         "organic": {
-          "views": 245739,
-          "reach": 48974,
-          "interactions": 3324,
-          "comments": 139,
-          "engagement": 6.787274880548863
+          "views": 312633,
+          "reach": 36017,
+          "interactions": 3269,
+          "comments": 138,
+          "new_followers": 2278,
+          "engagement": 9.07626953938418
         },
         "paid": {
-          "views": 725544,
-          "reach": 523033,
-          "interactions": 3385,
-          "comments": 68,
-          "engagement": 0.647186697588871,
+          "views": 658650,
+          "reach": 513804,
+          "interactions": 3440,
+          "comments": 69,
           "new_followers": 2615,
-          "ad_link_clicks": 12639
+          "ad_link_clicks": 12639,
+          "engagement": 0.6695160022109599
         },
         "residual": {
           "views": 0,
@@ -1975,7 +2091,15 @@
           "comments": 0
         },
         "overlap_reach": 22186,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-09-06": {
@@ -2066,20 +2190,21 @@
       ],
       "split": {
         "organic": {
-          "views": 402651,
-          "reach": 73409,
-          "interactions": 2600,
-          "comments": 49,
-          "engagement": 3.54180005176477
+          "views": 450531,
+          "reach": 68034,
+          "interactions": 2432,
+          "comments": 47,
+          "new_followers": 2415,
+          "engagement": 3.574683246611988
         },
         "paid": {
-          "views": 619507,
-          "reach": 458947,
-          "interactions": 3470,
-          "comments": 61,
-          "engagement": 0.7560785885951973,
+          "views": 571627,
+          "reach": 450253,
+          "interactions": 3638,
+          "comments": 63,
           "new_followers": 2455,
-          "ad_link_clicks": 11559
+          "ad_link_clicks": 11559,
+          "engagement": 0.8079901744130522
         },
         "residual": {
           "views": 0,
@@ -2087,7 +2212,15 @@
           "comments": 0
         },
         "overlap_reach": 14069,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-09-13": {
@@ -2191,20 +2324,21 @@
       ],
       "split": {
         "organic": {
-          "views": 237008,
-          "reach": 41933,
-          "interactions": 9263,
-          "comments": 151,
-          "engagement": 22.090000715426992
+          "views": 289593,
+          "reach": 27742,
+          "interactions": 9151,
+          "comments": 152,
+          "new_followers": 1938,
+          "engagement": 32.98608607886958
         },
         "paid": {
-          "views": 682916,
-          "reach": 481053,
-          "interactions": 3068,
-          "comments": 62,
-          "engagement": 0.6377675640729816,
+          "views": 630331,
+          "reach": 478908,
+          "interactions": 3180,
+          "comments": 61,
           "new_followers": 2581,
-          "ad_link_clicks": 11454
+          "ad_link_clicks": 11454,
+          "engagement": 0.6640106241699867
         },
         "residual": {
           "views": 0,
@@ -2212,7 +2346,15 @@
           "comments": 0
         },
         "overlap_reach": 16336,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       }
     },
     "2026-12-20": {
@@ -2238,28 +2380,29 @@
         "engagement": 1.0050710723805907,
         "story_views": 39586,
         "story_reach": 11928,
-        "followers": 338353,
+        "followers": 338359,
         "followers_expected": 338163,
-        "followers_diff": 190
+        "followers_diff": 196
       },
       "split": {
         "organic": {
-          "views": 63943,
-          "reach": 21885,
-          "interactions": 565,
-          "comments": 16,
-          "engagement": 2.58167694768106,
+          "views": 71003,
+          "reach": 13991,
+          "interactions": 504,
+          "comments": 18,
+          "new_followers": 380,
+          "engagement": 3.602315774426417,
           "content_follows": 3,
           "content_follows_items": 11
         },
         "paid": {
-          "views": 142748,
-          "reach": 121837,
-          "interactions": 864,
-          "comments": 15,
-          "engagement": 0.7091441844431495,
+          "views": 135688,
+          "reach": 128188,
+          "interactions": 925,
+          "comments": 13,
           "new_followers": 531,
-          "ad_link_clicks": 3597
+          "ad_link_clicks": 3597,
+          "engagement": 0.7215964052797454
         },
         "residual": {
           "views": 0,
@@ -2267,7 +2410,15 @@
           "comments": 0
         },
         "overlap_reach": 1543,
-        "ads_scope": "instagram"
+        "ads_scope": "instagram",
+        "paid_sources": {
+          "new_followers": "paid_follows",
+          "ad_link_clicks": "paid_link_clicks",
+          "views": "paid_impressions",
+          "reach": "paid_reach",
+          "interactions": "paid_interactions",
+          "comments": "paid_comments"
+        }
       },
       "counts": {
         "feed": 2,
@@ -2284,11 +2435,11 @@
           "published_at": "20/12/2026 10:01",
           "published_iso": "2026-12-20T10:01:10-03:00",
           "title": "Toda oficina tem o seu mestre... e aquele ajudante fiel! 🐶🔧 A gente sabe que, com a ferramenta certa e uma parceria de verdade, o serviço fl",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/966321158_18408822151205517_363982174082345027_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzEifQ%3D%3D&_nc_ohc=e-QVtfYFH9kQ7kNvwEbVF7V&_nc_oc=AdqrEpeXMKbBEUeLtPFIukS8ZSlvKtkaH-qTe1JFW7Fc6JVgjc5GGz6rFhCs0L5COm0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ctD-Y249iV_R-JTZ09YgYg&_nc_tpa=Q5bMBQJIKyN1-l8CIvJW335Y54v2kJMfsk6WskbW-3jp2f_fTMC_h7q-vnHGRDwW7mnAmdDG2HGVALuH1Q&_nc_ct=FQQlBhUGLDwVChUEAAAA&oh=00_AQXOmy0GOpwKV2cl9X07OpGKutGf_Pye1-do3NyluzDBjA&oe=6B30807D",
+          "image": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/966321158_18408822151205517_363982174082345027_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=e-QVtfYFH9kQ7kNvwEuhXMg&_nc_oc=Adp1SoAbh3x7cfsy6d27yB5jTRwE3zZ2oKqR8hglfXDHh9HC3Ni5twdQF1Y3c4xbboQ&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=7ok77inp2SSfO9du9Xzvqw&_nc_tpa=Q5bMBQLYpYjXA3e8rqV5XDo4ZiP31gSAq_4PNqufUkCEksfvwVGtm0w3Vlxr0_qLVQxuud7kDxZVCA9GAA&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQVF07bAnuBd3nhsoZ26DVX0JdvdCNdmrjN7zlLTUfoYoA&oe=6B30807D",
           "url": "https://www.instagram.com/reel/DhK9h9DDRoD/",
           "likes": 41,
           "comments": 6,
-          "views": 2995,
+          "views": 3002,
           "reach": 2127,
           "interactions": 61,
           "shares": 12,
@@ -2301,13 +2452,13 @@
           "published_at": "21/12/2026 17:58",
           "published_iso": "2026-12-21T17:58:04-03:00",
           "title": "Ídolos em campo, mecânicos na torcida e um motivo gigante para comemorar. 🙌⚽ Assim foi o Jogo das Estrelas com os amigos do Marcos Assunção ",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958127180_18408984019205517_8523315320753025064_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzEifQ%3D%3D&_nc_ohc=vdjYNp4uzDcQ7kNvwEIv-Ri&_nc_oc=AdrFLac5i8x7NmuvEVW5KQ0aRu0sF0eGeEBvZDwQWvfFklQukfafA6xM289JtiJjX6s&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=ctD-Y249iV_R-JTZ09YgYg&_nc_tpa=Q5bMBQKqzPMoQIgvka2n2xDNJdGf-5OPFTvD89T8-g9H1edck_sknwYVI4lvjdDAAFbr5V-MBMDk9laG9g&_nc_ct=FQQlBhUGLDwVChUOAAAA&oh=00_AQXsA_YsVOMeQIq2X5wfrlcCS0xz96Ivt4VjCFjR4oBj7Q&oe=6B308BF8",
+          "image": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/958127180_18408984019205517_8523315320753025064_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=vdjYNp4uzDcQ7kNvwHDJ_G3&_nc_oc=AdorqlLCnIJLJLejU19nT0EW50zn7mst4NVaai3375BXLfipOsb2j0SGc6Mq50ADf8c&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=7ok77inp2SSfO9du9Xzvqw&_nc_tpa=Q5bMBQK5DCcMz7Jq7PW8dQT1q3ZH813g1EIMaupNFqHD2pkizLE38Ku03u6pBY9hO9Te1aq7LHSX_507hA&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQXs0WltaadLSsBEHbfvZja7pkomet5PETmOyE31xfWo9w&oe=6B308BF8",
           "url": "https://www.instagram.com/reel/DhOYaWmTeu4/",
-          "likes": 53,
+          "likes": 55,
           "comments": 2,
-          "views": 1795,
-          "reach": 1366,
-          "interactions": 69,
+          "views": 1813,
+          "reach": 1376,
+          "interactions": 71,
           "shares": 8,
           "saved": 3
         },
@@ -2499,20 +2650,21 @@
         },
         "split": {
           "organic": {
-            "views": 248323,
-            "reach": 160605,
-            "interactions": 1074,
-            "comments": 27,
-            "engagement": 0.668721397216774
+            "views": 259662,
+            "reach": 159518,
+            "interactions": 1099,
+            "comments": 29,
+            "new_followers": 463,
+            "engagement": 0.6889504632706027
           },
           "paid": {
-            "views": 72688,
-            "reach": 64250,
-            "interactions": 620,
-            "comments": 5,
-            "engagement": 0.9649805447470816,
+            "views": 61349,
+            "reach": 56487,
+            "interactions": 595,
+            "comments": 3,
             "new_followers": 235,
-            "ad_link_clicks": 1239
+            "ad_link_clicks": 1239,
+            "engagement": 1.0533397064811374
           },
           "residual": {
             "views": 0,
@@ -2520,7 +2672,15 @@
             "comments": 0
           },
           "overlap_reach": 8850,
-          "ads_scope": "instagram"
+          "ads_scope": "instagram",
+          "paid_sources": {
+            "new_followers": "paid_follows",
+            "ad_link_clicks": "paid_link_clicks",
+            "views": "paid_impressions",
+            "reach": "paid_reach",
+            "interactions": "paid_interactions",
+            "comments": "paid_comments"
+          }
         },
         "counts": {
           "feed": 3,
@@ -2530,7 +2690,7 @@
       },
       "collectionWarning": "Fechamento sujeito a atraso da Meta",
       "annotations": [
-        "Base de seguidores é captura dentro da semana, não fechamento de sábado: base anterior + líquido = 338163, captura exibida 338353 (diferença de 190)."
+        "Base de seguidores é captura dentro da semana, não fechamento de sábado: base anterior + líquido = 338163, captura exibida 338359 (diferença de 196)."
       ]
     }
   },
@@ -2883,7 +3043,8 @@
     "2026-12-22T06:11:25-03:00",
     "2026-12-22T10:28:25-03:00",
     "2026-12-22T14:11:22-03:00",
-    "2026-12-22T14:50:00-03:00"
+    "2026-12-22T14:50:00-03:00",
+    "2026-12-22T15:08:18-03:00"
   ],
   "probes": {
     "2026-09-27": {
@@ -2950,7 +3111,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 7236
+        "paid_link_clicks_actions": 7236,
+        "paid_impressions": 305153,
+        "paid_reach": 233811,
+        "paid_interactions": 3169,
+        "paid_comments": 36
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3056,7 +3221,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 8024
+        "paid_link_clicks_actions": 8024,
+        "paid_impressions": 406993,
+        "paid_reach": 301484,
+        "paid_interactions": 2893,
+        "paid_comments": 52
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3167,7 +3336,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 10255
+        "paid_link_clicks_actions": 10255,
+        "paid_impressions": 514984,
+        "paid_reach": 378773,
+        "paid_interactions": 3722,
+        "paid_comments": 66
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3278,7 +3451,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 10175
+        "paid_link_clicks_actions": 10175,
+        "paid_impressions": 541174,
+        "paid_reach": 387776,
+        "paid_interactions": 4172,
+        "paid_comments": 70
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3383,7 +3560,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 10953
+        "paid_link_clicks_actions": 10953,
+        "paid_impressions": 589213,
+        "paid_reach": 452102,
+        "paid_interactions": 3751,
+        "paid_comments": 46
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3483,7 +3664,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 11800
+        "paid_link_clicks_actions": 11800,
+        "paid_impressions": 573072,
+        "paid_reach": 450261,
+        "paid_interactions": 3020,
+        "paid_comments": 73
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3588,7 +3773,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 21671
+        "paid_link_clicks_actions": 21671,
+        "paid_impressions": 1053271,
+        "paid_reach": 752244,
+        "paid_interactions": 5715,
+        "paid_comments": 89
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3699,7 +3888,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 7672
+        "paid_link_clicks_actions": 7672,
+        "paid_impressions": 353921,
+        "paid_reach": 284685,
+        "paid_interactions": 1794,
+        "paid_comments": 19
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3816,7 +4009,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 16608
+        "paid_link_clicks_actions": 16608,
+        "paid_impressions": 593540,
+        "paid_reach": 392369,
+        "paid_interactions": 5679,
+        "paid_comments": 117
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3929,7 +4126,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 5712
+        "paid_link_clicks_actions": 5712,
+        "paid_impressions": 230377,
+        "paid_reach": 194611,
+        "paid_interactions": 2162,
+        "paid_comments": 38
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4039,7 +4240,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 2350
+        "paid_link_clicks_actions": 2350,
+        "paid_impressions": 97026,
+        "paid_reach": 81657,
+        "paid_interactions": 934,
+        "paid_comments": 14
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4085,32 +4290,32 @@
         "NON_FOLLOWER": 920
       },
       "views": {
-        "CAROUSEL_CONTAINER": 73321,
-        "REEL": 73999,
-        "STORY": 247992,
         "AD": 383018,
         "POST": 2193,
-        "CAROUSEL_ITEM": 398
+        "CAROUSEL_ITEM": 398,
+        "REEL": 73999,
+        "STORY": 247992,
+        "CAROUSEL_CONTAINER": 73321
       },
       "reach": {
+        "IGTV": 1,
+        "CAROUSEL_ITEM": 106,
+        "POST": 1980,
         "STORY": 149957,
-        "CAROUSEL_CONTAINER": 23901,
         "REEL": 14676,
         "AD": 293048,
-        "POST": 1980,
-        "CAROUSEL_ITEM": 106,
-        "IGTV": 1
+        "CAROUSEL_CONTAINER": 23901
       },
       "total_interactions": {
+        "STORY": 473,
         "POST": 1010,
         "REEL": 1970,
-        "STORY": 473,
         "AD": 2935
       },
       "comments": {
         "POST": 31,
-        "AD": 33,
-        "REEL": 59
+        "REEL": 59,
+        "AD": 33
       },
       "profile_links_taps": {},
       "reach_by_follow_type": {
@@ -4124,6 +4329,10 @@
         "status": "ok",
         "ad_account": "act_383957012015995",
         "scope": "instagram",
+        "paid_impressions": 355769,
+        "paid_reach": 286632,
+        "paid_interactions": 3000,
+        "paid_comments": 33,
         "paid_follows": 1486,
         "paid_link_clicks": 8547,
         "action_types": [
@@ -4262,7 +4471,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 12351
+        "paid_link_clicks_actions": 12351,
+        "paid_impressions": 788468,
+        "paid_reach": 540130,
+        "paid_interactions": 4278,
+        "paid_comments": 57
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4364,7 +4577,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 12639
+        "paid_link_clicks_actions": 12639,
+        "paid_impressions": 658650,
+        "paid_reach": 513804,
+        "paid_interactions": 3440,
+        "paid_comments": 69
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4468,7 +4685,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 11559
+        "paid_link_clicks_actions": 11559,
+        "paid_impressions": 571627,
+        "paid_reach": 450253,
+        "paid_interactions": 3638,
+        "paid_comments": 63
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4584,7 +4805,11 @@
           "post_reaction",
           "video_view"
         ],
-        "paid_link_clicks_actions": 11454
+        "paid_link_clicks_actions": 11454,
+        "paid_impressions": 630331,
+        "paid_reach": 478908,
+        "paid_interactions": 3180,
+        "paid_comments": 61
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4671,6 +4896,10 @@
         "status": "ok",
         "ad_account": "act_383957012015995",
         "scope": "instagram",
+        "paid_impressions": 135688,
+        "paid_reach": 128188,
+        "paid_interactions": 925,
+        "paid_comments": 13,
         "paid_follows": 531,
         "paid_link_clicks": 3597,
         "action_types": [
@@ -4746,8 +4975,8 @@
     }
   },
   "account": "17841406165492228",
-  "followers": 338353,
-  "updatedAt": "2026-12-22T14:50:00-03:00",
+  "followers": 338359,
+  "updatedAt": "2026-12-22T15:08:18-03:00",
   "temperature": {
     "18150894106576893": {
       "type": "post",
@@ -5166,6 +5395,15 @@
           "comments": 5,
           "shares": 8,
           "saved": 3
+        },
+        {
+          "at": "2026-12-22T15:08:18-03:00",
+          "views": 8709,
+          "reach": 3989,
+          "likes": 76,
+          "comments": 5,
+          "shares": 8,
+          "saved": 3
         }
       ],
       "early": false,
@@ -5377,6 +5615,15 @@
         {
           "at": "2026-12-22T14:50:00-03:00",
           "views": 5488,
+          "reach": 2674,
+          "likes": 17,
+          "comments": 0,
+          "shares": 2,
+          "saved": 2
+        },
+        {
+          "at": "2026-12-22T15:08:18-03:00",
+          "views": 5493,
           "reach": 2674,
           "likes": 17,
           "comments": 0,
@@ -5598,6 +5845,15 @@
           "comments": 1,
           "shares": 5,
           "saved": 0
+        },
+        {
+          "at": "2026-12-22T15:08:18-03:00",
+          "views": 5967,
+          "reach": 2719,
+          "likes": 23,
+          "comments": 1,
+          "shares": 5,
+          "saved": 0
         }
       ],
       "early": false,
@@ -5800,6 +6056,15 @@
         {
           "at": "2026-12-22T14:50:00-03:00",
           "views": 12145,
+          "reach": 8944,
+          "likes": 231,
+          "comments": 7,
+          "shares": 76,
+          "saved": 11
+        },
+        {
+          "at": "2026-12-22T15:08:18-03:00",
+          "views": 12148,
           "reach": 8944,
           "likes": 231,
           "comments": 7,
@@ -7486,6 +7751,15 @@
           "comments": 6,
           "shares": 12,
           "saved": 2
+        },
+        {
+          "at": "2026-12-22T15:08:18-03:00",
+          "views": 3002,
+          "reach": 2127,
+          "likes": 41,
+          "comments": 6,
+          "shares": 12,
+          "saved": 2
         }
       ],
       "early": false,
@@ -7546,6 +7820,15 @@
           "views": 1795,
           "reach": 1366,
           "likes": 53,
+          "comments": 2,
+          "shares": 8,
+          "saved": 3
+        },
+        {
+          "at": "2026-12-22T15:08:18-03:00",
+          "views": 1813,
+          "reach": 1376,
+          "likes": 55,
           "comments": 2,
           "shares": 8,
           "saved": 3

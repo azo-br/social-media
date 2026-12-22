@@ -420,9 +420,6 @@ function render(focusGroup){
     cards.push(Number.isFinite(nf)
       ? card(metricLabels.new_followers+' ('+modeLabel.toLowerCase()+(traffic==='paid'?', atribuído':', derivado')+')',nf,'new_followers',splitVal(previous,'new_followers'),comparable,false,undefined,deltaSuffix)
       : noSplitCard(metricLabels.new_followers));
-    cards.push(noSplitCard(metricLabels.lost_followers));
-    cards.push(noSplitCard(metricLabels.net_followers));
-    cards.push(noSplitCard(metricLabels.followers));
     if(traffic==='organic'){
       cards.push(card('Cliques no link do perfil (website_clicks)',row.metrics.profile_clicks,'profile_clicks',previous?.metrics.profile_clicks,comparable,false,undefined,deltaSuffix));
     }else{
@@ -434,7 +431,7 @@ function render(focusGroup){
   };
   const accountNotes=(accountSeparable?
     'Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado. Cliques no link do perfil e cliques no link do anúncio são universos diferentes e não são somados.':
-    'Novos seguidores: pago é o follow atribuído aos anúncios (Ads Insights) e orgânico é o total menos o pago (derivado); semana sem atribuição válida mostra sem quebra, nunca o total neste recorte. Perdidos, líquidos e base não têm quebra por origem na API e ficam só na visão Todos.')+
+    'Novos seguidores: pago é o follow atribuído aos anúncios (Ads Insights) e orgânico é o total menos o pago (derivado).'+(row.split?.followers_mismatch>0?' Nesta semana parcial a atribuição da Meta ('+number(row.split.paid.new_followers)+') passou do total da conta até o corte ('+number(row.metrics.new_followers)+') pela janela de atribuição, por isso o orgânico derivado fica negativo; os dois valores são os da Meta, sem ajuste.':'')+' Perdidos, líquidos e base ficam só na visão Todos.')+
     (clicksFallback&&traffic!=='paid'?' Cliques no link do perfil vêm de website_clicks, a métrica de toques no link do perfil; a Meta retirou a série dela em 2025 e ela pode parar de responder, sem substituta de conta.':'')+
     (accountSeparable?(row.metrics.profile_button_taps>0?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':
      row.metrics.profile_button_taps===0?' Botões de contato do perfil (profile_links_taps): 0 toques registrados nesta semana.':''):'');

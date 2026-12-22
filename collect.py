@@ -1054,11 +1054,23 @@ def normalize_state(state):
             if (
                 paid_follows is not None
                 and total_follows is not None
-                and 0 <= paid_follows <= total_follows
+                and paid_follows >= 0
             ):
+                # A atribuição do Ads Insights credita o follow à
+                # data da impressão/clique e pode incluir follows
+                # ocorridos depois do corte do total da conta
+                # (janela de atribuição), sobretudo em semana
+                # parcial: pago pode passar do total. Mostrar os
+                # dois valores com o desencontro explicitado, em
+                # vez de esconder a quebra.
                 week["split"]["paid"]["new_followers"] = paid_follows
                 week["split"]["organic"]["new_followers"] = (
                     total_follows - paid_follows
+                )
+                week["split"]["followers_mismatch"] = (
+                    paid_follows - total_follows
+                    if paid_follows > total_follows
+                    else 0
                 )
                 week["split"]["followers_source"] = (
                     "pago atribuído (Ads Insights "

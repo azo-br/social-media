@@ -118,6 +118,7 @@
           "ad_link_clicks": 19354
         },
         "overlap_reach": 14277,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -252,6 +253,7 @@
           "ad_link_clicks": 16452
         },
         "overlap_reach": 11622,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -360,6 +362,7 @@
           "ad_link_clicks": 18867
         },
         "overlap_reach": 16169,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -494,6 +497,7 @@
           "ad_link_clicks": 14360
         },
         "overlap_reach": 11629,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -602,6 +606,7 @@
           "ad_link_clicks": 15152
         },
         "overlap_reach": 4274,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -710,6 +715,7 @@
           "ad_link_clicks": 20207
         },
         "overlap_reach": 14765,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -844,6 +850,7 @@
           "ad_link_clicks": 31933
         },
         "overlap_reach": 27796,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -952,6 +959,7 @@
           "ad_link_clicks": 13009
         },
         "overlap_reach": 11494,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -1086,6 +1094,7 @@
           "ad_link_clicks": 24446
         },
         "overlap_reach": 22279,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       },
       "annotations": [
@@ -1236,6 +1245,7 @@
           "ad_link_clicks": 8413
         },
         "overlap_reach": 17248,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -1284,6 +1294,7 @@
           "ad_link_clicks": 3662
         },
         "overlap_reach": 13670,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       },
       "counts": {
@@ -1395,6 +1406,7 @@
           "ad_link_clicks": 11570
         },
         "overlap_reach": 24038,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       },
       "counts": {
@@ -1787,6 +1799,7 @@
           "ad_link_clicks": 18868
         },
         "overlap_reach": 16043,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -1919,6 +1932,7 @@
           "ad_link_clicks": 16511
         },
         "overlap_reach": 22186,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -2027,6 +2041,7 @@
           "ad_link_clicks": 15365
         },
         "overlap_reach": 14069,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -2148,6 +2163,7 @@
           "ad_link_clicks": 14758
         },
         "overlap_reach": 16336,
+        "followers_mismatch": 0,
         "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       }
     },
@@ -2185,6 +2201,7 @@
           "interactions": 565,
           "comments": 16,
           "engagement": 2.58167694768106,
+          "new_followers": -77,
           "content_follows": 3,
           "content_follows_items": 11
         },
@@ -2194,9 +2211,12 @@
           "interactions": 864,
           "comments": 15,
           "engagement": 0.7091441844431495,
+          "new_followers": 592,
           "ad_link_clicks": 5712
         },
-        "overlap_reach": 1543
+        "overlap_reach": 1543,
+        "followers_mismatch": 77,
+        "followers_source": "pago atribuído (Ads Insights instagram_profile_follow); orgânico derivado total - pago"
       },
       "counts": {
         "feed": 2,

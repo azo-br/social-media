@@ -147,7 +147,7 @@ let source = 'Fiscal FY2027';
 let traffic = 'all';
 let period;
 let selected;
-const trafficModes=[['organic','Orgânico'],['paid','Tráfego Pago'],['all','Todos']];
+const trafficModes=[['organic','Orgânico (estimativa)'],['paid','Tráfego Pago'],['all','Todos']];
 const contentKeys=['views','reach','interactions','engagement','comments'];
 const accountKeys=['new_followers','lost_followers','net_followers','followers','profile_clicks'];
 const viewMetrics=row=>{
@@ -158,6 +158,7 @@ const viewMetrics=row=>{
   return row.split.organic||{};
 };
 const metricLabels={new_followers:'Novos seguidores (bruto)',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do site',organic_views:'Visualizações orgânicas'};
+const metricLabel=key=>key==='reach'&&traffic==='organic'?'Soma do alcance por formato (não único)':key==='engagement'&&traffic==='organic'?'Interações por alcance somado':metricLabels[key];
 const countLabels={feed:'Publicações no feed',post:'Posts (sem Reels)',reel:'Reels',stories:'Stories capturados'};
 const int=new Intl.NumberFormat('pt-BR');
 const decimal=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -230,7 +231,7 @@ function noSplitCard(label){
 }
 function compare(row,prev){
   if(!prev)return false;
-  return row.source===prev.source&&increment(prev.end,1)===row.start&&prev.end===prev.fiscalEnd;
+  return row.source===prev.source&&increment(prev.start,7)===row.start&&duration(row)===duration(prev);
 }
 const medianOf=values=>{if(!values.length)return null;const sorted=[...values].sort((x,y)=>x-y);const mid=Math.floor(sorted.length/2);return sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;};
 function temperatureBaseline(beforeStart){
@@ -303,13 +304,7 @@ function contentCard(item,type,baseline){
     const cls = 'temp-' + temp.level.toLowerCase();
     tempHtml = '<div><span class="temp ' + cls + '">Temperatura: ' + esc(temp.level) +
       (Number.isFinite(temp.score) ? ' · ' + decimal.format(temp.score) + 'x a mediana' : '') + '</span></div>';
-    const parts = [];
-    if (recorded?.prediction) parts.push('Previsto 24h: ' + number(recorded.prediction.reach_24h) + ' de alcance (faixa ' +
-      number(recorded.prediction.reach_24h_range?.[0]) + '–' + number(recorded.prediction.reach_24h_range?.[1]) +
-      ', confiança baixa) · 7 dias: ' + number(recorded.prediction.reach_7d));
-    if (recorded?.closure_24h) parts.push('24h: ' + recorded.closure_24h.pct_of_prediction + '% do previsto');
-    if (recorded?.closure_7d) parts.push('7 dias: ' + recorded.closure_7d.pct_of_prediction + '% do previsto');
-    if (parts.length) tempHtml += '<p class="temp-detail">' + esc(parts.join(' · ')) + '</p>';
+
   } else {
     tempHtml = '<div><span class="temp temp-none">Temperatura: sem leitura</span></div>';
   }
@@ -336,7 +331,7 @@ function history(rows,row){
     return '<div class="bar" aria-current="'+(item===row)+'"><span>'+esc(item.label)+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+
     Math.max(0,(m.views||0)/top*100)+'%"></div></div><strong>'+number(m.views)+'</strong></div>';}).join('')+
     '</div><div class="scroll"><table><thead><tr><th scope="col">Semana</th><th scope="col">Período</th>'+
-    keys.map(key=>'<th scope="col">'+metricLabels[key]+'</th>').join('')+'</tr></thead><tbody>'+
+    keys.map(key=>'<th scope="col">'+metricLabel(key)+'</th>').join('')+'</tr></thead><tbody>'+
     rows.map(item=>{
       const m=viewMetrics(item);
       return '<tr aria-current="'+(item===row)+'"><td>'+esc(item.label)+'</td><td>'+range(item.end?item:{...item,end:item.fiscalEnd})+'</td>'+
@@ -347,7 +342,7 @@ function analysis(row,prev,comparable){
   const cm=viewMetrics(row), pm=viewMetrics(prev);
   const items=['views','reach','interactions','comments'].filter(key=>
     Number.isFinite(cm[key])&&Number.isFinite(pm[key])&&pm[key]>0);
-  if(comparable&&items.length)return items.map(key=>metricLabels[key]+' '+delta(cm[key],pm[key],key)).join(' · ')+'.';
+  if(comparable&&items.length)return items.map(key=>metricLabel(key)+' '+delta(cm[key],pm[key],key)).join(' · ')+'.';
   return ''; 
 }
 // O coletor deve consultar start/end inclusivos e inserir os resultados em #live-data.
@@ -360,13 +355,15 @@ function render(focusGroup){
   const row = rows.find(item => item.start === selected) || (historical ? rows.at(-1) : rows[0]);
   selected = row.start;
   const fiscalIdx = fiscalWeeks.findIndex(w => w.start === row.start);
-  const previous = historical ? rows[rows.indexOf(row)-1] : (fiscalIdx > 0 ? dataFor(fiscalWeeks[fiscalIdx - 1]) : null);
+  const priorFull = historical ? rows[rows.indexOf(row)-1] : (fiscalIdx > 0 ? dataFor(fiscalWeeks[fiscalIdx - 1]) : null);
+  const priorMatched = row.comparison;
+  const previous = row.end && row.end < row.fiscalEnd && priorMatched ? {...priorMatched,available:true,source:row.source} : priorFull;
   const comparable = Boolean(row.end && previous?.end && (historical || (row.available && previous.available)) && compare(row,previous));
   buttons('periods','Período',periods,period,value=>{period=value;selected=null;});
   buttons('weeks','Semana',rows.map(item=>({value:item.start,text:item.label,opensOn:historical?null:item.start})),selected,value=>{selected=value;});
   if(focusGroup)document.querySelector('#'+focusGroup+' [aria-pressed=true]')?.focus();
   const isIncomplete = Boolean(row.end && row.end < row.fiscalEnd);
-  const deltaSuffix = isIncomplete ? 'parcial' : (row.partial ? 'em consolidação' : false);
+  const deltaSuffix = isIncomplete ? 'mesmos dias da semana anterior' : (row.partial ? 'em consolidação' : false);
   const status = historical ? range(row)+' · P4 publicado' :
     row.end ? range(row)+(isIncomplete?(row.end===yesterday?' · Parcial até ontem':' · Último dado: '+date(row.end)):(row.partial?' · Semana fechada (em consolidação 48h)':' · Semana fechada'))+
       (row.available?'':' · Dados indisponíveis') :
@@ -385,56 +382,26 @@ function render(focusGroup){
   }
   const curMetrics=viewMetrics(row);
   const prevMetrics=viewMetrics(previous);
-  const kpis=contentKeys.map(key=>[key,metricLabels[key]]);
+  const kpis=contentKeys.map(key=>[key,metricLabel(key)]);
   const trafficHtml='<div class="traffic-filter" id="traffic-filter" role="group" aria-label="Origem de tráfego">'+
     trafficModes.map(([val,label])=>'<button type="button" data-traffic="'+val+'" aria-pressed="'+(traffic===val)+'">'+label+'</button>').join('')+'</div>';
   const overlap=row.split?.overlap_reach;
-  const overlapNote=Number.isFinite(overlap)?' Sobreposição nesta semana: '+number(overlap)+' pessoas contadas em mais de um recorte/formato.':'';
-  const notes=historical&&row.label==='Sem. 3'?'O relatório P4 Semana 3 cobre nove dias. As variações marcadas “no P4” são as do relatório original e comparam janelas de duração diferente. O alcance foi publicado arredondado em 32,9 mil.':
-    historical?'Valores históricos conforme publicados no relatório P4.':
-    traffic==='organic'?'Recorte orgânico: soma dos formatos orgânicos da API (post, carrossel, reel, story etc.). Em Pessoas Alcançadas, orgânico + pago pode passar do total deduplicado em Todos, porque a mesma pessoa pode ver mais de um formato e também anúncio.'+overlapNote+' Visualizações, Interações e Comentários somam com Tráfego Pago = Todos. Engajamento = interações ÷ pessoas alcançadas do recorte × 100.':
-    traffic==='paid'?'Recorte Tráfego Pago (anúncios). Em Pessoas Alcançadas, pago + orgânico pode passar do total deduplicado em Todos pela sobreposição de pessoas entre recortes.'+overlapNote+' Visualizações, Interações e Comentários somam com Orgânico = Todos. Engajamento = interações ÷ pessoas alcançadas do recorte × 100.':
-    'Todos: total deduplicado da conta. Visualizações, Interações e Comentários são a soma de orgânico + pago; em Pessoas Alcançadas, orgânico (soma dos formatos) + pago passa deste total pela sobreposição de pessoas entre formatos e anúncio.'+overlapNote+' Engajamento = interações ÷ pessoas alcançadas × 100.';
-  const clicksFallback=row.metrics.profile_clicks_source==='website_clicks';
-  const accountSeparable=traffic==='all';
-  // Total só na visão Todos. Orgânico/Pago mostram só o recorte:
-  // novos seguidores pago = instagram_profile_follow atribuído,
-  // orgânico = total - pago (derivado). Cliques orgânicos =
-  // website_clicks (link do perfil); pagos = inline_link_clicks
-  // (link do anúncio), universos diferentes, nunca somados.
-  // Perdidos, líquidos e base não têm quebra por origem na API.
-  const splitVal=(r,key)=>traffic==='all'?undefined:r?.split?.[traffic]?.[key];
+  const overlapNote=Number.isFinite(overlap)?' Diferença entre a soma dos recortes e o total único: '+number(overlap)+' contagens (não pessoas distintas).':'';
+  const notes=traffic==='organic'?'Estimativa por formatos sem AD no detalhamento media_product_type; não é atribuição orgânica validada. Alcance é soma por formato, não pessoas únicas.':traffic==='paid'?'Recorte AD da API de conta; pode não incluir todos os conteúdos impulsionados classificados em outros formatos.':'Totais da conta retornados diretamente pelo Instagram Insights; alcance estimado de contas únicas.';
   const adClicks=r=>r?.split?.paid?.ad_link_clicks;
+  const attributed=r=>r?.split?.paid?.new_followers;
   const accountCards=()=>{
     const cards=[];
-    if(traffic==='all'){
-      cards.push(card(metricLabels.new_followers,row.metrics.new_followers,'new_followers',previous?.metrics.new_followers,comparable,false,row.reported?.new_followers,deltaSuffix));
-      cards.push(card(metricLabels.lost_followers,row.metrics.lost_followers,'lost_followers',previous?.metrics.lost_followers,comparable,false,undefined,deltaSuffix));
-      cards.push(card(metricLabels.net_followers,row.metrics.net_followers,'net_followers',previous?.metrics.net_followers,comparable,false,undefined,deltaSuffix));
-      cards.push(card(metricLabels.followers,row.metrics.followers,'followers',previous?.metrics.followers,comparable,false,undefined,deltaSuffix));
-      cards.push(card('Cliques no link do perfil (website_clicks)',row.metrics.profile_clicks,'profile_clicks',previous?.metrics.profile_clicks,comparable,false,row.reported?.profile_clicks,deltaSuffix));
-      if(Number.isFinite(adClicks(row)))cards.push(card('Cliques no link do anúncio (inline_link_clicks)',adClicks(row),'profile_clicks',adClicks(previous),comparable,false,undefined,deltaSuffix));
-      return cards;
+    for(const key of accountKeys){
+      cards.push(card(metricLabels[key],row.metrics[key],key,previous?.metrics?.[key],comparable&&key!=='followers',false,undefined,deltaSuffix));
     }
-    const nf=splitVal(row,'new_followers');
-    cards.push(Number.isFinite(nf)
-      ? card(metricLabels.new_followers+' ('+modeLabel.toLowerCase()+(traffic==='paid'?', atribuído':', derivado')+')',nf,'new_followers',splitVal(previous,'new_followers'),comparable,false,undefined,deltaSuffix)
-      : noSplitCard(metricLabels.new_followers));
-    if(traffic==='organic'){
-      cards.push(card('Cliques no link do perfil (website_clicks)',row.metrics.profile_clicks,'profile_clicks',previous?.metrics.profile_clicks,comparable,false,undefined,deltaSuffix));
-    }else{
-      cards.push(Number.isFinite(adClicks(row))
-        ? card('Cliques no link do anúncio (inline_link_clicks)',adClicks(row),'profile_clicks',adClicks(previous),comparable,false,undefined,deltaSuffix)
-        : noSplitCard('Cliques no link do anúncio'));
+    if(traffic!=='organic'){
+      cards.push(card('Seguidores atribuídos a anúncios (Instagram)',attributed(row),'new_followers',attributed(previous),comparable,false,undefined,deltaSuffix));
+      cards.push(card('Cliques de anúncios (Instagram)',adClicks(row),'profile_clicks',adClicks(previous),comparable,false,undefined,deltaSuffix));
     }
     return cards;
   };
-  const accountNotes=(accountSeparable?
-    'Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado. Cliques no link do perfil e cliques no link do anúncio são universos diferentes e não são somados.':
-    'Novos seguidores: pago é o follow atribuído aos anúncios (Ads Insights) e orgânico é o total menos o pago (derivado).'+(row.split?.followers_mismatch>0?' Nesta semana parcial a atribuição da Meta ('+number(row.split.paid.new_followers)+') passou do total da conta até o corte ('+number(row.metrics.new_followers)+') pela janela de atribuição, por isso o orgânico derivado fica negativo; os dois valores são os da Meta, sem ajuste.':'')+' Perdidos, líquidos e base ficam só na visão Todos.')+
-    (clicksFallback&&traffic!=='paid'?' Cliques no link do perfil vêm de website_clicks, a métrica de toques no link do perfil; a Meta retirou a série dela em 2025 e ela pode parar de responder, sem substituta de conta.':'')+
-    (accountSeparable?(row.metrics.profile_button_taps>0?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':
-     row.metrics.profile_button_taps===0?' Botões de contato do perfil (profile_links_taps): 0 toques registrados nesta semana.':''):'');
+  const accountNotes='Métricas gerais da conta não possuem quebra confiável por origem. Seguidores atribuídos a anúncios não são subtraídos do total; cliques de perfil e anúncios são universos distintos. A base de seguidores é uma captura, não fechamento fiscal.';
   const next=row.actions||[
     ...(Number.isFinite(row.metrics.profile_clicks)?['Acompanhar toques no link do perfil junto com visitas ao site usando UTMs.']:['Validar a disponibilidade de toques no link do perfil na Meta.']),
     ...(Number.isFinite(row.counts?.stories)?['Comparar alcance dos Stories capturados e avaliar a posição do link nas sequências.']:['Conferir cobertura da coleta de Stories antes de comparar o volume semanal.']),
@@ -442,7 +409,7 @@ function render(focusGroup){
   target.innerHTML='<div class="section-head"><h2 class="section-title">Métricas da semana ('+modeLabel+')</h2>'+trafficHtml+'</div><div class="kpis">'+
     kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable,false,row.reported?.[key],deltaSuffix)).join('')+
     '</div><p class="muted note">'+notes+'</p>'+
-    '<h2 class="section-title">Métricas gerais da conta ('+modeLabel+')</h2><div class="kpis">'+
+    '<h2 class="section-title">Métricas gerais da conta (todas as origens)</h2><div class="kpis">'+
     accountCards().join('')+
     '</div><p class="muted note">'+accountNotes+'</p>'+
     (analysis(row,previous,comparable)?'<h2 class="section-title">Análise ('+modeLabel+')</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>':'')+
@@ -457,9 +424,9 @@ function render(focusGroup){
     '<p class="muted note">Volume de feed, posts e reels é o publicado organicamente na semana. Stories capturados é o que a coleta de 4 em 4 horas registrou enquanto ativos (janela de 24h da API), não necessariamente o total publicado'+(Number.isFinite(row.metrics.story_views)?': o bucket de story da API registrou '+number(row.metrics.story_views)+' visualizações nesta semana':'')+'.</p>'+
     '<h2 class="section-title">Destaques (conteúdo orgânico)</h2>'+
     '<p class="muted note">Cards são o conteúdo orgânico publicado na semana; não são anúncios e por isso não aparecem na visão Tráfego Pago. Métrica de card é acumulada da vida do conteúdo, enquanto KPI é atividade da semana incluindo conteúdo antigo e anúncios: são universos diferentes e os cards não somam com o KPI.</p>'+
-    '<p class="muted note">Temperatura de viralização em 3 graus contra a mediana do mesmo formato nas semanas fiscais anteriores (a própria semana fica fora da baseline): Frio abaixo de 0,8x, Morno de 0,8x a 1,5x, Quente acima de 1,5x. O grau vem das métricas atuais, na coleta de 4 em 4 horas. Predição de alcance só existe quando houve snapshot precoce real nas primeiras horas (até cerca de 6h), com faixa larga e confiança baixa até fechar 24h e 7 dias. Card sem métricas ou sem histórico do formato aparece como sem leitura.</p>'+
+    '<p class="muted note">Temperatura de viralização em 3 graus contra a mediana do mesmo formato nas semanas fiscais anteriores (a própria semana fica fora da baseline): Frio abaixo de 0,8x, Morno de 0,8x a 1,5x, Quente acima de 1,5x. O grau vem das métricas atuais, na coleta de 4 em 4 horas. Classificação descritiva, não previsão validada. Card sem métricas ou sem histórico do formato aparece como sem leitura.</p>'+
     highlights(row))+
-    (row.annotations?.length?(traffic==='all'?'<h2 class="section-title">Anotações da semana</h2><div class="card highlight"><ul>'+row.annotations.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':'<h2 class="section-title">Anotações da semana</h2><p class="empty">Anotações com números da conta ficam na visão Todos, para não repetir total neste recorte.</p>'):'')+
+    (row.annotations?.length?(traffic==='all'?'<h2 class="section-title">Anotações da semana</h2><div class="card highlight"><ul>'+row.annotations.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':'<h2 class="section-title">Anotações da semana</h2><p class="empty">Consulte as anotações na visão Todos; o recorte por origem é estimado.</p>'):'')+
     '<h2 class="section-title">Histórico ('+modeLabel+')</h2>'+history(rows,row)+
     '<p class="muted note">Não some Pessoas Alcançadas entre semanas: a mesma pessoa alcançada em semanas diferentes seria contada várias vezes. Alcance só é deduplicado dentro de cada semana.</p>'+
     '<h2 class="section-title">Próximos passos</h2><div class="card highlight"><ul>'+next.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>';

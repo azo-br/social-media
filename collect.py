@@ -192,6 +192,8 @@ def reconciled_split(metrics, probes):
         organic = [v for k, v in buckets.items() if k != "AD"]
         if organic:
             split["organic"][key] = sum(organic)
+            if key == "reach":
+                split.setdefault("organic_sources", {})["reach"] = "media_product_type_non_ad"
         if key in split["organic"] and key in split["paid"] and key in metrics:
             difference = split["organic"][key] + split["paid"][key] - metrics[key]
             if key == "reach":
@@ -203,8 +205,8 @@ def reconciled_split(metrics, probes):
 
 
 def reconcile_ads_metrics(split, metrics):
-    """Derive non-ad residuals from account totals and the best paid data."""
-    for key in ("views", "reach", "interactions", "comments", "new_followers"):
+    """Derive residuals except reach, which is summed from non-AD formats."""
+    for key in ("views", "interactions", "comments", "new_followers"):
         total, paid = metrics.get(key), split["paid"].get(key)
         if isinstance(total, int) and isinstance(paid, int) and total >= paid:
             split["organic"][key] = total - paid

@@ -165,7 +165,7 @@ const viewMetrics=row=>{
     return part;
   }
   for(const key of ['views','reach','interactions','comments','new_followers'])
-    part[key]=traffic==='paid'?paid[key]:residual(total[key],paid[key]);
+    part[key]=traffic==='paid'?paid[key]:key==='reach'?(row.split?.organic_sources?.reach==='media_product_type_non_ad'?row.split.organic.reach:undefined):residual(total[key],paid[key]);
   if(traffic==='paid')part.ad_link_clicks=paid.ad_link_clicks;
   else part.profile_clicks=total.profile_clicks;
   const base=total.followers||total.engagement_base;
@@ -173,7 +173,7 @@ const viewMetrics=row=>{
   return part;
 };
 const metricLabels={new_followers:'Novos seguidores (bruto)',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do site',organic_views:'Visualizações orgânicas'};
-const metricLabel=key=>key==='reach'&&traffic==='organic'?'Alcance residual (estimativa)':key==='ad_link_clicks'?'Cliques em links de anúncios (Instagram)':key==='profile_clicks'?(traffic==='organic'?'Cliques no link do perfil (origem não segregada)':'Cliques no link do perfil'):key==='new_followers'&&traffic==='paid'?'Seguidores atribuídos a anúncios':metricLabels[key];
+const metricLabel=key=>key==='reach'&&traffic==='organic'?'Alcance orgânico':key==='ad_link_clicks'?'Cliques em links de anúncios (Instagram)':key==='profile_clicks'?(traffic==='organic'?'Cliques no link do perfil (origem não segregada)':'Cliques no link do perfil'):key==='new_followers'&&traffic==='paid'?'Seguidores atribuídos a anúncios':metricLabels[key];
 const countLabels={feed:'Publicações no feed',post:'Posts (sem Reels)',reel:'Reels',stories:'Stories capturados'};
 const int=new Intl.NumberFormat('pt-BR');
 const decimal=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -407,9 +407,9 @@ function render(focusGroup){
   const hasAdsContent=['views','reach','interactions','comments'].some(key=>adsSources[key]);
   const sourceNote=hasAdsContent?'Pago prioriza Ads Insights; impressões de anúncios servem como aproximação das visualizações. Campos sem retorno usam o formato AD do Insights.':'Conteúdo pago: recorte AD do Instagram Insights até o preenchimento pela API de anúncios.';
   const conflict=Number.isFinite(row.metrics?.reach)&&Number.isFinite(paidMetric(row,'reach'))&&paidMetric(row,'reach')>row.metrics.reach;
-  const notes=(traffic==='organic'?'Orgânico estimado por total do Instagram Insights menos pago. Alcance residual não equivale ao alcance orgânico único: as audiências podem se sobrepor. '+sourceNote:traffic==='paid'?sourceNote:'Totais de conteúdo e seguidores do Instagram Insights.')+(conflict?' Alcance pago supera o total do Instagram Insights nesta semana; o residual orgânico não pode ser calculado.':'');
+  const notes=(traffic==='organic'?'Alcance orgânico: soma dos formatos sem AD do Instagram Insights, sem deduplicação entre formatos; pode incluir conteúdo impulsionado. Outras métricas de conteúdo: total menos pago. '+sourceNote:traffic==='paid'?sourceNote:'Totais de conteúdo e seguidores do Instagram Insights.')+(conflict?' Alcance pago e total vêm de APIs distintas e não são diretamente aditivos.':'');
   const sourceFor=(r,key)=>r?.split?.paid_sources?.[key]||(Number.isFinite(paidMetric(r,key))?'AD':'');
-  const compatible=(key)=>key==='ad_link_clicks'?sourceFor(row,key)===sourceFor(previous,key):key==='profile_clicks'?(row.metrics?.profile_clicks_source===previous?.metrics?.profile_clicks_source):traffic==='all'||(key==='engagement'?sourceFor(row,'interactions')===sourceFor(previous,'interactions'):sourceFor(row,key)===sourceFor(previous,key));
+  const compatible=(key)=>key==='reach'&&traffic==='organic'?row.split?.organic_sources?.reach==='media_product_type_non_ad'&&previous?.split?.organic_sources?.reach==='media_product_type_non_ad':key==='ad_link_clicks'?sourceFor(row,key)===sourceFor(previous,key):key==='profile_clicks'?(row.metrics?.profile_clicks_source===previous?.metrics?.profile_clicks_source):traffic==='all'||(key==='engagement'?sourceFor(row,'interactions')===sourceFor(previous,'interactions'):sourceFor(row,key)===sourceFor(previous,key));
   const accountCards=()=>accountKeys().map(key=>card(metricLabel(key),curMetrics[key],key,prevMetrics[key],comparable&&key!=='followers'&&compatible(key),false,undefined,deltaSuffix));
   const accountNotes=traffic==='all'?'Base de seguidores é uma captura. Cliques do perfil e cliques de anúncios são indicadores distintos.':traffic==='paid'?'Seguidores e cliques atribuídos pela API de Ads da conta de anúncios, filtrados para posicionamentos no Instagram.':'Novos seguidores = total − seguidores atribuídos a anúncios. Cliques do perfil são um indicador de canal, sem atribuição por origem.';
   const next=row.actions||[
@@ -438,7 +438,7 @@ function render(focusGroup){
     highlights(row))+
     (row.annotations?.length?(traffic==='all'?'<h2 class="section-title">Anotações da semana</h2><div class="card highlight"><ul>'+row.annotations.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':'<h2 class="section-title">Anotações da semana</h2><p class="empty">Consulte as anotações na visão Todos; o recorte por origem é estimado.</p>'):'')+
     '<h2 class="section-title">Histórico ('+modeLabel+')</h2>'+history(rows,row)+
-    '<p class="muted note">Não some Pessoas Alcançadas entre semanas: a mesma pessoa alcançada em semanas diferentes seria contada várias vezes. Alcance da conta é deduplicado dentro de cada semana; alcance residual é uma estimativa.</p>'+
+    '<p class="muted note">Não some alcance entre semanas. O alcance orgânico soma formatos, sem deduplicação entre eles; o total da conta é deduplicado dentro de cada semana.</p>'+
     '<h2 class="section-title">Próximos passos</h2><div class="card highlight"><ul>'+next.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>';
   bindTraffic();
 }

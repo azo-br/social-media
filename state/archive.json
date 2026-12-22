@@ -101,37 +101,36 @@
       ],
       "split": {
         "organic": {
-          "views": 277520,
-          "reach": 44217,
-          "interactions": 5402,
-          "comments": 148,
-          "new_followers": 1755,
-          "engagement": 1.7395504604881817
+          "views": 250300,
+          "reach": 61419,
+          "interactions": 5426,
+          "comments": 144,
+          "new_followers": 1324,
+          "engagement": 1.7472789334707286
         },
         "paid": {
-          "views": 305153,
-          "reach": 233811,
-          "interactions": 3169,
-          "comments": 36,
-          "new_followers": 1359,
+          "views": 332373,
+          "reach": 230886,
+          "interactions": 3145,
+          "comments": 40,
           "ad_link_clicks": 7236,
-          "engagement": 1.0204804534037482
+          "new_followers": 1790,
+          "engagement": 1.0127519804212017
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 14277,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-10-04": {
@@ -248,37 +247,36 @@
       ],
       "split": {
         "organic": {
-          "views": 223982,
-          "reach": 40951,
-          "interactions": 2143,
-          "comments": 68,
-          "new_followers": 1506,
-          "engagement": 0.686407969122852
+          "views": 147751,
+          "reach": 32392,
+          "interactions": 2158,
+          "comments": 59,
+          "new_followers": 1275,
+          "engagement": 0.6912125046043465
         },
         "paid": {
-          "views": 406993,
-          "reach": 301484,
-          "interactions": 2893,
-          "comments": 52,
-          "new_followers": 1013,
+          "views": 483224,
+          "reach": 321665,
+          "interactions": 2878,
+          "comments": 61,
           "ad_link_clicks": 8024,
-          "engagement": 0.9266347431975784
+          "new_followers": 1244,
+          "engagement": 0.9218302077160839
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 11622,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-10-11": {
@@ -369,37 +367,36 @@
       ],
       "split": {
         "organic": {
-          "views": 337957,
-          "reach": 59509,
-          "interactions": 2252,
-          "comments": 44,
-          "new_followers": 1911,
-          "engagement": 0.7152248893179957
+          "views": 221383,
+          "reach": 37900,
+          "interactions": 2303,
+          "comments": 36,
+          "new_followers": 1457,
+          "engagement": 0.7314222558167601
         },
         "paid": {
-          "views": 514984,
-          "reach": 378773,
-          "interactions": 3722,
-          "comments": 66,
-          "new_followers": 1676,
+          "views": 631558,
+          "reach": 416551,
+          "interactions": 3671,
+          "comments": 74,
           "ad_link_clicks": 10255,
-          "engagement": 1.1820901589882682
+          "new_followers": 2130,
+          "engagement": 1.1658927924895035
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 16169,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-10-18": {
@@ -516,37 +513,36 @@
       ],
       "split": {
         "organic": {
-          "views": 296702,
-          "reach": 55771,
-          "interactions": 2871,
-          "comments": 109,
-          "new_followers": 1333,
-          "engagement": 0.9047135861447416
+          "views": 238341,
+          "reach": 39230,
+          "interactions": 2969,
+          "comments": 102,
+          "new_followers": 1133,
+          "engagement": 0.9355954849403474
         },
         "paid": {
-          "views": 541174,
-          "reach": 387776,
-          "interactions": 4172,
-          "comments": 70,
-          "new_followers": 2063,
+          "views": 599535,
+          "reach": 415946,
+          "interactions": 4074,
+          "comments": 77,
           "ad_link_clicks": 10175,
-          "engagement": 1.3146865487272246
+          "new_followers": 2263,
+          "engagement": 1.2838046499316187
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 11629,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-10-25": {
@@ -637,37 +633,36 @@
       ],
       "split": {
         "organic": {
-          "views": 221905,
-          "reach": 25393,
-          "interactions": 2549,
-          "comments": 71,
-          "new_followers": 1379,
-          "engagement": 0.7976043707092391
+          "views": 193260,
+          "reach": 35235,
+          "interactions": 2812,
+          "comments": 69,
+          "new_followers": 1213,
+          "engagement": 0.8798993685501686
         },
         "paid": {
-          "views": 589213,
-          "reach": 452102,
-          "interactions": 3751,
-          "comments": 46,
-          "new_followers": 2119,
+          "views": 617858,
+          "reach": 446534,
+          "interactions": 3488,
+          "comments": 48,
           "ad_link_clicks": 10953,
-          "engagement": 1.1737206726286211
+          "new_followers": 2285,
+          "engagement": 1.0914256747876914
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 4274,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-11-01": {
@@ -758,37 +753,36 @@
       ],
       "split": {
         "organic": {
-          "views": 237163,
-          "reach": 1054,
-          "interactions": 1626,
-          "comments": 25,
-          "new_followers": 1799,
-          "engagement": 0.5043189677899601
+          "views": 197624,
+          "reach": 42448,
+          "interactions": 1759,
+          "comments": 20,
+          "new_followers": 1361,
+          "engagement": 0.5455701502721647
         },
         "paid": {
-          "views": 573072,
-          "reach": 450261,
-          "interactions": 3020,
-          "comments": 73,
-          "new_followers": 2008,
+          "views": 612611,
+          "reach": 423632,
+          "interactions": 2887,
+          "comments": 78,
           "ad_link_clicks": 11800,
-          "engagement": 0.9366809856861499
+          "new_followers": 2446,
+          "engagement": 0.8954298032039452
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 14765,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-11-08": {
@@ -905,37 +899,36 @@
       ],
       "split": {
         "organic": {
-          "views": 285118,
-          "reach": 19910,
-          "interactions": 2729,
-          "comments": 136,
-          "new_followers": 1686,
-          "engagement": 0.835565897643943
+          "views": 206321,
+          "reach": 50078,
+          "interactions": 2970,
+          "comments": 130,
+          "new_followers": 1268,
+          "engagement": 0.9093553374871787
         },
         "paid": {
-          "views": 1053271,
-          "reach": 752244,
-          "interactions": 5715,
-          "comments": 89,
-          "new_followers": 3450,
+          "views": 1132068,
+          "reach": 749872,
+          "interactions": 5474,
+          "comments": 95,
           "ad_link_clicks": 21671,
-          "engagement": 1.7498201191041167
+          "new_followers": 3868,
+          "engagement": 1.6760306792608808
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 27796,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-11-15": {
@@ -1026,37 +1019,36 @@
       ],
       "split": {
         "organic": {
-          "views": 187220,
-          "reach": 1344,
-          "interactions": 3674,
-          "comments": 97,
-          "new_followers": 2171,
-          "engagement": 1.1169142280402016
+          "views": 188304,
+          "reach": 30516,
+          "interactions": 3844,
+          "comments": 95,
+          "new_followers": 2028,
+          "engagement": 1.1685950714715665
         },
         "paid": {
-          "views": 353921,
-          "reach": 284685,
-          "interactions": 1794,
-          "comments": 19,
-          "new_followers": 1129,
+          "views": 352837,
+          "reach": 267007,
+          "interactions": 1624,
+          "comments": 21,
           "ad_link_clicks": 7672,
-          "engagement": 0.5453849006815791
+          "new_followers": 1272,
+          "engagement": 0.4937040572502143
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 11494,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-11-22": {
@@ -1173,37 +1165,36 @@
       ],
       "split": {
         "organic": {
-          "views": 461190,
-          "reach": 63350,
-          "interactions": 15601,
-          "comments": 533,
-          "new_followers": 2048,
-          "engagement": 4.675213367855773
+          "views": 403585,
+          "reach": 71473,
+          "interactions": 15593,
+          "comments": 518,
+          "new_followers": 1286,
+          "engagement": 4.6728159762178745
         },
         "paid": {
-          "views": 593540,
-          "reach": 392369,
-          "interactions": 5679,
-          "comments": 117,
-          "new_followers": 3840,
+          "views": 651145,
+          "reach": 406525,
+          "interactions": 5687,
+          "comments": 132,
           "ad_link_clicks": 16608,
-          "engagement": 1.701848388952819
+          "new_followers": 4602,
+          "engagement": 1.7042457805907172
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 22279,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       },
       "annotations": [
         "Live na semana: 328 interações e 302 comentários de live entram nos KPIs, sem card correspondente nos Destaques."
@@ -1336,37 +1327,36 @@
       ],
       "split": {
         "organic": {
-          "views": 241839,
-          "reach": 15303,
-          "interactions": 6723,
-          "comments": 62,
-          "new_followers": 1067,
-          "engagement": 2.0067219064902813
+          "views": 237133,
+          "reach": 48361,
+          "interactions": 6856,
+          "comments": 60,
+          "new_followers": 974,
+          "engagement": 2.046420554945317
         },
         "paid": {
-          "views": 230377,
-          "reach": 194611,
-          "interactions": 2162,
-          "comments": 38,
-          "new_followers": 1217,
+          "views": 235083,
+          "reach": 178801,
+          "interactions": 2029,
+          "comments": 40,
           "ad_link_clicks": 5712,
-          "engagement": 0.6453269019532929
+          "new_followers": 1310,
+          "engagement": 0.6056282534982569
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 17248,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-12-06": {
@@ -1397,37 +1387,36 @@
       },
       "split": {
         "organic": {
-          "views": 199731,
-          "reach": 20548,
-          "interactions": 2235,
-          "comments": 44,
-          "new_followers": 1120,
-          "engagement": 0.6659991775580626
+          "views": 197081,
+          "reach": 37416,
+          "interactions": 2255,
+          "comments": 45,
+          "new_followers": 1097,
+          "engagement": 0.6719589017420274
         },
         "paid": {
-          "views": 97026,
-          "reach": 81657,
-          "interactions": 934,
-          "comments": 14,
-          "new_followers": 497,
+          "views": 99676,
+          "reach": 78459,
+          "interactions": 914,
+          "comments": 13,
           "ad_link_clicks": 2350,
-          "engagement": 0.27831911939115456
+          "new_followers": 520,
+          "engagement": 0.2723593952071898
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 13670,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       },
       "counts": {
         "feed": 4,
@@ -1519,39 +1508,38 @@
       },
       "split": {
         "organic": {
-          "views": 425152,
-          "reach": 172999,
-          "interactions": 3388,
+          "views": 397903,
+          "reach": 190621,
+          "interactions": 3453,
           "comments": 90,
-          "new_followers": 1575,
+          "new_followers": 1432,
+          "engagement": 1.0229625920977399,
           "content_follows": 10,
-          "content_follows_items": 4,
-          "engagement": 1.0037061285917006
+          "content_follows_items": 4
         },
         "paid": {
-          "views": 355769,
-          "reach": 286632,
-          "interactions": 3000,
+          "views": 383018,
+          "reach": 293048,
+          "interactions": 2935,
           "comments": 33,
-          "new_followers": 1486,
           "ad_link_clicks": 8547,
-          "engagement": 0.8887598541248826
+          "new_followers": 1629,
+          "engagement": 0.8695033906188434
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 24038,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       },
       "counts": {
         "feed": 7,
@@ -1823,7 +1811,14 @@
       "annotations": [
         "Alcance de story fora da curva: 149957 pessoas contra mediana de 11633 nas semanas anteriores. Visualizações/alcance de story: 1.65, contra 4,56–11,46 nas semanas anteriores e cerca de 1,3 no bucket AD; mudança que exige validação. Hipótese a confirmar na Meta: anúncio em placement de Stories ou story impulsionado classificado no bucket STORY do breakdown media_product_type, em vez de AD. Os stories orgânicos capturados na semana somam só uma fração dessas visualizações. Sem causa afirmada; probes reach_by_follow_type e views_by_follower_type gravam a evidência nas próximas coletas.",
         "Base de seguidores é captura dentro da semana, não fechamento de sábado: base anterior + líquido = 337727, captura exibida 337549 (diferença de -178)."
-      ]
+      ],
+      "anomalies": {
+        "organic_reach": {
+          "reason": "story_reach_spike",
+          "story_reach": 149957,
+          "median_story_reach": 11633
+        }
+      }
     },
     "2026-09-20": {
       "start": "2026-09-20",
@@ -1926,36 +1921,36 @@
       ],
       "split": {
         "organic": {
-          "views": 402651,
-          "interactions": 10447,
+          "views": 345488,
+          "reach": 35750,
+          "interactions": 10511,
           "comments": 78,
-          "new_followers": 1832,
-          "engagement": 3.3893301149783275
+          "new_followers": 1434,
+          "engagement": 3.410093695657816
         },
         "paid": {
-          "views": 788468,
-          "reach": 540130,
-          "interactions": 4278,
+          "views": 845631,
+          "reach": 514254,
+          "interactions": 4214,
           "comments": 57,
-          "new_followers": 2218,
           "ad_link_clicks": 12351,
-          "engagement": 1.3879155960445377
+          "new_followers": 2616,
+          "engagement": 1.3671520153650496
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 16043,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-08-30": {
@@ -2070,37 +2065,36 @@
       ],
       "split": {
         "organic": {
-          "views": 312633,
-          "reach": 36017,
-          "interactions": 3269,
-          "comments": 138,
-          "new_followers": 2278,
-          "engagement": 1.0995257475362417
+          "views": 245739,
+          "reach": 48974,
+          "interactions": 3324,
+          "comments": 139,
+          "new_followers": 1743,
+          "engagement": 1.1180249571154688
         },
         "paid": {
-          "views": 658650,
-          "reach": 513804,
-          "interactions": 3440,
-          "comments": 69,
-          "new_followers": 2615,
+          "views": 725544,
+          "reach": 523033,
+          "interactions": 3385,
+          "comments": 68,
           "ad_link_clicks": 12639,
-          "engagement": 1.157041471864384
+          "new_followers": 3150,
+          "engagement": 1.138542262285157
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 22186,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-09-06": {
@@ -2191,37 +2185,36 @@
       ],
       "split": {
         "organic": {
-          "views": 450531,
-          "reach": 68034,
-          "interactions": 2432,
-          "comments": 47,
-          "new_followers": 2415,
-          "engagement": 0.8073484644776635
+          "views": 402651,
+          "reach": 73409,
+          "interactions": 2600,
+          "comments": 49,
+          "new_followers": 1920,
+          "engagement": 0.8631192465632915
         },
         "paid": {
-          "views": 571627,
-          "reach": 450253,
-          "interactions": 3638,
-          "comments": 63,
-          "new_followers": 2455,
+          "views": 619507,
+          "reach": 458947,
+          "interactions": 3470,
+          "comments": 61,
           "ad_link_clicks": 11559,
-          "engagement": 1.2077030073066364
+          "new_followers": 2950,
+          "engagement": 1.1519322252210082
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 14069,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-09-13": {
@@ -2325,37 +2318,36 @@
       ],
       "split": {
         "organic": {
-          "views": 289593,
-          "reach": 27742,
-          "interactions": 9151,
-          "comments": 152,
-          "new_followers": 1938,
-          "engagement": 3.0005246245655455
+          "views": 237008,
+          "reach": 41933,
+          "interactions": 9263,
+          "comments": 151,
+          "new_followers": 1409,
+          "engagement": 3.037248344153715
         },
         "paid": {
-          "views": 630331,
-          "reach": 478908,
-          "interactions": 3180,
-          "comments": 61,
-          "new_followers": 2581,
+          "views": 682916,
+          "reach": 481053,
+          "interactions": 3068,
+          "comments": 62,
           "ad_link_clicks": 11454,
-          "engagement": 1.0426913240212472
+          "new_followers": 3110,
+          "engagement": 1.0059676044330774
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 16336,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       }
     },
     "2026-12-20": {
@@ -2387,39 +2379,38 @@
       },
       "split": {
         "organic": {
-          "views": 71003,
-          "reach": 13991,
-          "interactions": 504,
-          "comments": 18,
-          "new_followers": 380,
+          "views": 63943,
+          "reach": 21885,
+          "interactions": 565,
+          "comments": 16,
+          "new_followers": 319,
+          "engagement": 0.16698240626080585,
           "content_follows": 3,
-          "content_follows_items": 11,
-          "engagement": 0.14895421726627636
+          "content_follows_items": 11
         },
         "paid": {
-          "views": 135688,
-          "reach": 128188,
-          "interactions": 925,
-          "comments": 13,
-          "new_followers": 531,
+          "views": 142748,
+          "reach": 121837,
+          "interactions": 864,
+          "comments": 15,
           "ad_link_clicks": 3597,
-          "engagement": 0.2733782757367175
+          "new_followers": 592,
+          "engagement": 0.255350086742188
         },
         "residual": {
           "views": 0,
           "interactions": 0,
           "comments": 0
         },
+        "organic_sources": {
+          "reach": "media_product_type_non_ad"
+        },
         "overlap_reach": 1543,
-        "ads_scope": "instagram",
         "paid_sources": {
-          "new_followers": "paid_follows",
           "ad_link_clicks": "paid_link_clicks",
-          "views": "paid_impressions",
-          "reach": "paid_reach",
-          "interactions": "paid_interactions",
-          "comments": "paid_comments"
-        }
+          "new_followers": "paid_follows_account"
+        },
+        "ads_scope": "instagram"
       },
       "counts": {
         "feed": 2,

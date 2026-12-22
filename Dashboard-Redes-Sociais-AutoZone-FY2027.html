@@ -41,7 +41,7 @@ else{document.getElementById('azo-err').style.display='block';document.getElemen
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoZone Brasil | Dashboard de Redes Sociais</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:white;color:#111;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:25px 20px 42px}.container{max-width:1120px;margin:auto}header{border-bottom:3px solid #111;padding-bottom:14px}h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}p{margin:0}small,.muted{color:#555;font-size:12px}.subtitle{margin-top:5px;color:#555}.filters{display:flex;gap:12px 22px;flex-wrap:wrap;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:6px;padding:12px 15px;margin:16px 0}.filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.label{font-size:11px;font-weight:800;text-transform:uppercase;margin-right:4px;color:#555}button{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid #ccc;border-radius:4px;padding:6px 12px;background:#fff;color:#111;cursor:pointer}button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}button:focus-visible,a:focus-visible{outline:2px solid #555;outline-offset:3px}.status{border-left:3px solid #111;background:#f7f7f7;padding:9px 12px;font-size:12px;color:#333}.section-title{font-size:13px;text-transform:uppercase;font-weight:800;margin:24px 0 10px;padding-bottom:6px;border-bottom:1.5px solid #111}.kpis,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.card{border:1px solid #dedede;border-radius:6px;padding:12px;min-width:0}.card.account-total{background:#fafafa;border-style:dashed}.total-tag{display:inline-block;background:#111;color:#fff;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-bottom:7px}.total-note{color:#444;font-size:11px;font-weight:700;margin-top:5px;line-height:1.35}.card h3{font-size:13px;margin:0 0 5px}.val{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0}.delta{font-weight:700;font-size:12px}.highlight{background:#f7f7f7}.highlight h3{overflow-wrap:anywhere}.layout{display:grid;grid-template-columns:2fr 1fr;gap:12px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}th{background:#111;color:white;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid #ddd}tr:nth-child(even) td{background:#f7f7f7}tr[aria-current=true] td{font-weight:800}.chart{display:grid;gap:6px;margin:12px 0 16px}.bar{display:grid;grid-template-columns:95px 1fr 76px;gap:10px;align-items:center;font-size:12px}.track{background:#f5f5f5;height:9px}.fill{height:100%;background:#777}.bar[aria-current=true] .fill{background:#111}.bar strong{text-align:right}.note{margin:7px 0}.empty{color:#555;background:#fafafa;padding:12px;border:1px dashed #d5d5d5;border-radius:6px}ul{padding-left:18px;margin:7px 0 0}li+li{margin-top:5px}a{color:#111;text-underline-offset:3px}footer{margin-top:26px;padding-top:10px;border-top:1px solid #ddd;color:#555;font-size:12px}@media(max-width:650px){body{padding:17px 12px}.layout{grid-template-columns:1fr}.kpis,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.val{font-size:23px}}@media(max-width:350px){.cards{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:white;color:#111;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:25px 20px 42px}.container{max-width:1120px;margin:auto}header{border-bottom:3px solid #111;padding-bottom:14px}h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}p{margin:0}small,.muted{color:#555;font-size:12px}.subtitle{margin-top:5px;color:#555}.filters{display:flex;gap:12px 22px;flex-wrap:wrap;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:6px;padding:12px 15px;margin:16px 0}.filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.label{font-size:11px;font-weight:800;text-transform:uppercase;margin-right:4px;color:#555}button{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid #ccc;border-radius:4px;padding:6px 12px;background:#fff;color:#111;cursor:pointer}button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}button:focus-visible,a:focus-visible{outline:2px solid #555;outline-offset:3px}.status{border-left:3px solid #111;background:#f7f7f7;padding:9px 12px;font-size:12px;color:#333}.section-title{font-size:13px;text-transform:uppercase;font-weight:800;margin:24px 0 10px;padding-bottom:6px;border-bottom:1.5px solid #111}.kpis,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.card{border:1px solid #dedede;border-radius:6px;padding:12px;min-width:0}.no-split{font-size:17px;font-weight:600;color:#666;line-height:1.35;margin:10px 0}.card h3{font-size:13px;margin:0 0 5px}.val{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0}.delta{font-weight:700;font-size:12px}.highlight{background:#f7f7f7}.highlight h3{overflow-wrap:anywhere}.layout{display:grid;grid-template-columns:2fr 1fr;gap:12px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}th{background:#111;color:white;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid #ddd}tr:nth-child(even) td{background:#f7f7f7}tr[aria-current=true] td{font-weight:800}.chart{display:grid;gap:6px;margin:12px 0 16px}.bar{display:grid;grid-template-columns:95px 1fr 76px;gap:10px;align-items:center;font-size:12px}.track{background:#f5f5f5;height:9px}.fill{height:100%;background:#777}.bar[aria-current=true] .fill{background:#111}.bar strong{text-align:right}.note{margin:7px 0}.empty{color:#555;background:#fafafa;padding:12px;border:1px dashed #d5d5d5;border-radius:6px}ul{padding-left:18px;margin:7px 0 0}li+li{margin-top:5px}a{color:#111;text-underline-offset:3px}footer{margin-top:26px;padding-top:10px;border-top:1px solid #ddd;color:#555;font-size:12px}@media(max-width:650px){body{padding:17px 12px}.layout{grid-template-columns:1fr}.kpis,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.val{font-size:23px}}@media(max-width:350px){.cards{grid-template-columns:1fr}}
 button:disabled{background:#f7f7f7;color:#767676;border-color:#d6d6d6;border-style:dashed;cursor:not-allowed}
 .content-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.content-grid .card{min-width:0}@media(max-width:800px){.content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){.content-grid{grid-template-columns:1fr}}
 .filters{flex-direction:column;align-items:flex-start;gap:12px}.update-time{font-size:11px;color:#777;margin:5px 0 0}
@@ -90,7 +90,7 @@ tr:hover td{background:var(--wash)!important}
 .status,.note-box,.callout,.journey-box,.journey-stage,.highlight,.empty{background:var(--wash2)!important;border:0!important;border-left:2px solid #777!important;border-radius:0!important;color:#333!important}
 .chart-card,.ficha,.journey-topic-group,.ig-post-box,.slide-card,.hist-card{border:1px solid var(--line-soft)!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
 .ig-thumb-wrap,.slide-card img,.hist-card img{background:var(--wash)!important}
-.badge,.temp,.total-tag{border-radius:0!important;font-weight:600!important}
+.badge,.temp{border-radius:0!important;font-weight:600!important}
 .temp-frio{background:#f2f2f2!important;color:#333!important;border-color:#ccc!important}
 .temp-morno{background:#e7e7e7!important;color:#191919!important;border-color:#aaa!important}
 .temp-quente{background:#191919!important;color:#fff!important;border-color:#191919!important}
@@ -218,16 +218,15 @@ function buttons(id,label,items,active,onClick){
     container.append(button);
   }
 }
-function card(label,value,key,prev,comparable,approximate=false,reported,partial=false,changeOverride,totalTag=false){
+function card(label,value,key,prev,comparable,approximate=false,reported,partial=false,changeOverride){
   const diff=comparable?delta(value,prev,key):'Sem base comparável';
   const suffix=partial===true?' (parcial)':(partial?' ('+partial+')':'');
   const change=changeOverride||(reported?reported+' no P4':(suffix&&diff!=='Sem base comparável'?diff+suffix:diff));
-  return '<article class="card'+(totalTag?' account-total':'')+'">'+
-    (totalTag?'<span class="total-tag">Total da conta</span>':'')+
-    '<h3>'+esc(label)+'</h3><div class="val">'+(approximate?'≈ ':'')+
-    number(value,key)+'</div><p class="delta">'+change+'</p>'+
-    (totalTag?'<p class="total-note">Total da conta — não é do recorte. Não somar Orgânico + Pago.</p>':'')+
-    '</article>';
+  return '<article class="card"><h3>'+esc(label)+'</h3><div class="val">'+(approximate?'≈ ':'')+
+    number(value,key)+'</div><p class="delta">'+change+'</p></article>';
+}
+function noSplitCard(label){
+  return '<article class="card"><h3>'+esc(label)+'</h3><div class="no-split">sem quebra por origem na API</div></article>';
 }
 function compare(row,prev){
   if(!prev)return false;
@@ -387,7 +386,6 @@ function render(focusGroup){
   const curMetrics=viewMetrics(row);
   const prevMetrics=viewMetrics(previous);
   const kpis=contentKeys.map(key=>[key,metricLabels[key]]);
-  const accountKpis=accountKeys.map(key=>[key,metricLabels[key]]);
   const trafficHtml='<div class="traffic-filter" id="traffic-filter" role="group" aria-label="Origem de tráfego">'+
     trafficModes.map(([val,label])=>'<button type="button" data-traffic="'+val+'" aria-pressed="'+(traffic===val)+'">'+label+'</button>').join('')+'</div>';
   const overlap=row.split?.overlap_reach;
@@ -399,32 +397,47 @@ function render(focusGroup){
     'Todos: total deduplicado da conta. Visualizações, Interações e Comentários são a soma de orgânico + pago; em Pessoas Alcançadas, orgânico (soma dos formatos) + pago passa deste total pela sobreposição de pessoas entre formatos e anúncio.'+overlapNote+' Engajamento = interações ÷ pessoas alcançadas × 100.';
   const clicksFallback=row.metrics.profile_clicks_source==='website_clicks';
   const accountSeparable=traffic==='all';
-  // Seguidores por origem: pago = follows atribuídos aos anúncios
-  // (Ads Insights instagram_profile_follow), orgânico = total -
-  // pago (derivado). Só existe quando o coletor gravou a atribuição;
-  // sem ela, o card mostra o total rotulado, sem split fabricado.
-  // Cliques: bio orgânico = BIO_LINK_CLICKED do conteúdo capturado;
-  // pago = cliques no link do anúncio (universo diferente de
-  // website_clicks, não subtrai do total).
+  // Total só na visão Todos. Orgânico/Pago mostram só o recorte:
+  // novos seguidores pago = instagram_profile_follow atribuído,
+  // orgânico = total - pago (derivado). Cliques orgânicos =
+  // website_clicks (link do perfil); pagos = inline_link_clicks
+  // (link do anúncio), universos diferentes, nunca somados.
+  // Perdidos, líquidos e base não têm quebra por origem na API.
   const splitVal=(r,key)=>traffic==='all'?undefined:r?.split?.[traffic]?.[key];
-  const accountCard=(key,label)=>{
-    if(key==='new_followers'&&Number.isFinite(splitVal(row,'new_followers'))){
-      return card(label+' ('+modeLabel.toLowerCase()+(traffic==='paid'?', atribuído':', derivado')+')',splitVal(row,'new_followers'),key,splitVal(previous,'new_followers'),comparable,false,undefined,deltaSuffix);
+  const adClicks=r=>r?.split?.paid?.ad_link_clicks;
+  const accountCards=()=>{
+    const cards=[];
+    if(traffic==='all'){
+      cards.push(card(metricLabels.new_followers,row.metrics.new_followers,'new_followers',previous?.metrics.new_followers,comparable,false,row.reported?.new_followers,deltaSuffix));
+      cards.push(card(metricLabels.lost_followers,row.metrics.lost_followers,'lost_followers',previous?.metrics.lost_followers,comparable,false,undefined,deltaSuffix));
+      cards.push(card(metricLabels.net_followers,row.metrics.net_followers,'net_followers',previous?.metrics.net_followers,comparable,false,undefined,deltaSuffix));
+      cards.push(card(metricLabels.followers,row.metrics.followers,'followers',previous?.metrics.followers,comparable,false,undefined,deltaSuffix));
+      cards.push(card('Cliques no link do perfil (website_clicks)',row.metrics.profile_clicks,'profile_clicks',previous?.metrics.profile_clicks,comparable,false,row.reported?.profile_clicks,deltaSuffix));
+      if(Number.isFinite(adClicks(row)))cards.push(card('Cliques no link do anúncio (inline_link_clicks)',adClicks(row),'profile_clicks',adClicks(previous),comparable,false,undefined,deltaSuffix));
+      return cards;
     }
-    if(key==='profile_clicks'&&traffic==='organic'&&Number.isFinite(splitVal(row,'bio_link_clicks'))){
-      return card('Cliques no link da bio (conteúdo orgânico)',splitVal(row,'bio_link_clicks'),key,splitVal(previous,'bio_link_clicks'),comparable,false,undefined,deltaSuffix);
+    const nf=splitVal(row,'new_followers');
+    cards.push(Number.isFinite(nf)
+      ? card(metricLabels.new_followers+' ('+modeLabel.toLowerCase()+(traffic==='paid'?', atribuído':', derivado')+')',nf,'new_followers',splitVal(previous,'new_followers'),comparable,false,undefined,deltaSuffix)
+      : noSplitCard(metricLabels.new_followers));
+    cards.push(noSplitCard(metricLabels.lost_followers));
+    cards.push(noSplitCard(metricLabels.net_followers));
+    cards.push(noSplitCard(metricLabels.followers));
+    if(traffic==='organic'){
+      cards.push(card('Cliques no link do perfil (website_clicks)',row.metrics.profile_clicks,'profile_clicks',previous?.metrics.profile_clicks,comparable,false,undefined,deltaSuffix));
+    }else{
+      cards.push(Number.isFinite(adClicks(row))
+        ? card('Cliques no link do anúncio (inline_link_clicks)',adClicks(row),'profile_clicks',adClicks(previous),comparable,false,undefined,deltaSuffix)
+        : noSplitCard('Cliques no link do anúncio'));
     }
-    if(key==='profile_clicks'&&traffic==='paid'&&Number.isFinite(splitVal(row,'ad_link_clicks'))){
-      return card('Cliques no link do anúncio',splitVal(row,'ad_link_clicks'),key,splitVal(previous,'ad_link_clicks'),comparable,false,undefined,deltaSuffix);
-    }
-    return card(key==='profile_clicks'&&clicksFallback?'Cliques no link do site (website_clicks)':label,row.metrics[key],key,previous?.metrics[key],comparable,false,row.reported?.[key],deltaSuffix,undefined,!accountSeparable);
+    return cards;
   };
   const accountNotes=(accountSeparable?
-    'Total da conta (Orgânico + Tráfego Pago). A separação de seguidores por origem, quando gravada, está nas visões Orgânico e Tráfego Pago (pago atribuído aos anúncios, orgânico derivado). Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado.':
-    'Seguidores por origem vêm da atribuição de anúncios (Ads Insights): pago é o follow atribuído ao anúncio e orgânico é o total menos o pago (derivado). Semanas sem essa atribuição gravada mostram o total da conta com selo, sem split fabricado. Perdidos, líquidos e base não têm atribuição por origem em nenhuma API e seguem como total da conta. Cliques: no orgânico, cliques no link da bio atribuídos ao conteúdo capturado; no pago, cliques no link do anúncio, que não são o mesmo universo dos cliques no link da bio. Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado.')+
-    (clicksFallback?' Cliques no link do site vêm de website_clicks, a métrica de toques no link do perfil; a Meta retirou a série dela em 2025 e ela pode parar de responder, sem substituta de conta. profile_links_taps é outra métrica, só botões de contato (endereço, ligar, e-mail, texto), e não inclui o link do site.':'')+
-    (!accountSeparable?'':row.metrics.profile_button_taps>0?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':
-     row.metrics.profile_button_taps===0?' Botões de contato do perfil (profile_links_taps): 0 toques registrados nesta semana.':'');
+    'Novos seguidores é bruto; líquidos = novos − perdidos. Base de seguidores é captura dentro da semana, não fechamento de sábado. Cliques no link do perfil e cliques no link do anúncio são universos diferentes e não são somados.':
+    'Novos seguidores: pago é o follow atribuído aos anúncios (Ads Insights) e orgânico é o total menos o pago (derivado); semana sem atribuição válida mostra sem quebra, nunca o total neste recorte. Perdidos, líquidos e base não têm quebra por origem na API e ficam só na visão Todos.')+
+    (clicksFallback&&traffic!=='paid'?' Cliques no link do perfil vêm de website_clicks, a métrica de toques no link do perfil; a Meta retirou a série dela em 2025 e ela pode parar de responder, sem substituta de conta.':'')+
+    (accountSeparable?(row.metrics.profile_button_taps>0?' Ações nos botões do perfil: '+number(row.metrics.profile_button_taps)+'.':
+     row.metrics.profile_button_taps===0?' Botões de contato do perfil (profile_links_taps): 0 toques registrados nesta semana.':''):'');
   const next=row.actions||[
     ...(Number.isFinite(row.metrics.profile_clicks)?['Acompanhar toques no link do perfil junto com visitas ao site usando UTMs.']:['Validar a disponibilidade de toques no link do perfil na Meta.']),
     ...(Number.isFinite(row.counts?.stories)?['Comparar alcance dos Stories capturados e avaliar a posição do link nas sequências.']:['Conferir cobertura da coleta de Stories antes de comparar o volume semanal.']),
@@ -432,8 +445,8 @@ function render(focusGroup){
   target.innerHTML='<div class="section-head"><h2 class="section-title">Métricas da semana ('+modeLabel+')</h2>'+trafficHtml+'</div><div class="kpis">'+
     kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable,false,row.reported?.[key],deltaSuffix)).join('')+
     '</div><p class="muted note">'+notes+'</p>'+
-    '<h2 class="section-title">Métricas gerais da conta (total da conta'+(accountSeparable?'':', sem separação por origem')+')</h2><div class="kpis">'+
-    accountKpis.map(([key,label])=>accountCard(key,label)).join('')+
+    '<h2 class="section-title">Métricas gerais da conta ('+modeLabel+')</h2><div class="kpis">'+
+    accountCards().join('')+
     '</div><p class="muted note">'+accountNotes+'</p>'+
     (analysis(row,previous,comparable)?'<h2 class="section-title">Análise ('+modeLabel+')</h2><div class="card highlight">'+analysis(row,previous,comparable)+'</div>':'')+
     (traffic==='paid'?

@@ -1,6 +1,42 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<meta name="robots" content="noindex,nofollow">
+<style id="azo-gate-style">
+html.azo-locked body>*:not(#azo-gate){display:none!important}
+#azo-gate{position:fixed;inset:0;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;z-index:99999;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:20px}
+#azo-gate .box{width:100%;max-width:340px;border:1px solid #dedede;border-radius:6px;padding:26px 24px}
+#azo-gate h1{font-size:19px;margin:0 0 4px;font-weight:800;border-bottom:3px solid #111;padding-bottom:12px}
+#azo-gate p{color:#555;font-size:12.5px;margin:12px 0 16px}
+#azo-gate label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#555;margin-bottom:6px}
+#azo-gate input{width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:4px;padding:10px 12px;font:inherit}
+#azo-gate button{width:100%;margin-top:14px;background:#111;color:#fff;border:1px solid #111;border-radius:4px;padding:11px 12px;font:inherit;font-weight:700;cursor:pointer}
+#azo-gate button:hover{background:#333}
+#azo-gate .err{display:none;color:#b00020;font-size:12.5px;font-weight:700;margin-top:12px}
+</style>
+<script>
+(function(){
+var KEY='azo-dash-auth',HASH='5fbc477fad9da834db85504828f7a0586c4d2507e1a81f6afae9da015bda6f16',TTL=30*24*60*60*1000;
+function ok(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&v.h===HASH&&(Date.now()-v.t)<TTL;}catch(e){return false;}}
+if(ok())return;
+document.documentElement.classList.add('azo-locked');
+document.addEventListener('DOMContentLoaded',function(){
+var g=document.createElement('div');g.id='azo-gate';
+g.innerHTML='<form class="box"><h1>AutoZone Brasil</h1><p>Área restrita. Informe a senha para acessar os dashboards.</p><label for="azo-pw">Senha</label><input id="azo-pw" type="password" autocomplete="current-password" autofocus><button type="submit">Entrar</button><div class="err" id="azo-err">Senha incorreta.</div></form>';
+document.body.appendChild(g);
+g.querySelector('form').addEventListener('submit',function(ev){
+ev.preventDefault();
+var v=document.getElementById('azo-pw').value;
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(buf){
+var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+if(hex===HASH){try{localStorage.setItem(KEY,JSON.stringify({h:HASH,t:Date.now()}));}catch(e){}g.remove();document.documentElement.classList.remove('azo-locked');}
+else{document.getElementById('azo-err').style.display='block';document.getElementById('azo-pw').select();}
+});
+});
+});
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoZone Brasil | Dashboard de Redes Sociais</title>

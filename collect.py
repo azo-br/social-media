@@ -179,6 +179,56 @@ def midnight(day):
     return datetime.combine(day, clock.min, ZONE)
 
 
+def reconciled_split(metrics, probes):
+    """Media-product breakdown is a proxy, never a verified organic attribution."""
+    split = {"organic": {}, "paid": {}, "residual": {}}
+    for raw, key in (("views", "views"), ("reach", "reach"),
+                     ("total_interactions", "interactions"), ("comments", "comments")):
+        buckets = probes.get(raw, {})
+        if not buckets:
+            continue
+        if "AD" in buckets:
+            split["paid"][key] = buckets["AD"]
+        organic = [v for k, v in buckets.items() if k != "AD"]
+        if organic:
+            split["organic"][key] = sum(organic)
+        if key in split["organic"] and key in split["paid"] and key in metrics:
+            difference = split["organic"][key] + split["paid"][key] - metrics[key]
+            if key == "reach":
+                split["overlap_reach"] = difference
+            else:
+                split["residual"][key] = -difference
+    for mode in ("organic", "paid"):
+        part = split[mode]
+        if part.get("reach", 0) > 0 and "interactions" in part:
+            part["engagement"] = part["interactions"] / part["reach"] * 100
+    return split
+
+
+def attach_ads(split, ads):
+    # Unsegmented historical attribution is retained in probes, not shown as Instagram.
+    if ads.get("status") != "ok" or ads.get("scope") != "instagram":
+        return
+    split["ads_scope"] = "instagram"
+    for source, target in (("paid_follows", "new_followers"), ("paid_link_clicks", "ad_link_clicks")):
+        value = ads.get(source)
+        if isinstance(value, int) and value >= 0:
+            split["paid"][target] = value
+
+
+def check_reconciliation():
+    sample = reconciled_split({"views": 100, "reach": 80}, {"views": {"POST": 60, "AD": 30}, "reach": {"POST": 70, "AD": 20}})
+    assert sample["residual"]["views"] == 10
+    assert sample["overlap_reach"] == 10
+    missing = reconciled_split({"views": 30}, {"views": {"POST": 30}})
+    assert "views" not in missing["paid"]
+    attach_ads(missing, {"status": "ok", "paid_follows": 5})
+    assert "new_followers" not in missing["paid"]
+    attach_ads(missing, {"status": "ok", "scope": "instagram", "paid_follows": 5})
+    assert missing["paid"]["new_followers"] == 5
+    assert "new_followers" not in missing["organic"]
+
+
 def account_metrics(graph, account, start, stop):
     params = {
         "period": "day",
@@ -299,37 +349,7 @@ def account_metrics(graph, account, start, stop):
             metrics["interactions"] / metrics["reach"] * 100
         )
 
-    split = {"organic": {}, "paid": {}}
-    for raw_name, out_key in [
-        ("views", "views"),
-        ("reach", "reach"),
-        ("total_interactions", "interactions"),
-        ("comments", "comments"),
-    ]:
-        b = probes.get(raw_name)
-        if b:
-            paid_val = b.get("AD", 0)
-            split["paid"][out_key] = paid_val
-            # Orgânico = soma dos formatos orgânicos da API. Não usar
-            # resíduo total-anúncios: ele exclui quem viu os dois e
-            # infla engajamento. A soma dos formatos pode passar do
-            # total deduplicado (mesma pessoa em mais de um formato
-            # ou em orgânico e anúncio); a sobreposição é explicitada.
-            split["organic"][out_key] = sum(
-                v for k, v in b.items() if k != "AD"
-            )
-
-    for mode in ("organic", "paid"):
-        s = split[mode]
-        if s.get("reach", 0) > 0 and "interactions" in s:
-            s["engagement"] = s["interactions"] / s["reach"] * 100
-
-    if metrics.get("reach") is not None:
-        split["overlap_reach"] = (
-            split["organic"].get("reach", 0)
-            + split["paid"].get("reach", 0)
-            - metrics["reach"]
-        )
+    split = reconciled_split(metrics, probes)
     story_views = probes.get("views", {}).get("STORY")
     if story_views is not None:
         metrics["story_views"] = story_views
@@ -346,6 +366,7 @@ def account_metrics(graph, account, start, stop):
     # (derivado, rotulado). Exige conta de anúncios + ads_read no
     # token; sem isso, grava o motivo e não fabrica split.
     probes["ads_attribution"] = ads_attribution(graph, start, stop)
+    attach_ads(split, probes["ads_attribution"])
 
     return metrics, probes, split
 
@@ -481,7 +502,7 @@ def ads_attribution(graph, start, stop):
         last_error = None
         for params in attempts:
             try:
-                payload = graph.get(f"{ad_account}/insights", **params)
+                payload = graph.get(f"{ad_account}/insights", breakdowns="publisher_platform", **params)
                 break
             except GraphError as error:
                 last_error = error
@@ -498,8 +519,11 @@ def ads_attribution(graph, start, stop):
     rows = payload.get("data", [])
     if not rows:
         return {"status": "sem_dados", "ad_account": ad_account}
-    row = rows[0]
-    result = {"status": "ok", "ad_account": ad_account}
+    matched = [row for row in rows if row.get("publisher_platform") == "instagram"]
+    if len(matched) != 1:
+        return {"status": "sem_dados_instagram", "ad_account": ad_account}
+    row = matched[0]
+    result = {"status": "ok", "ad_account": ad_account, "scope": "instagram"}
     follows = row.get("instagram_profile_follow")
     if follows is not None:
         try:
@@ -523,8 +547,6 @@ def ads_attribution(graph, start, stop):
         if action.get("action_type") in (
             "instagram_profile_follow",
             "onsite_conversion.ig_profile_follow",
-            "profile_follow",
-            "follow",
         ):
             if "paid_follows" not in result:
                 try:
@@ -555,11 +577,14 @@ def backfill_ads_attribution(graph, state):
         existing = probes.get("ads_attribution", {})
         if (
             existing.get("status") == "ok"
-            and existing.get("paid_follows") is not None
+            and existing.get("scope") == "instagram"
         ):
             continue
         start = date.fromisoformat(start_key)
-        result = ads_attribution(graph, start, start + WEEK)
+        stop = date.fromisoformat(state["weeks"][start_key]["end"]) + DAY
+        result = ads_attribution(graph, start, stop)
+        if existing and existing.get("scope") != "instagram":
+            probes.setdefault("ads_attribution_legacy", existing)
         probes["ads_attribution"] = result
         if result.get("status") in {"sem_conta_unica", "indisponivel"}:
             # Sem conta única ou sem permissão, repetir nas outras
@@ -985,35 +1010,11 @@ def normalize_state(state):
         probes = probes_all.get(start, {})
         annotations = []
 
-        split = {"organic": {}, "paid": {}}
-        for raw_name, out_key in [
-            ("views", "views"),
-            ("reach", "reach"),
-            ("total_interactions", "interactions"),
-            ("comments", "comments"),
-        ]:
-            breakdown_values = probes.get(raw_name)
-            if breakdown_values:
-                split["paid"][out_key] = breakdown_values.get("AD", 0)
-                split["organic"][out_key] = sum(
-                    value
-                    for key, value in breakdown_values.items()
-                    if key != "AD"
-                )
-        if split["organic"] or split["paid"]:
-            for mode in ("organic", "paid"):
-                part = split[mode]
-                if part.get("reach", 0) > 0 and "interactions" in part:
-                    part["engagement"] = (
-                        part["interactions"] / part["reach"] * 100
-                    )
-            if metrics.get("reach") is not None:
-                split["overlap_reach"] = (
-                    split["organic"].get("reach", 0)
-                    + split["paid"].get("reach", 0)
-                    - metrics["reach"]
-                )
-            week["split"] = split
+        split = reconciled_split(metrics, probes)
+        week["split"] = split
+        for metric, residual in split.get("residual", {}).items():
+            if residual != 0:
+                annotations.append(f"Detalhamento {metric}: diferença não classificada de {residual}; total da conta preservado.")
 
         if metrics.get("reach", 0) > 0 and "interactions" in metrics:
             metrics["engagement"] = (
@@ -1038,49 +1039,7 @@ def normalize_state(state):
             # website_clicks.
             metrics["profile_clicks_source"] = "website_clicks"
 
-        # Seguidores/cliques por origem: só com evidência real.
-        # Pago = instagram_profile_follow do Ads Insights
-        # (atribuído); orgânico = total - pago (derivado). Sem
-        # probe, nenhum split é fabricado. Cliques: cliques no
-        # link do anúncio não são o mesmo universo de
-        # website_clicks (link da bio), então não subtrai: ficam
-        # como métrica própria do recorte pago, e o orgânico de
-        # bio é a soma de BIO_LINK_CLICKED do conteúdo capturado.
-        ads = probes.get("ads_attribution", {})
-        if ads.get("status") == "ok":
-            week.setdefault("split", {"organic": {}, "paid": {}})
-            paid_follows = ads.get("paid_follows")
-            total_follows = metrics.get("new_followers")
-            if (
-                paid_follows is not None
-                and total_follows is not None
-                and paid_follows >= 0
-            ):
-                # A atribuição do Ads Insights credita o follow à
-                # data da impressão/clique e pode incluir follows
-                # ocorridos depois do corte do total da conta
-                # (janela de atribuição), sobretudo em semana
-                # parcial: pago pode passar do total. Mostrar os
-                # dois valores com o desencontro explicitado, em
-                # vez de esconder a quebra.
-                week["split"]["paid"]["new_followers"] = paid_follows
-                week["split"]["organic"]["new_followers"] = (
-                    total_follows - paid_follows
-                )
-                week["split"]["followers_mismatch"] = (
-                    paid_follows - total_follows
-                    if paid_follows > total_follows
-                    else 0
-                )
-                week["split"]["followers_source"] = (
-                    "pago atribuído (Ads Insights "
-                    "instagram_profile_follow); orgânico derivado "
-                    "total - pago"
-                )
-            if ads.get("paid_link_clicks") is not None:
-                week["split"]["paid"]["ad_link_clicks"] = ads[
-                    "paid_link_clicks"
-                ]
+        attach_ads(week["split"], probes.get("ads_attribution", {}))
         highlights = week.get("highlights", [])
         content_follows = [
             item["follows"]
@@ -1135,8 +1094,7 @@ def normalize_state(state):
                     f" Visualizações/alcance de story: "
                     f"{story_views / story_reach:.2f}, contra "
                     "4,56–11,46 nas semanas anteriores e cerca de "
-                    "1,3 no bucket AD: padrão de audiência paga, "
-                    "não de story orgânico."
+                    "1,3 no bucket AD; mudança que exige validação."
                     if story_views
                     else ""
                 )
@@ -1290,6 +1248,14 @@ def weekly_rows(graph, state, account, now, backfill):
                 start,
                 min(stop, today),
             )
+            if not {"views", "reach", "interactions", "comments"} <= metrics.keys():
+                print(f"Aviso: totais incompletos na semana {start_key}; mantendo captura anterior, se existente.")
+                if previous:
+                    continue
+            old_ads = state.get("probes", {}).get(start_key, {}).get("ads_attribution")
+            legacy = state.get("probes", {}).get(start_key, {}).get("ads_attribution_legacy")
+            if legacy or (old_ads and old_ads.get("scope") != "instagram"):
+                probes["ads_attribution_legacy"] = legacy or old_ads
             state["probes"][start_key] = probes
         else:
             metrics = previous.get("metrics", {})
@@ -1393,6 +1359,20 @@ def weekly_rows(graph, state, account, now, backfill):
             "storiesCaptured": len(stories),
             "highlights": top,
         }
+
+        if start == current and end < stop - DAY:
+            prior_start = start - WEEK
+            prior_stop = prior_start + (end - start) + DAY
+            prior_metrics, prior_probes, prior_split = account_metrics(graph, account, prior_start, prior_stop)
+            prior_counts = {}
+            if feed is not None:
+                prior_contents = [item for day, item in feed.values() if prior_start <= day < prior_stop]
+                prior_reels = sum(item.get("media_product_type") == "REELS" for item in prior_contents)
+                prior_counts = {"feed": len(prior_contents), "post": len(prior_contents) - prior_reels, "reel": prior_reels}
+            state["weeks"][start_key]["comparison"] = {
+                "start": prior_start.isoformat(), "end": (prior_stop - DAY).isoformat(),
+                "metrics": prior_metrics, "split": prior_split, "counts": prior_counts,
+            }
 
         if partial:
             state["weeks"][start_key]["collectionWarning"] = (
@@ -1512,6 +1492,7 @@ def refresh_base_if_actions():
 
 
 def main():
+    check_reconciliation()
     parser = argparse.ArgumentParser()
     parser.add_argument("--build-only", action="store_true")
     parser.add_argument(
@@ -1689,3 +1670,4 @@ if __name__ == "__main__":
         main()
     except (GraphError, RuntimeError) as error:
         sys.exit(str(error))
+

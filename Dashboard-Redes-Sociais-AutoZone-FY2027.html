@@ -161,13 +161,17 @@ const viewMetrics=row=>{
     if(Number.isFinite(total.profile_clicks)&&Number.isFinite(paid.ad_link_clicks))
       part.profile_clicks=total.profile_clicks+paid.ad_link_clicks;
     else delete part.profile_clicks;
+    const base=total.followers||total.engagement_base;
+    if(base>0&&Number.isFinite(part.interactions))part.engagement=part.interactions/base*100;
+    else if(row.source!=='P4 publicado')delete part.engagement;
     return part;
   }
   for(const key of ['views','reach','interactions','comments','new_followers'])
     part[key]=traffic==='paid'?paid[key]:residual(total[key],paid[key]);
   if(traffic==='paid')part.profile_clicks=paid.ad_link_clicks;
   else part.profile_clicks=total.profile_clicks;
-  if(part.reach>0&&Number.isFinite(part.interactions))part.engagement=part.interactions/part.reach*100;
+  const base=total.followers||total.engagement_base;
+  if(base>0&&Number.isFinite(part.interactions))part.engagement=part.interactions/base*100;
   return part;
 };
 const metricLabels={new_followers:'Novos seguidores (bruto)',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do site',organic_views:'Visualizações orgânicas'};
@@ -370,7 +374,7 @@ function render(focusGroup){
   const fiscalIdx = fiscalWeeks.findIndex(w => w.start === row.start);
   const priorFull = historical ? rows[rows.indexOf(row)-1] : (fiscalIdx > 0 ? dataFor(fiscalWeeks[fiscalIdx - 1]) : null);
   const priorMatched = row.comparison;
-  const previous = row.end && row.end < row.fiscalEnd && priorMatched ? {...priorMatched,available:true,source:row.source} : priorFull;
+  const previous = row.end && row.end < row.fiscalEnd && priorMatched ? {...priorMatched,metrics:{...priorMatched.metrics,engagement_base:priorMatched.metrics?.engagement_base||priorFull?.metrics?.followers},available:true,source:row.source} : priorFull;
   const comparable = Boolean(row.end && previous?.end && (historical || (row.available && previous.available)) && compare(row,previous));
   buttons('periods','Período',periods,period,value=>{period=value;selected=null;});
   buttons('weeks','Semana',rows.map(item=>({value:item.start,text:item.label,opensOn:historical?null:item.start})),selected,value=>{selected=value;});
@@ -403,7 +407,7 @@ function render(focusGroup){
   const sourceNote=hasAdsContent?'Pago prioriza Ads Insights; impressões de anúncios servem como aproximação das visualizações. Campos sem retorno usam o formato AD do Insights.':'Conteúdo pago: recorte AD do Instagram Insights até o preenchimento pela API de anúncios.';
   const notes=traffic==='organic'?'Orgânico estimado por total do Instagram Insights menos pago. Alcance residual exclui contas alcançadas também por anúncios. '+sourceNote:traffic==='paid'?sourceNote:'Totais de conteúdo e seguidores do Instagram Insights.';
   const sourceFor=(r,key)=>r?.split?.paid_sources?.[key]||(Number.isFinite(paidMetric(r,key))?'AD':'');
-  const compatible=(key)=>traffic==='all'||(key==='engagement'?['reach','interactions'].every(k=>sourceFor(row,k)===sourceFor(previous,k)):sourceFor(row,key)===sourceFor(previous,key));
+  const compatible=(key)=>traffic==='all'||(key==='engagement'?sourceFor(row,'interactions')===sourceFor(previous,'interactions'):sourceFor(row,key)===sourceFor(previous,key));
   const accountCards=()=>accountKeys.map(key=>card(metricLabel(key),curMetrics[key],key,prevMetrics[key],comparable&&key!=='followers'&&compatible(key),false,undefined,deltaSuffix));
   const accountNotes=traffic==='all'?'Base de seguidores é uma captura. Cliques somam os dois canais (perfil e anúncios), sem deduplicação.':traffic==='paid'?'Seguidores e cliques atribuídos pela API de Ads, com posicionamento Instagram. Perdas, saldo e base não têm atribuição por origem.':'Novos seguidores = total − seguidores atribuídos a anúncios. Cliques do perfil são um indicador de canal, não atribuição orgânica; perdas, saldo e base não têm quebra por origem.';
   const next=row.actions||[
@@ -412,7 +416,7 @@ function render(focusGroup){
     'Cruzar as mudanças dos indicadores com o calendário de conteúdo e campanhas.'];
   target.innerHTML='<div class="section-head"><h2 class="section-title">Métricas da semana ('+modeLabel+')</h2>'+trafficHtml+'</div><div class="kpis">'+
     kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable&&compatible(key),false,traffic==='all'?row.reported?.[key]:undefined,deltaSuffix)).join('')+
-    '</div><p class="muted note">'+notes+'</p>'+
+    '</div><p class="muted note">'+notes+' Taxa de engajamento = interações ÷ base de seguidores da conta × 100. Para comparação parcial, usa-se a captura de seguidores da semana anterior.</p>'+
     '<h2 class="section-title">Métricas gerais da conta ('+modeLabel+')</h2><div class="kpis">'+
     accountCards().join('')+
     '</div><p class="muted note">'+accountNotes+'</p>'+ 

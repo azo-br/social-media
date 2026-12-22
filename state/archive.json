@@ -15,7 +15,6 @@
         "profile_button_taps": 0,
         "new_followers": 3114,
         "profile_clicks": 3190,
-        "engagement": 3.082783029047434,
         "organic_views": 250300,
         "followers": 310540,
         "lost_followers": 806,
@@ -24,7 +23,8 @@
         "story_views": 51490,
         "story_reach": 10758,
         "followers_expected": 310540,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 2.76003091389193
       },
       "counts": {
         "feed": 5,
@@ -106,7 +106,7 @@
           "interactions": 5402,
           "comments": 148,
           "new_followers": 1755,
-          "engagement": 12.217020602935523
+          "engagement": 1.7395504604881817
         },
         "paid": {
           "views": 305153,
@@ -115,7 +115,7 @@
           "comments": 36,
           "new_followers": 1359,
           "ad_link_clicks": 7236,
-          "engagement": 1.3553682247627357
+          "engagement": 1.0204804534037482
         },
         "residual": {
           "views": 0,
@@ -149,7 +149,6 @@
         "profile_button_taps": 0,
         "new_followers": 2519,
         "profile_clicks": 2869,
-        "engagement": 1.4706440638369325,
         "organic_views": 147751,
         "followers": 312205,
         "lost_followers": 854,
@@ -158,7 +157,8 @@
         "story_views": 45891,
         "story_reach": 10064,
         "followers_expected": 312205,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 1.6130427123204303
       },
       "counts": {
         "feed": 6,
@@ -253,7 +253,7 @@
           "interactions": 2143,
           "comments": 68,
           "new_followers": 1506,
-          "engagement": 5.233083441185808
+          "engagement": 0.686407969122852
         },
         "paid": {
           "views": 406993,
@@ -262,7 +262,7 @@
           "comments": 52,
           "new_followers": 1013,
           "ad_link_clicks": 8024,
-          "engagement": 0.9595865783922198
+          "engagement": 0.9266347431975784
         },
         "residual": {
           "views": 0,
@@ -296,7 +296,6 @@
         "profile_button_taps": 0,
         "new_followers": 3587,
         "profile_clicks": 3736,
-        "engagement": 1.3630493609137495,
         "organic_views": 221383,
         "followers": 314866,
         "lost_followers": 926,
@@ -305,7 +304,8 @@
         "story_views": 118036,
         "story_reach": 13748,
         "followers_expected": 314866,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 1.8973150483062635
       },
       "counts": {
         "feed": 4,
@@ -374,7 +374,7 @@
           "interactions": 2252,
           "comments": 44,
           "new_followers": 1911,
-          "engagement": 3.7843015342217146
+          "engagement": 0.7152248893179957
         },
         "paid": {
           "views": 514984,
@@ -383,7 +383,7 @@
           "comments": 66,
           "new_followers": 1676,
           "ad_link_clicks": 10255,
-          "engagement": 0.9826465983583835
+          "engagement": 1.1820901589882682
         },
         "residual": {
           "views": 0,
@@ -417,7 +417,6 @@
         "profile_button_taps": 0,
         "new_followers": 3396,
         "profile_clicks": 3748,
-        "engagement": 1.5878813293743392,
         "organic_views": 238341,
         "followers": 317338,
         "lost_followers": 924,
@@ -426,7 +425,8 @@
         "story_views": 106173,
         "story_reach": 11058,
         "followers_expected": 317338,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 2.2194001348719663
       },
       "counts": {
         "feed": 6,
@@ -521,7 +521,7 @@
           "interactions": 2871,
           "comments": 109,
           "new_followers": 1333,
-          "engagement": 5.147836689318821
+          "engagement": 0.9047135861447416
         },
         "paid": {
           "views": 541174,
@@ -530,7 +530,7 @@
           "comments": 70,
           "new_followers": 2063,
           "ad_link_clicks": 10175,
-          "engagement": 1.0758788578973428
+          "engagement": 1.3146865487272246
         },
         "residual": {
           "views": 0,
@@ -564,7 +564,6 @@
         "profile_button_taps": 0,
         "new_followers": 3498,
         "profile_clicks": 3587,
-        "engagement": 1.3193855433041184,
         "organic_views": 193260,
         "followers": 319582,
         "lost_followers": 1254,
@@ -573,7 +572,8 @@
         "story_views": 62586,
         "story_reach": 10447,
         "followers_expected": 319582,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 1.9713250433378602
       },
       "counts": {
         "feed": 4,
@@ -642,7 +642,7 @@
           "interactions": 2549,
           "comments": 71,
           "new_followers": 1379,
-          "engagement": 10.03819950380026
+          "engagement": 0.7976043707092391
         },
         "paid": {
           "views": 589213,
@@ -651,7 +651,7 @@
           "comments": 46,
           "new_followers": 2119,
           "ad_link_clicks": 10953,
-          "engagement": 0.8296800279582927
+          "engagement": 1.1737206726286211
         },
         "residual": {
           "views": 0,
@@ -685,7 +685,6 @@
         "profile_button_taps": 0,
         "new_followers": 3807,
         "profile_clicks": 4075,
-        "engagement": 1.0294362030953992,
         "organic_views": 197624,
         "followers": 322415,
         "lost_followers": 974,
@@ -694,7 +693,8 @@
         "story_views": 90838,
         "story_reach": 18578,
         "followers_expected": 322415,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 1.44099995347611
       },
       "counts": {
         "feed": 4,
@@ -763,7 +763,7 @@
           "interactions": 1626,
           "comments": 25,
           "new_followers": 1799,
-          "engagement": 154.26944971537003
+          "engagement": 0.5043189677899601
         },
         "paid": {
           "views": 573072,
@@ -772,7 +772,7 @@
           "comments": 73,
           "new_followers": 2008,
           "ad_link_clicks": 11800,
-          "engagement": 0.6707220922975785
+          "engagement": 0.9366809856861499
         },
         "residual": {
           "views": 0,
@@ -806,7 +806,6 @@
         "profile_button_taps": 0,
         "new_followers": 5136,
         "profile_clicks": 4263,
-        "engagement": 1.0935642371858463,
         "organic_views": 206321,
         "followers": 326605,
         "lost_followers": 946,
@@ -815,7 +814,8 @@
         "story_views": 85152,
         "story_reach": 12110,
         "followers_expected": 326605,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 2.5853860167480596
       },
       "counts": {
         "feed": 6,
@@ -910,7 +910,7 @@
           "interactions": 2729,
           "comments": 136,
           "new_followers": 1686,
-          "engagement": 13.70668006027122
+          "engagement": 0.835565897643943
         },
         "paid": {
           "views": 1053271,
@@ -919,7 +919,7 @@
           "comments": 89,
           "new_followers": 3450,
           "ad_link_clicks": 21671,
-          "engagement": 0.7597268971238056
+          "engagement": 1.7498201191041167
         },
         "residual": {
           "views": 0,
@@ -953,7 +953,6 @@
         "profile_button_taps": 0,
         "new_followers": 3300,
         "profile_clicks": 3086,
-        "engagement": 1.9116942687629577,
         "organic_views": 188304,
         "followers": 328942,
         "lost_followers": 963,
@@ -962,7 +961,8 @@
         "story_views": 70201,
         "story_reach": 11633,
         "followers_expected": 328942,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 1.6622991287217808
       },
       "counts": {
         "feed": 4,
@@ -1031,7 +1031,7 @@
           "interactions": 3674,
           "comments": 97,
           "new_followers": 2171,
-          "engagement": 273.36309523809524
+          "engagement": 1.1169142280402016
         },
         "paid": {
           "views": 353921,
@@ -1040,7 +1040,7 @@
           "comments": 19,
           "new_followers": 1129,
           "ad_link_clicks": 7672,
-          "engagement": 0.6301701881026398
+          "engagement": 0.5453849006815791
         },
         "residual": {
           "views": 0,
@@ -1074,7 +1074,6 @@
         "profile_button_taps": 0,
         "new_followers": 5888,
         "profile_clicks": 5290,
-        "engagement": 4.669544170859675,
         "organic_views": 403585,
         "followers": 333696,
         "lost_followers": 1134,
@@ -1083,7 +1082,8 @@
         "story_views": 157865,
         "story_reach": 13772,
         "followers_expected": 333696,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 6.377061756808593
       },
       "counts": {
         "feed": 6,
@@ -1178,7 +1178,7 @@
           "interactions": 15601,
           "comments": 533,
           "new_followers": 2048,
-          "engagement": 24.626677190213105
+          "engagement": 4.675213367855773
         },
         "paid": {
           "views": 593540,
@@ -1187,7 +1187,7 @@
           "comments": 117,
           "new_followers": 3840,
           "ad_link_clicks": 16608,
-          "engagement": 1.4473620494993233
+          "engagement": 1.701848388952819
         },
         "residual": {
           "views": 0,
@@ -1224,7 +1224,6 @@
         "profile_button_taps": 0,
         "new_followers": 2284,
         "profile_clicks": 2906,
-        "engagement": 4.232685766552017,
         "organic_views": 237133,
         "followers": 335024,
         "lost_followers": 956,
@@ -1233,7 +1232,8 @@
         "story_views": 107926,
         "story_reach": 11503,
         "followers_expected": 335024,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 2.652048808443574
       },
       "counts": {
         "feed": 7,
@@ -1341,7 +1341,7 @@
           "interactions": 6723,
           "comments": 62,
           "new_followers": 1067,
-          "engagement": 43.93256224269751
+          "engagement": 2.0067219064902813
         },
         "paid": {
           "views": 230377,
@@ -1350,7 +1350,7 @@
           "comments": 38,
           "new_followers": 1217,
           "ad_link_clicks": 5712,
-          "engagement": 1.1109341198596174
+          "engagement": 0.6453269019532929
         },
         "residual": {
           "views": 0,
@@ -1385,7 +1385,6 @@
         "new_followers": 1617,
         "profile_clicks": 2811,
         "organic_views": 197081,
-        "engagement": 3.100631084584903,
         "followers": 335586,
         "lost_followers": 1055,
         "net_followers": 562,
@@ -1393,7 +1392,8 @@
         "story_views": 102834,
         "story_reach": 10801,
         "followers_expected": 335586,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 0.9443182969492172
       },
       "split": {
         "organic": {
@@ -1402,7 +1402,7 @@
           "interactions": 2235,
           "comments": 44,
           "new_followers": 1120,
-          "engagement": 10.876970994744015
+          "engagement": 0.6659991775580626
         },
         "paid": {
           "views": 97026,
@@ -1411,7 +1411,7 @@
           "comments": 14,
           "new_followers": 497,
           "ad_link_clicks": 2350,
-          "engagement": 1.143808859007801
+          "engagement": 0.27831911939115456
         },
         "residual": {
           "views": 0,
@@ -1510,12 +1510,12 @@
         "profile_clicks": 3631,
         "profile_clicks_source": "website_clicks",
         "organic_views": 397903,
-        "engagement": 1.3898105219186696,
         "story_views": 247992,
         "story_reach": 149957,
         "followers": 337549,
         "followers_expected": 337727,
-        "followers_diff": -178
+        "followers_diff": -178,
+        "engagement": 1.8924659827165833
       },
       "split": {
         "organic": {
@@ -1524,9 +1524,9 @@
           "interactions": 3388,
           "comments": 90,
           "new_followers": 1575,
-          "engagement": 1.9583928230799024,
           "content_follows": 10,
-          "content_follows_items": 4
+          "content_follows_items": 4,
+          "engagement": 1.0037061285917006
         },
         "paid": {
           "views": 355769,
@@ -1535,7 +1535,7 @@
           "comments": 33,
           "new_followers": 1486,
           "ad_link_clicks": 8547,
-          "engagement": 1.046638198107678
+          "engagement": 0.8887598541248826
         },
         "residual": {
           "views": 0,
@@ -1840,7 +1840,6 @@
         "profile_button_taps": 0,
         "new_followers": 4050,
         "profile_clicks": 4443,
-        "engagement": 2.7576920411790375,
         "organic_views": 345488,
         "followers": 308232,
         "lost_followers": 798,
@@ -1849,7 +1848,8 @@
         "story_views": 130337,
         "story_reach": 11744,
         "followers_expected": 308232,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 4.777245711022866
       },
       "counts": {
         "feed": 5,
@@ -1929,7 +1929,8 @@
           "views": 402651,
           "interactions": 10447,
           "comments": 78,
-          "new_followers": 1832
+          "new_followers": 1832,
+          "engagement": 3.3893301149783275
         },
         "paid": {
           "views": 788468,
@@ -1938,7 +1939,7 @@
           "comments": 57,
           "new_followers": 2218,
           "ad_link_clicks": 12351,
-          "engagement": 0.7920315479606761
+          "engagement": 1.3879155960445377
         },
         "residual": {
           "views": 0,
@@ -1973,13 +1974,13 @@
         "new_followers": 4893,
         "profile_clicks": 5382,
         "organic_views": 245739,
-        "engagement": 1.2202153064360945,
         "followers": 297310,
         "lost_followers": 860,
         "net_followers": 4033,
         "profile_clicks_source": "website_clicks",
         "story_views": 108488,
-        "story_reach": 17024
+        "story_reach": 17024,
+        "engagement": 2.2565672194006257
       },
       "counts": {
         "feed": 6,
@@ -2074,7 +2075,7 @@
           "interactions": 3269,
           "comments": 138,
           "new_followers": 2278,
-          "engagement": 9.07626953938418
+          "engagement": 1.0995257475362417
         },
         "paid": {
           "views": 658650,
@@ -2083,7 +2084,7 @@
           "comments": 69,
           "new_followers": 2615,
           "ad_link_clicks": 12639,
-          "engagement": 0.6695160022109599
+          "engagement": 1.157041471864384
         },
         "residual": {
           "views": 0,
@@ -2118,7 +2119,6 @@
         "new_followers": 4870,
         "profile_clicks": 5218,
         "organic_views": 402651,
-        "engagement": 1.171165782664817,
         "followers": 301233,
         "lost_followers": 947,
         "net_followers": 3923,
@@ -2126,7 +2126,8 @@
         "story_views": 272403,
         "story_reach": 40874,
         "followers_expected": 301233,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 2.0150514717842998
       },
       "counts": {
         "feed": 4,
@@ -2195,7 +2196,7 @@
           "interactions": 2432,
           "comments": 47,
           "new_followers": 2415,
-          "engagement": 3.574683246611988
+          "engagement": 0.8073484644776635
         },
         "paid": {
           "views": 571627,
@@ -2204,7 +2205,7 @@
           "comments": 63,
           "new_followers": 2455,
           "ad_link_clicks": 11559,
-          "engagement": 0.8079901744130522
+          "engagement": 1.2077030073066364
         },
         "residual": {
           "views": 0,
@@ -2239,7 +2240,6 @@
         "new_followers": 4519,
         "profile_clicks": 4579,
         "organic_views": 237008,
-        "engagement": 2.4338300601993486,
         "followers": 304980,
         "lost_followers": 772,
         "net_followers": 3747,
@@ -2247,7 +2247,8 @@
         "story_views": 95838,
         "story_reach": 11625,
         "followers_expected": 304980,
-        "followers_diff": 0
+        "followers_diff": 0,
+        "engagement": 4.043215948586792
       },
       "counts": {
         "feed": 5,
@@ -2329,7 +2330,7 @@
           "interactions": 9151,
           "comments": 152,
           "new_followers": 1938,
-          "engagement": 32.98608607886958
+          "engagement": 3.0005246245655455
         },
         "paid": {
           "views": 630331,
@@ -2338,7 +2339,7 @@
           "comments": 61,
           "new_followers": 2581,
           "ad_link_clicks": 11454,
-          "engagement": 0.6640106241699867
+          "engagement": 1.0426913240212472
         },
         "residual": {
           "views": 0,
@@ -2377,12 +2378,12 @@
         "profile_clicks": 1249,
         "profile_clicks_source": "website_clicks",
         "organic_views": 63943,
-        "engagement": 1.0050710723805907,
         "story_views": 39586,
         "story_reach": 11928,
         "followers": 338359,
         "followers_expected": 338163,
-        "followers_diff": 196
+        "followers_diff": 196,
+        "engagement": 0.4223324930029939
       },
       "split": {
         "organic": {
@@ -2391,9 +2392,9 @@
           "interactions": 504,
           "comments": 18,
           "new_followers": 380,
-          "engagement": 3.602315774426417,
           "content_follows": 3,
-          "content_follows_items": 11
+          "content_follows_items": 11,
+          "engagement": 0.14895421726627636
         },
         "paid": {
           "views": 135688,
@@ -2402,7 +2403,7 @@
           "comments": 13,
           "new_followers": 531,
           "ad_link_clicks": 3597,
-          "engagement": 0.7215964052797454
+          "engagement": 0.2733782757367175
         },
         "residual": {
           "views": 0,
@@ -2644,9 +2645,10 @@
           "profile_clicks": 929,
           "profile_clicks_source": "website_clicks",
           "organic_views": 248323,
-          "engagement": 0.7842411055299645,
           "story_views": 205714,
-          "story_reach": 141891
+          "story_reach": 141891,
+          "engagement_base": 337549,
+          "engagement": 0.5018530642958503
         },
         "split": {
           "organic": {
@@ -2655,7 +2657,7 @@
             "interactions": 1099,
             "comments": 29,
             "new_followers": 463,
-            "engagement": 0.6889504632706027
+            "engagement": 0.3255823598944153
           },
           "paid": {
             "views": 61349,
@@ -2664,7 +2666,7 @@
             "comments": 3,
             "new_followers": 235,
             "ad_link_clicks": 1239,
-            "engagement": 1.0533397064811374
+            "engagement": 0.17627070440143505
           },
           "residual": {
             "views": 0,

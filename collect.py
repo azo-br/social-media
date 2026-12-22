@@ -198,10 +198,7 @@ def reconciled_split(metrics, probes):
                 split["overlap_reach"] = difference
             else:
                 split["residual"][key] = -difference
-    for mode in ("organic", "paid"):
-        part = split[mode]
-        if part.get("reach", 0) > 0 and "interactions" in part:
-            part["engagement"] = part["interactions"] / part["reach"] * 100
+    apply_engagement(metrics, split)
     return split
 
 
@@ -213,11 +210,16 @@ def reconcile_ads_metrics(split, metrics):
             split["organic"][key] = total - paid
         else:
             split["organic"].pop(key, None)
-    for mode in ("organic", "paid"):
-        part = split[mode]
+    apply_engagement(metrics, split)
+
+
+def apply_engagement(metrics, split):
+    """Use the same account follower base for all traffic origins."""
+    base = metrics.get("followers") or metrics.get("engagement_base")
+    for part in (metrics, split["organic"], split["paid"]):
         part.pop("engagement", None)
-        if part.get("reach", 0) > 0 and "interactions" in part:
-            part["engagement"] = part["interactions"] / part["reach"] * 100
+        if isinstance(base, int) and base > 0 and isinstance(part.get("interactions"), int):
+            part["engagement"] = part["interactions"] / base * 100
 
 
 def attach_ads(split, ads):
@@ -363,11 +365,6 @@ def account_metrics(graph, account, start, stop):
             value
             for key, value in buckets.items()
             if key != "AD"
-        )
-
-    if metrics.get("reach", 0) > 0 and "interactions" in metrics:
-        metrics["engagement"] = (
-            metrics["interactions"] / metrics["reach"] * 100
         )
 
     split = reconciled_split(metrics, probes)
@@ -1070,11 +1067,6 @@ def normalize_state(state):
             if residual != 0:
                 annotations.append(f"Detalhamento {metric}: diferença não classificada de {residual}; total da conta preservado.")
 
-        if metrics.get("reach", 0) > 0 and "interactions" in metrics:
-            metrics["engagement"] = (
-                metrics["interactions"] / metrics["reach"] * 100
-            )
-
         follows = probes.get("follows_and_unfollows", {})
         for lost_key in ("NON_FOLLOWER", "UNFOLLOW", "UNFOLLOWER"):
             if lost_key in follows:
@@ -1095,6 +1087,13 @@ def normalize_state(state):
 
         attach_ads(week["split"], probes.get("ads_attribution", {}))
         reconcile_ads_metrics(week["split"], metrics)
+        comparison = week.get("comparison")
+        if comparison:
+            cm = comparison.get("metrics", {})
+            prior = weeks.get(comparison.get("start"), {}).get("metrics", {})
+            if not cm.get("followers") and prior.get("followers"):
+                cm["engagement_base"] = prior["followers"]
+            apply_engagement(cm, comparison.get("split", {"organic": {}, "paid": {}}))
         highlights = week.get("highlights", [])
         content_follows = [
             item["follows"]

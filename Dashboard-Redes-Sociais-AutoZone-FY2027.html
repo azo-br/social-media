@@ -158,6 +158,7 @@ const viewMetrics=row=>{
   const part={};
   if(traffic==='all'){
     Object.assign(part,total);
+    part.reach=Number.isFinite(total.viewers)?total.viewers:undefined;
     part.ad_link_clicks=paid.ad_link_clicks;
     const base=total.followers||total.engagement_base;
     if(base>0&&Number.isFinite(part.interactions))part.engagement=part.interactions/base*100;
@@ -181,7 +182,7 @@ const viewMetrics=row=>{
   return part;
 };
 const metricLabels={new_followers:'Novos seguidores (bruto)',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do site',organic_views:'Visualizações orgânicas'};
-const metricLabel=key=>key==='reach'&&traffic==='organic'?'Alcance orgânico':key==='ad_link_clicks'?'Cliques em links de anúncios (posic. Instagram)':key==='profile_clicks'?(traffic==='organic'?'Cliques no link do perfil (origem não segregada)':'Cliques no link do perfil'):key==='new_followers'&&traffic==='paid'?'Seguidores atribuídos a anúncios (total conta)':key==='new_followers'&&traffic==='organic'?'Novos seguidores orgânicos (derivado)':metricLabels[key];
+const metricLabel=key=>key==='reach'&&traffic==='all'?'Visualizadores':key==='reach'&&traffic==='organic'?'Alcance orgânico':key==='ad_link_clicks'?'Cliques em links de anúncios (posic. Instagram)':key==='profile_clicks'?(traffic==='organic'?'Cliques no link do perfil (origem não segregada)':'Cliques no link do perfil'):key==='new_followers'&&traffic==='paid'?'Seguidores atribuídos a anúncios (total conta)':key==='new_followers'&&traffic==='organic'?'Novos seguidores orgânicos (derivado)':metricLabels[key];
 const countLabels={feed:'Publicações no feed',post:'Posts (sem Reels)',reel:'Reels',stories:'Stories capturados'};
 const int=new Intl.NumberFormat('pt-BR');
 const decimal=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -414,7 +415,7 @@ function render(focusGroup){
 
   const sourceNote='Visualizações, alcance, interações e comentários (orgânico e anúncios) usam a quebra por formato (media_product_type) do Instagram Insights, numa única API.';
   const conflict=Number.isFinite(row.metrics?.reach)&&Number.isFinite(paidMetric(row,'reach'))&&paidMetric(row,'reach')>row.metrics.reach;
-  const notes=(traffic==='organic'?'Alcance orgânico: soma dos formatos sem AD do Instagram Insights, sem deduplicação entre formatos; pode incluir conteúdo impulsionado classificado fora do bucket AD. '+sourceNote:traffic==='paid'?sourceNote:'Totais de conteúdo e seguidores do Instagram Insights.')+(conflict?' Alcance pago excede o total deduplicado da conta.':'');
+  const notes=(traffic==='organic'?'Alcance orgânico: soma dos formatos sem AD do Instagram Insights, sem deduplicação entre formatos; pode incluir conteúdo impulsionado classificado fora do bucket AD. '+sourceNote:traffic==='paid'?sourceNote:'Totais de conteúdo e seguidores do Instagram Insights. Visualizadores: métrica viewers da Meta; semanas sem histórico confirmado ficam indisponíveis.')+(conflict&&traffic!=='all'?' Alcance pago excede o total deduplicado da conta.':'');
   const sourceFor=(r,key)=>r?.split?.paid_sources?.[key]||(Number.isFinite(paidMetric(r,key))?'AD':'');
   const compatible=(key)=>key==='views'?Number.isFinite(row.metrics?.organic_views)&&Number.isFinite(previous?.metrics?.organic_views):key==='reach'&&traffic==='organic'?row.split?.organic_sources?.reach==='media_product_type_non_ad'&&previous?.split?.organic_sources?.reach==='media_product_type_non_ad':key==='ad_link_clicks'?sourceFor(row,key)===sourceFor(previous,key):key==='profile_clicks'?(row.metrics?.profile_clicks_source===previous?.metrics?.profile_clicks_source):traffic==='all'||(key==='engagement'?sourceFor(row,'interactions')===sourceFor(previous,'interactions'):sourceFor(row,key)===sourceFor(previous,key));
   const accountCards=()=>accountKeys().map(key=>card(metricLabel(key),curMetrics[key],key,prevMetrics[key],comparable&&key!=='followers'&&compatible(key),false,undefined,deltaSuffix));
@@ -426,7 +427,7 @@ function render(focusGroup){
   const reachAnomaly=traffic==='organic'&&row.anomalies?.organic_reach?row.anomalies.organic_reach:null;
   const reachWarning=reachAnomaly?'⚠ Story fora da curva: '+int.format(reachAnomaly.story_reach)+' vs mediana '+int.format(reachAnomaly.median_story_reach)+' (provável entrega paga)':null;
   target.innerHTML='<div class="section-head"><h2 class="section-title">Métricas da semana ('+modeLabel+')</h2>'+trafficHtml+'</div><div class="kpis">'+
-    kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable&&compatible(key),false,traffic==='all'?row.reported?.[key]:undefined,deltaSuffix,undefined,key==='reach'?reachWarning:undefined)).join('')+
+    kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable&&compatible(key),false,traffic==='all'&&key!=='reach'?row.reported?.[key]:undefined,deltaSuffix,undefined,key==='reach'?reachWarning:undefined)).join('')+
     '</div><p class="muted note">'+notes+' Taxa de engajamento = interações ÷ base de seguidores da conta × 100. Para comparação parcial, usa-se a captura de seguidores da semana anterior.</p>'+
     '<h2 class="section-title">Métricas gerais da conta ('+modeLabel+')</h2><div class="kpis">'+
     accountCards().join('')+
@@ -447,7 +448,7 @@ function render(focusGroup){
     highlights(row))+
     (row.annotations?.length?(traffic==='all'||traffic==='organic'?'<h2 class="section-title">Anotações da semana</h2><div class="card highlight"><ul>'+row.annotations.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':'<h2 class="section-title">Anotações da semana</h2><p class="empty">Consulte as anotações na visão Todos ou Orgânico.</p>'):'')+
     '<h2 class="section-title">Histórico ('+modeLabel+')</h2>'+history(rows,row)+
-    '<p class="muted note">Não some alcance entre semanas. O alcance orgânico soma formatos, sem deduplicação entre eles; o total da conta é deduplicado dentro de cada semana.</p>'+
+    '<p class="muted note">Não some alcance entre semanas. O alcance orgânico soma formatos, sem deduplicação entre eles; em Todos, a métrica Visualizadores representa pessoas únicas estimadas pela Meta dentro de cada semana.</p>'+
     '<h2 class="section-title">Próximos passos</h2><div class="card highlight"><ul>'+next.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>';
   bindTraffic();
 }

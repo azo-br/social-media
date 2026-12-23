@@ -10,7 +10,7 @@
       "metrics": {
         "views": 582673,
         "reach": 278028,
-        "interactions": 8571,
+        "interactions": 9253,
         "comments": 184,
         "profile_button_taps": 0,
         "new_followers": 3114,
@@ -26,12 +26,17 @@
         "followers_diff": 0,
         "viewers": 286815,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 2.76003091389193
+        "interactions_api": 8571,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.979648354479294
       },
       "counts": {
-        "feed": 5,
+        "feed": 8,
         "post": 3,
-        "reel": 2
+        "reel": 2,
+        "feed_owned": 5,
+        "collaborations": 3,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -121,7 +126,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 682,
           "comments": 0
         },
         "organic_sources": {
@@ -133,7 +138,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 682; total da conta preservado."
+      ]
     },
     "2026-10-04": {
       "start": "2026-10-04",
@@ -145,7 +154,7 @@
       "metrics": {
         "views": 630975,
         "reach": 342435,
-        "interactions": 5036,
+        "interactions": 5336,
         "comments": 120,
         "profile_button_taps": 0,
         "new_followers": 2519,
@@ -161,12 +170,17 @@
         "followers_diff": 0,
         "viewers": 334627,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 1.6130427123204303
+        "interactions_api": 5036,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 1.7091334219503211
       },
       "counts": {
-        "feed": 6,
+        "feed": 7,
         "post": 6,
-        "reel": 0
+        "reel": 0,
+        "feed_owned": 6,
+        "collaborations": 1,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -269,7 +283,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 300,
           "comments": 0
         },
         "organic_sources": {
@@ -281,7 +295,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 300; total da conta preservado."
+      ]
     },
     "2026-10-11": {
       "start": "2026-10-11",
@@ -293,7 +311,7 @@
       "metrics": {
         "views": 852941,
         "reach": 438282,
-        "interactions": 5974,
+        "interactions": 6323,
         "comments": 110,
         "profile_button_taps": 0,
         "new_followers": 3587,
@@ -309,12 +327,17 @@
         "followers_diff": 0,
         "viewers": 452069,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 1.8973150483062635
+        "interactions_api": 5974,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.0081558504252603
       },
       "counts": {
-        "feed": 4,
+        "feed": 5,
         "post": 3,
-        "reel": 1
+        "reel": 1,
+        "feed_owned": 4,
+        "collaborations": 1,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -391,7 +414,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 349,
           "comments": 0
         },
         "organic_sources": {
@@ -403,7 +426,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 349; total da conta preservado."
+      ]
     },
     "2026-10-18": {
       "start": "2026-10-18",
@@ -415,7 +442,7 @@
       "metrics": {
         "views": 837876,
         "reach": 443547,
-        "interactions": 7043,
+        "interactions": 7325,
         "comments": 179,
         "profile_button_taps": 0,
         "new_followers": 3396,
@@ -431,12 +458,17 @@
         "followers_diff": 0,
         "viewers": 439133,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 2.2194001348719663
+        "interactions_api": 7043,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.3082643742634037
       },
       "counts": {
-        "feed": 6,
+        "feed": 12,
         "post": 4,
-        "reel": 2
+        "reel": 2,
+        "feed_owned": 6,
+        "collaborations": 6,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -539,7 +571,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 282,
           "comments": 0
         },
         "organic_sources": {
@@ -551,7 +583,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 282; total da conta preservado."
+      ]
     },
     "2026-10-25": {
       "start": "2026-10-25",
@@ -563,7 +599,7 @@
       "metrics": {
         "views": 811118,
         "reach": 477495,
-        "interactions": 6300,
+        "interactions": 6614,
         "comments": 117,
         "profile_button_taps": 0,
         "new_followers": 3498,
@@ -579,12 +615,17 @@
         "followers_diff": 0,
         "viewers": 468484,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 1.9713250433378602
+        "interactions_api": 6300,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.0695783867677155
       },
       "counts": {
-        "feed": 4,
+        "feed": 10,
         "post": 3,
-        "reel": 1
+        "reel": 1,
+        "feed_owned": 4,
+        "collaborations": 6,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -661,7 +702,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 314,
           "comments": 0
         },
         "organic_sources": {
@@ -673,7 +714,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 314; total da conta preservado."
+      ]
     },
     "2026-11-01": {
       "start": "2026-11-01",
@@ -685,7 +730,7 @@
       "metrics": {
         "views": 810235,
         "reach": 451315,
-        "interactions": 4646,
+        "interactions": 4853,
         "comments": 98,
         "profile_button_taps": 0,
         "new_followers": 3807,
@@ -701,12 +746,17 @@
         "followers_diff": 0,
         "viewers": 471934,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 1.44099995347611
+        "interactions_api": 4646,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 1.5052029217002931
       },
       "counts": {
-        "feed": 4,
+        "feed": 5,
         "post": 4,
-        "reel": 0
+        "reel": 0,
+        "feed_owned": 4,
+        "collaborations": 1,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -783,7 +833,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 207,
           "comments": 0
         },
         "organic_sources": {
@@ -795,7 +845,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 207; total da conta preservado."
+      ]
     },
     "2026-11-08": {
       "start": "2026-11-08",
@@ -807,7 +861,7 @@
       "metrics": {
         "views": 1338389,
         "reach": 772154,
-        "interactions": 8444,
+        "interactions": 8892,
         "comments": 225,
         "profile_button_taps": 0,
         "new_followers": 5136,
@@ -823,12 +877,17 @@
         "followers_diff": 0,
         "viewers": 760312,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 2.5853860167480596
+        "interactions_api": 8444,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.722554767991917
       },
       "counts": {
-        "feed": 6,
+        "feed": 10,
         "post": 3,
-        "reel": 3
+        "reel": 3,
+        "feed_owned": 6,
+        "collaborations": 4,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -931,7 +990,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 448,
           "comments": 0
         },
         "organic_sources": {
@@ -943,7 +1002,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 448; total da conta preservado."
+      ]
     },
     "2026-11-15": {
       "start": "2026-11-15",
@@ -955,7 +1018,7 @@
       "metrics": {
         "views": 541141,
         "reach": 286029,
-        "interactions": 5468,
+        "interactions": 6707,
         "comments": 116,
         "profile_button_taps": 0,
         "new_followers": 3300,
@@ -971,12 +1034,17 @@
         "followers_diff": 0,
         "viewers": 266569,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 1.6622991287217808
+        "interactions_api": 5468,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.038961275848022
       },
       "counts": {
-        "feed": 4,
+        "feed": 6,
         "post": 3,
-        "reel": 1
+        "reel": 1,
+        "feed_owned": 4,
+        "collaborations": 2,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -1053,7 +1121,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 1239,
           "comments": 0
         },
         "organic_sources": {
@@ -1065,7 +1133,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 1239; total da conta preservado."
+      ]
     },
     "2026-11-22": {
       "start": "2026-11-22",
@@ -1077,7 +1149,7 @@
       "metrics": {
         "views": 1054730,
         "reach": 455719,
-        "interactions": 21280,
+        "interactions": 22493,
         "comments": 650,
         "profile_button_taps": 0,
         "new_followers": 5888,
@@ -1093,12 +1165,17 @@
         "followers_diff": 0,
         "viewers": 419878,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 6.377061756808593
+        "interactions_api": 21280,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 6.7405662639048725
       },
       "counts": {
-        "feed": 6,
+        "feed": 9,
         "post": 5,
-        "reel": 1
+        "reel": 1,
+        "feed_owned": 6,
+        "collaborations": 3,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -1201,7 +1278,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 1213,
           "comments": 0
         },
         "organic_sources": {
@@ -1215,6 +1292,8 @@
         "ads_scope": "instagram"
       },
       "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 1213; total da conta preservado.",
         "Live na semana: 328 interações e 302 comentários de live entram nos KPIs, sem card correspondente nos Destaques."
       ]
     },
@@ -1228,7 +1307,7 @@
       "metrics": {
         "views": 472216,
         "reach": 209914,
-        "interactions": 8885,
+        "interactions": 9236,
         "comments": 100,
         "profile_button_taps": 0,
         "new_followers": 2284,
@@ -1244,12 +1323,17 @@
         "followers_diff": 0,
         "viewers": 219256,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 2.652048808443574
+        "interactions_api": 8885,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.7568174220354362
       },
       "counts": {
         "feed": 7,
         "post": 4,
-        "reel": 3
+        "reel": 3,
+        "feed_owned": 7,
+        "collaborations": 0,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -1365,7 +1449,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 351,
           "comments": 0
         },
         "organic_sources": {
@@ -1377,7 +1461,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 351; total da conta preservado."
+      ]
     },
     "2026-12-06": {
       "start": "2026-12-06",
@@ -1389,7 +1477,7 @@
       "metrics": {
         "views": 296757,
         "reach": 102205,
-        "interactions": 3169,
+        "interactions": 3415,
         "comments": 58,
         "profile_button_taps": 0,
         "new_followers": 1617,
@@ -1405,7 +1493,9 @@
         "followers_diff": 0,
         "viewers": 106691,
         "viewers_source": "meta_business_suite_verified",
-        "engagement": 0.9443182969492172
+        "interactions_api": 3169,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 1.0176229044119838
       },
       "split": {
         "organic": {
@@ -1427,7 +1517,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 246,
           "comments": 0
         },
         "organic_sources": {
@@ -1441,9 +1531,12 @@
         "ads_scope": "instagram"
       },
       "counts": {
-        "feed": 4,
+        "feed": 5,
         "post": 3,
-        "reel": 1
+        "reel": 1,
+        "feed_owned": 4,
+        "collaborations": 1,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -1499,6 +1592,10 @@
           "interactions": 36,
           "shares": 3
         }
+      ],
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 246; total da conta preservado."
       ]
     },
     "2026-12-13": {
@@ -1511,7 +1608,7 @@
       "metrics": {
         "views": 780921,
         "reach": 459631,
-        "interactions": 6388,
+        "interactions": 7104,
         "comments": 123,
         "profile_button_taps": 0,
         "viewers": 457992,
@@ -1526,7 +1623,9 @@
         "followers": 337549,
         "followers_expected": 337727,
         "followers_diff": -178,
-        "engagement": 1.8924659827165833
+        "interactions_api": 6388,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.104583334567722
       },
       "split": {
         "organic": {
@@ -1550,7 +1649,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 716,
           "comments": 0
         },
         "organic_sources": {
@@ -1564,10 +1663,15 @@
         "ads_scope": "instagram"
       },
       "counts": {
-        "feed": 7,
+        "feed": 10,
         "post": 4,
         "reel": 3,
-        "stories": 12
+        "stories": 12,
+        "feed_owned": 7,
+        "collaborations": 3,
+        "stories_total": 27,
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "stories_total_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 12,
       "highlights": [
@@ -1831,6 +1935,8 @@
         }
       ],
       "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 716; total da conta preservado.",
         "Alcance de story fora da curva: 149957 pessoas contra mediana de 11633 nas semanas anteriores. Visualizações/alcance de story: 1.65, contra 4,56–11,46 nas semanas anteriores e cerca de 1,3 no bucket AD; mudança que exige validação. Hipótese a confirmar na Meta: anúncio em placement de Stories ou story impulsionado classificado no bucket STORY do breakdown media_product_type, em vez de AD. Os stories orgânicos capturados na semana somam só uma fração dessas visualizações. Sem causa afirmada; probes reach_by_follow_type e views_by_follower_type gravam a evidência nas próximas coletas.",
         "Base de seguidores é captura dentro da semana, não fechamento de sábado: base anterior + líquido = 337727, captura exibida 337549 (diferença de -178)."
       ],
@@ -1852,7 +1958,7 @@
       "metrics": {
         "views": 1191119,
         "reach": 533961,
-        "interactions": 14725,
+        "interactions": 15457,
         "comments": 135,
         "profile_button_taps": 0,
         "new_followers": 4050,
@@ -1866,12 +1972,19 @@
         "story_reach": 11744,
         "followers_expected": 308232,
         "followers_diff": 0,
-        "engagement": 4.777245711022866
+        "viewers": 552166,
+        "viewers_source": "meta_business_suite_verified",
+        "interactions_api": 14725,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 5.014729165044511
       },
       "counts": {
-        "feed": 5,
+        "feed": 13,
         "post": 3,
-        "reel": 2
+        "reel": 2,
+        "feed_owned": 5,
+        "collaborations": 8,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -1961,7 +2074,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 732,
           "comments": 0
         },
         "organic_sources": {
@@ -1973,7 +2086,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 732; total da conta preservado."
+      ]
     },
     "2026-08-30": {
       "start": "2026-08-30",
@@ -1985,7 +2102,7 @@
       "metrics": {
         "views": 971283,
         "reach": 549821,
-        "interactions": 6709,
+        "interactions": 7325,
         "comments": 207,
         "profile_button_taps": 0,
         "new_followers": 4893,
@@ -1997,12 +2114,19 @@
         "profile_clicks_source": "website_clicks",
         "story_views": 108488,
         "story_reach": 17024,
-        "engagement": 2.2565672194006257
+        "viewers": 533187,
+        "viewers_source": "meta_business_suite_verified",
+        "interactions_api": 6709,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.4637583666879688
       },
       "counts": {
-        "feed": 6,
+        "feed": 9,
         "post": 4,
-        "reel": 2
+        "reel": 2,
+        "feed_owned": 6,
+        "collaborations": 3,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -2105,7 +2229,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 616,
           "comments": 0
         },
         "organic_sources": {
@@ -2117,7 +2241,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 616; total da conta preservado."
+      ]
     },
     "2026-09-06": {
       "start": "2026-09-06",
@@ -2129,7 +2257,7 @@
       "metrics": {
         "views": 1022158,
         "reach": 518287,
-        "interactions": 6070,
+        "interactions": 6352,
         "comments": 110,
         "profile_button_taps": 0,
         "new_followers": 4870,
@@ -2143,12 +2271,19 @@
         "story_reach": 40874,
         "followers_expected": 301233,
         "followers_diff": 0,
-        "engagement": 2.0150514717842998
+        "viewers": 518180,
+        "viewers_source": "meta_business_suite_verified",
+        "interactions_api": 6070,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 2.1086667131423185
       },
       "counts": {
-        "feed": 4,
+        "feed": 5,
         "post": 4,
-        "reel": 0
+        "reel": 0,
+        "feed_owned": 4,
+        "collaborations": 1,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -2225,7 +2360,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 282,
           "comments": 0
         },
         "organic_sources": {
@@ -2237,7 +2372,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 282; total da conta preservado."
+      ]
     },
     "2026-09-13": {
       "start": "2026-09-13",
@@ -2249,7 +2388,7 @@
       "metrics": {
         "views": 919924,
         "reach": 506650,
-        "interactions": 12331,
+        "interactions": 12823,
         "comments": 213,
         "profile_button_taps": 0,
         "new_followers": 4519,
@@ -2263,12 +2402,19 @@
         "story_reach": 11625,
         "followers_expected": 304980,
         "followers_diff": 0,
-        "engagement": 4.043215948586792
+        "viewers": 513036,
+        "viewers_source": "meta_business_suite_verified",
+        "interactions_api": 12331,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 4.204538002491966
       },
       "counts": {
-        "feed": 5,
+        "feed": 9,
         "post": 3,
-        "reel": 2
+        "reel": 2,
+        "feed_owned": 5,
+        "collaborations": 4,
+        "feed_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -2358,7 +2504,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 492,
           "comments": 0
         },
         "organic_sources": {
@@ -2370,7 +2516,11 @@
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
-      }
+      },
+      "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 492; total da conta preservado."
+      ]
     },
     "2026-12-20": {
       "start": "2026-12-20",
@@ -2382,7 +2532,7 @@
       "metrics": {
         "views": 299667,
         "reach": 201375,
-        "interactions": 2040,
+        "interactions": 2177,
         "comments": 51,
         "profile_button_taps": 0,
         "viewers": 207350,
@@ -2397,7 +2547,9 @@
         "followers": 338686,
         "followers_expected": 338438,
         "followers_diff": 248,
-        "engagement": 0.6023278198685508
+        "interactions_api": 2040,
+        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "engagement": 0.6427782665950172
       },
       "split": {
         "organic": {
@@ -2421,7 +2573,7 @@
         },
         "residual": {
           "views": 0,
-          "interactions": 0,
+          "interactions": 137,
           "comments": 0
         },
         "organic_sources": {
@@ -2438,7 +2590,12 @@
         "feed": 3,
         "post": 1,
         "reel": 2,
-        "stories": 12
+        "stories": 12,
+        "feed_owned": 3,
+        "collaborations": 0,
+        "stories_total": 12,
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "stories_total_source": "meta_business_suite_verified_2026_12_23"
       },
       "storiesCaptured": 12,
       "highlights": [
@@ -2737,6 +2894,8 @@
       },
       "collectionWarning": "Fechamento sujeito a atraso da Meta",
       "annotations": [
+        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
+        "Detalhamento interactions: diferença não classificada de 137; total da conta preservado.",
         "Base de seguidores é captura dentro da semana, não fechamento de sábado: base anterior + líquido = 338438, captura exibida 338686 (diferença de 248)."
       ]
     }

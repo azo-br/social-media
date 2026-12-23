@@ -174,7 +174,7 @@ const viewMetrics=row=>{
           ?(row.split?.organic_sources?.reach==='media_product_type_non_ad'?row.split.organic.reach:undefined)
           :(key==='interactions'||key==='comments')&&Number.isFinite(row.split?.organic?.[key])
             ?row.split.organic[key]
-            :residual(total[key],paid[key]);
+            :residual(key==='interactions'?(total.interactions_api??total.interactions):total[key],paid[key]);
   if(traffic==='paid')part.ad_link_clicks=paid.ad_link_clicks;
   else part.profile_clicks=total.profile_clicks;
   const base=total.followers||total.engagement_base;
@@ -183,7 +183,7 @@ const viewMetrics=row=>{
 };
 const metricLabels={new_followers:'Novos seguidores (bruto)',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do site',organic_views:'Visualizações orgânicas'};
 const metricLabel=key=>key==='reach'&&traffic==='all'?'Visualizadores':key==='reach'&&traffic==='organic'?'Alcance orgânico':key==='ad_link_clicks'?'Cliques em links de anúncios (posic. Instagram)':key==='profile_clicks'?(traffic==='organic'?'Cliques no link do perfil (origem não segregada)':'Cliques no link do perfil'):key==='new_followers'&&traffic==='paid'?'Seguidores atribuídos a anúncios (total conta)':key==='new_followers'&&traffic==='organic'?'Novos seguidores orgânicos (derivado)':metricLabels[key];
-const countLabels={feed:'Publicações no feed',post:'Posts (sem Reels)',reel:'Reels',stories:'Stories capturados'};
+const countLabels={feed:'Publicações no feed',feed_owned:'Publicações próprias',collaborations:'Colaborações',post:'Posts próprios (sem Reels)',reel:'Reels próprios',stories_total:'Stories publicados (Meta)',stories:'Stories capturados'};
 const int=new Intl.NumberFormat('pt-BR');
 const decimal=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -415,7 +415,7 @@ function render(focusGroup){
 
   const sourceNote='Visualizações, alcance, interações e comentários (orgânico e anúncios) usam a quebra por formato (media_product_type) do Instagram Insights, numa única API.';
   const conflict=Number.isFinite(row.metrics?.reach)&&Number.isFinite(paidMetric(row,'reach'))&&paidMetric(row,'reach')>row.metrics.reach;
-  const notes=(traffic==='organic'?'Alcance orgânico: soma dos formatos sem AD do Instagram Insights, sem deduplicação entre formatos; pode incluir conteúdo impulsionado classificado fora do bucket AD. '+sourceNote:traffic==='paid'?sourceNote:'Totais de conteúdo e seguidores do Instagram Insights. Visualizadores: métrica viewers da Meta; semanas sem histórico confirmado ficam indisponíveis.')+(conflict&&traffic!=='all'?' Alcance pago excede o total deduplicado da conta.':'');
+  const notes=(traffic==='organic'?'Alcance orgânico: soma dos formatos sem AD do Instagram Insights, sem deduplicação entre formatos; pode incluir conteúdo impulsionado classificado fora do bucket AD. '+sourceNote:traffic==='paid'?sourceNote:'Totais de conteúdo e seguidores do Instagram Insights. Visualizadores: métrica viewers da Meta.')+(traffic==='all'&&row.metrics?.interactions_source?.startsWith('meta_business_suite')?' Interações totais conciliadas com a Meta; os recortes orgânico e pago permanecem da API.':'')+(conflict&&traffic!=='all'?' Alcance pago excede o total deduplicado da conta.':'');
   const sourceFor=(r,key)=>r?.split?.paid_sources?.[key]||(Number.isFinite(paidMetric(r,key))?'AD':'');
   const compatible=(key)=>key==='views'?Number.isFinite(row.metrics?.organic_views)&&Number.isFinite(previous?.metrics?.organic_views):key==='reach'&&traffic==='organic'?row.split?.organic_sources?.reach==='media_product_type_non_ad'&&previous?.split?.organic_sources?.reach==='media_product_type_non_ad':key==='ad_link_clicks'?sourceFor(row,key)===sourceFor(previous,key):key==='profile_clicks'?(row.metrics?.profile_clicks_source===previous?.metrics?.profile_clicks_source):traffic==='all'||(key==='engagement'?sourceFor(row,'interactions')===sourceFor(previous,'interactions'):sourceFor(row,key)===sourceFor(previous,key));
   const accountCards=()=>accountKeys().map(key=>card(metricLabel(key),curMetrics[key],key,prevMetrics[key],comparable&&key!=='followers'&&compatible(key),false,undefined,deltaSuffix));
@@ -425,7 +425,7 @@ function render(focusGroup){
     ...(Number.isFinite(row.counts?.stories)?['Comparar alcance dos Stories capturados e avaliar a posição do link nas sequências.']:['Conferir cobertura da coleta de Stories antes de comparar o volume semanal.']),
     'Cruzar as mudanças dos indicadores com o calendário de conteúdo e campanhas.'];
   const reachAnomaly=traffic==='organic'&&row.anomalies?.organic_reach?row.anomalies.organic_reach:null;
-  const reachWarning=reachAnomaly?'⚠ Story fora da curva: '+int.format(reachAnomaly.story_reach)+' vs mediana '+int.format(reachAnomaly.median_story_reach)+' (provável entrega paga)':null;
+  const reachWarning=reachAnomaly?'⚠ Story fora da curva: '+int.format(reachAnomaly.story_reach)+' vs mediana '+int.format(reachAnomaly.median_story_reach)+' (origem não confirmada)':null;
   target.innerHTML='<div class="section-head"><h2 class="section-title">Métricas da semana ('+modeLabel+')</h2>'+trafficHtml+'</div><div class="kpis">'+
     kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable&&compatible(key),false,traffic==='all'&&key!=='reach'?row.reported?.[key]:undefined,deltaSuffix,undefined,key==='reach'?reachWarning:undefined)).join('')+
     '</div><p class="muted note">'+notes+' Taxa de engajamento = interações ÷ base de seguidores da conta × 100. Para comparação parcial, usa-se a captura de seguidores da semana anterior.</p>'+
@@ -436,12 +436,12 @@ function render(focusGroup){
     (traffic==='paid'?
     '<h2 class="section-title">Volume de publicações e destaques</h2><p class="empty">Veja as publicações e seus destaques em Todos ou Orgânico.</p>'
     :
-    '<h2 class="section-title">Volume de publicações</h2><div class="cards">'+Object.entries(countLabels).map(([key,label])=>{
+    '<h2 class="section-title">Volume de publicações</h2><div class="cards">'+Object.entries(countLabels).filter(([key])=>key!=='stories_total'||Number.isFinite(row.counts?.stories_total)).map(([key,label])=>{
       const val=row.counts?.[key];
       const prevVal=previous?.counts?.[key];
-      return card(label,val,key,prevVal,comparable,false,undefined,deltaSuffix);
+      const sameFeedScope=key!=='feed'||(row.counts?.feed_source==='instagram_media_owned_only')===(previous?.counts?.feed_source==='instagram_media_owned_only'); return card(key==='feed'&&row.counts?.feed_source==='instagram_media_owned_only'?'Publicações no feed (só próprias)':label,val,key,prevVal,comparable&&sameFeedScope,false,undefined,deltaSuffix);
     }).join('')+'</div>'+
-    '<p class="muted note">Volume de feed, posts e reels publicados na semana. Stories capturados é o que a coleta de 4 em 4 horas registrou enquanto ativos (janela de 24h da API), não necessariamente o total publicado. Sem cobertura histórica, o card fica indisponível.'+(Number.isFinite(row.metrics.story_views)?' A conta (todas as origens) registrou '+number(row.metrics.story_views)+' visualizações no formato Story nesta semana.':'')+'</p>'+
+    '<p class="muted note">Feed inclui próprias e colaborações quando conciliadas com a Meta ou quando a API colaborativa responde. Posts e Reels discriminam a produção própria. Stories publicados (Meta) é o total conciliado quando disponível; Stories capturados é a coleta enquanto ativos, não necessariamente o total publicado.'+(Number.isFinite(row.metrics.story_views)?' A conta (todas as origens) registrou '+number(row.metrics.story_views)+' visualizações no formato Story nesta semana.':'')+'</p>'+
     '<h2 class="section-title">Destaques das publicações</h2>'+
     '<p class="muted note">Cards mostram publicações da semana, que podem ter sido impulsionadas. Métrica de card é acumulada da vida do conteúdo, enquanto KPI é atividade da semana incluindo conteúdo antigo e anúncios: são universos diferentes e os cards não somam com o KPI.</p>'+
     '<p class="muted note">Temperatura de viralização em 3 graus contra a mediana do mesmo formato nas semanas fiscais anteriores (a própria semana fica fora da baseline): Frio abaixo de 0,8x, Morno de 0,8x a 1,5x, Quente acima de 1,5x. O grau vem das métricas atuais, na coleta de 4 em 4 horas. Classificação descritiva, não previsão validada. Card sem métricas ou sem histórico do formato aparece como sem leitura.</p>'+

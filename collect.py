@@ -38,25 +38,27 @@ METRICS = {
 
 
 # Observações independentes realizadas no Meta Business Suite em 23/12/2026.
-# O intervalo precisa coincidir exatamente; não extrapolar semana parcial.
+# Usadas apenas para recuperar lacunas históricas da API (viewers W01-W04,
+# colaborações/feed pré-backfill e stories_total expirados). Interações
+# permanecem 100% na Graph API nas 3 visões (o MBS soma shares duas vezes).
 MBS_VERIFIED_2026_12_23 = {
-    "2026-08-30": {"end": "2026-09-05", "interactions": 7325, "feed": 9, "feed_owned": 6, "collaborations": 3, "viewers": 533187},
-    "2026-09-06": {"end": "2026-09-12", "interactions": 6352, "feed": 5, "feed_owned": 4, "collaborations": 1, "viewers": 518180},
-    "2026-09-13": {"end": "2026-09-19", "interactions": 12823, "feed": 9, "feed_owned": 5, "collaborations": 4, "viewers": 513036},
-    "2026-09-20": {"end": "2026-09-26", "interactions": 15457, "feed": 13, "feed_owned": 5, "collaborations": 8, "viewers": 552166},
-    "2026-09-27": {"end": "2026-10-03", "interactions": 9253, "feed": 8, "feed_owned": 5, "collaborations": 3},
-    "2026-10-04": {"end": "2026-10-10", "interactions": 5336, "feed": 7, "feed_owned": 6, "collaborations": 1},
-    "2026-10-11": {"end": "2026-10-17", "interactions": 6323, "feed": 5, "feed_owned": 4, "collaborations": 1},
-    "2026-10-18": {"end": "2026-10-24", "interactions": 7325, "feed": 12, "feed_owned": 6, "collaborations": 6},
-    "2026-10-25": {"end": "2026-10-31", "interactions": 6614, "feed": 10, "feed_owned": 4, "collaborations": 6},
-    "2026-11-01": {"end": "2026-11-07", "interactions": 4853, "feed": 5, "feed_owned": 4, "collaborations": 1},
-    "2026-11-08": {"end": "2026-11-14", "interactions": 8892, "feed": 10, "feed_owned": 6, "collaborations": 4},
-    "2026-11-15": {"end": "2026-11-21", "interactions": 6707, "feed": 6, "feed_owned": 4, "collaborations": 2},
-    "2026-11-22": {"end": "2026-11-28", "interactions": 22493, "feed": 9, "feed_owned": 6, "collaborations": 3},
-    "2026-11-29": {"end": "2026-12-05", "interactions": 9236, "feed": 7, "feed_owned": 7, "collaborations": 0},
-    "2026-12-06": {"end": "2026-12-12", "interactions": 3415, "feed": 5, "feed_owned": 4, "collaborations": 1},
-    "2026-12-13": {"end": "2026-12-19", "interactions": 7104, "feed": 10, "feed_owned": 7, "collaborations": 3, "stories_total": 27},
-    "2026-12-20": {"end": "2026-12-22", "interactions": 2177, "feed": 3, "feed_owned": 3, "collaborations": 0, "stories_total": 12},
+    "2026-08-30": {"end": "2026-09-05", "interactions_mbs": 7325, "feed": 9, "feed_owned": 6, "collaborations": 3, "collab_post": 0, "collab_reel": 3, "viewers": 533187},
+    "2026-09-06": {"end": "2026-09-12", "interactions_mbs": 6352, "feed": 5, "feed_owned": 4, "collaborations": 1, "collab_post": 0, "collab_reel": 1, "viewers": 518180},
+    "2026-09-13": {"end": "2026-09-19", "interactions_mbs": 12823, "feed": 9, "feed_owned": 5, "collaborations": 4, "collab_post": 0, "collab_reel": 4, "viewers": 513036},
+    "2026-09-20": {"end": "2026-09-26", "interactions_mbs": 15457, "feed": 13, "feed_owned": 5, "collaborations": 8, "collab_post": 0, "collab_reel": 8, "viewers": 552166},
+    "2026-09-27": {"end": "2026-10-03", "interactions_mbs": 9253, "feed": 8, "feed_owned": 5, "collaborations": 3, "collab_post": 0, "collab_reel": 3},
+    "2026-10-04": {"end": "2026-10-10", "interactions_mbs": 5336, "feed": 7, "feed_owned": 6, "collaborations": 1, "collab_post": 0, "collab_reel": 1},
+    "2026-10-11": {"end": "2026-10-17", "interactions_mbs": 6323, "feed": 5, "feed_owned": 4, "collaborations": 1, "collab_post": 0, "collab_reel": 1},
+    "2026-10-18": {"end": "2026-10-24", "interactions_mbs": 7325, "feed": 12, "feed_owned": 6, "collaborations": 6, "collab_post": 0, "collab_reel": 6},
+    "2026-10-25": {"end": "2026-10-31", "interactions_mbs": 6614, "feed": 10, "feed_owned": 4, "collaborations": 6, "collab_post": 0, "collab_reel": 6},
+    "2026-11-01": {"end": "2026-11-07", "interactions_mbs": 4853, "feed": 5, "feed_owned": 4, "collaborations": 1, "collab_post": 0, "collab_reel": 1},
+    "2026-11-08": {"end": "2026-11-14", "interactions_mbs": 8892, "feed": 10, "feed_owned": 6, "collaborations": 4, "collab_post": 0, "collab_reel": 4},
+    "2026-11-15": {"end": "2026-11-21", "interactions_mbs": 6707, "feed": 6, "feed_owned": 4, "collaborations": 2, "collab_post": 0, "collab_reel": 2},
+    "2026-11-22": {"end": "2026-11-28", "interactions_mbs": 22493, "feed": 9, "feed_owned": 6, "collaborations": 3, "collab_post": 1, "collab_reel": 2},
+    "2026-11-29": {"end": "2026-12-05", "interactions_mbs": 9236, "feed": 7, "feed_owned": 7, "collaborations": 0, "collab_post": 0, "collab_reel": 0},
+    "2026-12-06": {"end": "2026-12-12", "interactions_mbs": 3415, "feed": 5, "feed_owned": 4, "collaborations": 1, "collab_post": 0, "collab_reel": 1},
+    "2026-12-13": {"end": "2026-12-19", "interactions_mbs": 7104, "feed": 10, "feed_owned": 7, "collaborations": 3, "collab_post": 0, "collab_reel": 3, "stories_total": 27},
+    "2026-12-20": {"end": "2026-12-22", "interactions_mbs": 2177, "feed": 3, "feed_owned": 3, "collaborations": 0, "collab_post": 0, "collab_reel": 0, "stories_total": 12},
 }
 INTERACTION_COMPONENTS = ("likes", "comments", "shares", "saves", "replies", "reposts")
 
@@ -268,6 +270,15 @@ def attach_ads(split, ads, legacy=None):
         if isinstance(clicks, int) and clicks >= 0:
             split["paid"]["ad_link_clicks"] = clicks
             sources["ad_link_clicks"] = "paid_link_clicks"
+        for src_key, dst_key in (
+            ("paid_active_ads", "active_ads"),
+            ("paid_active_campaigns", "active_campaigns"),
+            ("paid_boosted_posts", "boosted_posts"),
+        ):
+            val = ads.get(src_key)
+            if isinstance(val, int) and val >= 0:
+                split["paid"][dst_key] = val
+                sources[dst_key] = src_key
 
     account_follows = ads.get("paid_follows_account")
     if not isinstance(account_follows, int) and ads.get("follows_scope") == "account_instagram_profile":
@@ -722,6 +733,58 @@ def ads_attribution(graph, start, stop):
     elif "paid_follows_instagram" in result:
         result["paid_follows"] = result["paid_follows_instagram"]
         result["follows_scope"] = "instagram"
+
+    # Volume exclusivo da visão Pago: anúncios e campanhas veiculados no
+    # posicionamento Instagram + publicações orgânicas impulsionadas.
+    try:
+        ig_ad_ids = set()
+        ig_campaign_ids = set()
+        for page in graph.pages(
+            f"{ad_account}/insights",
+            fields="ad_id,campaign_id,impressions",
+            level="ad",
+            breakdowns="publisher_platform",
+            time_range=time_range,
+            limit=500,
+        ):
+            for ad_row in page:
+                if ad_row.get("publisher_platform") != "instagram":
+                    continue
+                if (ad_number(ad_row.get("impressions")) or 0) <= 0:
+                    continue
+                if ad_row.get("ad_id"):
+                    ig_ad_ids.add(str(ad_row["ad_id"]))
+                if ad_row.get("campaign_id"):
+                    ig_campaign_ids.add(str(ad_row["campaign_id"]))
+        result["paid_active_ads"] = len(ig_ad_ids)
+        result["paid_active_campaigns"] = len(ig_campaign_ids)
+
+        if ig_ad_ids:
+            boosted_media = set()
+            ad_list = sorted(ig_ad_ids)
+            for idx in range(0, len(ad_list), 50):
+                chunk = ad_list[idx:idx + 50]
+                try:
+                    batch = graph.get(
+                        "",
+                        ids=",".join(chunk),
+                        fields="creative{effective_instagram_media_id,instagram_permalink_url}",
+                    )
+                    for info in batch.values():
+                        if not isinstance(info, dict):
+                            continue
+                        creative = info.get("creative") or {}
+                        media_ref = creative.get("effective_instagram_media_id") or creative.get("instagram_permalink_url")
+                        if media_ref:
+                            boosted_media.add(str(media_ref))
+                except (GraphError, RuntimeError):
+                    boosted_media = None
+                    break
+            if boosted_media is not None:
+                result["paid_boosted_posts"] = len(boosted_media)
+    except (GraphError, RuntimeError):
+        pass
+
     return result
 
 
@@ -740,6 +803,7 @@ def backfill_ads_attribution(graph, state):
             and existing.get("scope") == "instagram"
             and existing.get("follows_scope") == "account_instagram_profile"
             and "paid_impressions" in existing and "paid_reach" in existing
+            and "paid_active_ads" in existing
         ):
             continue
         start = date.fromisoformat(start_key)
@@ -757,7 +821,7 @@ def backfill_ads_attribution(graph, state):
             break
 
 
-def captured_media(graph, item, story=False):
+def captured_media(graph, item, story=False, collaborative=False):
     product = item.get("media_product_type")
     kind = "story" if story else "reel" if product == "REELS" else "post"
     stamp = datetime.fromisoformat(item["timestamp"]).astimezone(ZONE)
@@ -776,6 +840,8 @@ def captured_media(graph, item, story=False):
         "published_iso": stamp.isoformat(timespec="seconds"),
         "title": title or f"{kind_label} · {stamp:%d/%m às %Hh%M}",
     }
+    if collaborative:
+        featured["collaborative"] = True
 
     image = item.get("thumbnail_url") or (item.get("media_url") if item.get("media_type") != "VIDEO" else None)
     if image:
@@ -1175,9 +1241,13 @@ def normalize_state(state):
         probes = probes_all.get(start, {})
         annotations = []
         verified = MBS_VERIFIED_2026_12_23.get(start, {})
+        if "interactions_api" in metrics and isinstance(metrics["interactions_api"], int):
+            metrics["interactions"] = metrics["interactions_api"]
+        metrics["interactions_source"] = "instagram_insights_api"
+
         if verified.get("end") == week.get("end"):
             counts = week.setdefault("counts", {})
-            for key in ("feed", "feed_owned", "collaborations", "stories_total"):
+            for key in ("feed", "feed_owned", "collaborations", "collab_post", "collab_reel", "stories_total"):
                 if key in verified:
                     counts[key] = verified[key]
             counts["feed_source"] = "meta_business_suite_verified_2026_12_23"
@@ -1186,14 +1256,28 @@ def normalize_state(state):
             if "viewers" in verified and metrics.get("viewers") is None:
                 metrics["viewers"] = verified["viewers"]
                 metrics["viewers_source"] = "meta_business_suite_verified"
-            if "interactions_api" not in metrics and "interactions" in metrics:
-                metrics["interactions_api"] = metrics["interactions"]
-            metrics["interactions"] = verified["interactions"]
-            metrics["interactions_source"] = "meta_business_suite_verified_2026_12_23"
-            # O recorte orgânico/pago permanece da API, não redistribuir a diferença.
-            annotations.append("Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.")
-        else:
-            metrics.setdefault("interactions_source", "instagram_insights_api")
+            if "interactions_mbs" in verified:
+                metrics["interactions_mbs_ref"] = verified["interactions_mbs"]
+
+        counts = week.get("counts", {})
+        if isinstance(counts.get("post"), int) and isinstance(counts.get("collab_post"), int):
+            counts["post_total"] = counts["post"] + counts["collab_post"]
+        if isinstance(counts.get("reel"), int) and isinstance(counts.get("collab_reel"), int):
+            counts["reel_total"] = counts["reel"] + counts["collab_reel"]
+
+        comp = probes.get("interaction_components") or probes.get("interaction_recheck", {}).get("values", {})
+        if isinstance(comp.get("shares"), int):
+            annotations.append(
+                "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). "
+                f"O Meta Business Suite reporta valor superior por contabilizar shares duas vezes (+{comp['shares']} nesta semana)."
+            )
+        elif isinstance(metrics.get("interactions_mbs_ref"), int) and isinstance(metrics.get("interactions"), int):
+            diff_mbs = metrics["interactions_mbs_ref"] - metrics["interactions"]
+            if diff_mbs > 0:
+                annotations.append(
+                    "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). "
+                    f"Referência Meta Business Suite: {metrics['interactions_mbs_ref']} (+{diff_mbs}, diferença estrutural ligada à dupla contagem de shares no MBS)."
+                )
 
         split = reconciled_split(metrics, probes)
         week["split"] = split
@@ -1257,6 +1341,15 @@ def normalize_state(state):
             week["split"]["organic"]["bio_link_clicks_items"] = len(
                 bio_clicks
             )
+        story_clicks_vals = [
+            item["story_clicks"]
+            for item in highlights
+            if item.get("type") == "story" and isinstance(item.get("story_clicks"), int)
+        ]
+        if story_clicks_vals:
+            week.setdefault("split", {"organic": {}, "paid": {}})
+            week["split"]["organic"]["story_link_clicks"] = sum(story_clicks_vals)
+            week["split"]["organic"]["story_link_clicks_items"] = len(story_clicks_vals)
 
         if probes.get("views", {}).get("STORY") is not None:
             metrics["story_views"] = probes["views"]["STORY"]
@@ -1439,25 +1532,32 @@ def weekly_rows(graph, state, account, now, backfill):
     # Só considerar a coleta colaborativa se TODAS as páginas responderem.
     # Não inventar zero quando o token/versão não tiver acesso ao endpoint.
     if feed is not None:
-        try:
-            candidate = {}
-            for page in graph.pages(f"{account}/collaborative_media", fields="id,timestamp,media_product_type,permalink", limit=100):
-                for item in page:
-                    day = datetime.fromisoformat(item["timestamp"]).astimezone(ZONE).date()
-                    if day >= starts[0] and item["id"] not in feed:
-                        candidate[item["id"]] = day
-            # Validação cruzada do endpoint com a WK16 (três colaborações).
-            check_start = date(2026, 12, 13)
-            check_end = check_start + WEEK
-            if starts[0] <= check_start and today >= check_end:
-                check_n = sum(check_start <= day < check_end for day in candidate.values())
-                state["collaboration_audit"] = {"checked_week": check_start.isoformat(), "expected": 3, "returned": check_n, "validated": check_n == 3}
-            if state.get("collaboration_audit", {}).get("validated"):
-                collaborative = candidate
-            else:
-                print("Endpoint colaborativo sem conciliação confirmada; dados próprios preservados.")
-        except (GraphError, RuntimeError, KeyError, ValueError) as error:
-            graph.missing.add(("conta", "collaborative_media", getattr(error, "code", None) or 0))
+        collab_field_sets = (
+            "id,caption,media_product_type,permalink,timestamp,media_type,media_url,thumbnail_url,like_count,comments_count",
+            "id,timestamp,media_product_type,permalink",
+        )
+        for collab_fields in collab_field_sets:
+            try:
+                candidate = {}
+                for page in graph.pages(f"{account}/collaborative_media", fields=collab_fields, limit=100):
+                    for item in page:
+                        day = datetime.fromisoformat(item["timestamp"]).astimezone(ZONE).date()
+                        if day >= starts[0] and item["id"] not in feed:
+                            candidate[item["id"]] = (day, item)
+                # Validação cruzada do endpoint com a WK16 (três colaborações).
+                check_start = date(2026, 12, 13)
+                check_end = check_start + WEEK
+                if starts[0] <= check_start and today >= check_end:
+                    check_n = sum(check_start <= day < check_end for day, _ in candidate.values())
+                    state["collaboration_audit"] = {"checked_week": check_start.isoformat(), "expected": 3, "returned": check_n, "validated": check_n == 3}
+                if state.get("collaboration_audit", {}).get("validated"):
+                    collaborative = candidate
+                else:
+                    print("Endpoint colaborativo sem conciliação confirmada; dados próprios preservados.")
+                break
+            except (GraphError, RuntimeError, KeyError, ValueError) as error:
+                if collab_fields == collab_field_sets[-1]:
+                    graph.missing.add(("conta", "collaborative_media", getattr(error, "code", None) or 0))
         print("Coleta colaborativa: " + ("endpoint respondeu" if collaborative is not None else "indisponível; preservada coleta própria"))
 
     for start in starts:
@@ -1491,8 +1591,19 @@ def weekly_rows(graph, state, account, now, backfill):
 
         if start == current:
             metrics["followers"] = state["followers"]
+        elif (
+            start == current - WEEK
+            and now.weekday() == 6
+            and now.hour < 6
+            and not previous.get("metrics", {}).get("followers_closed")
+        ):
+            # Fechamento oficial de sábado na primeira execução de domingo (00:05 BRT).
+            metrics["followers"] = state["followers"]
+            metrics["followers_closed"] = True
         elif previous.get("metrics", {}).get("followers") is not None:
             metrics["followers"] = previous["metrics"]["followers"]
+            if previous.get("metrics", {}).get("followers_closed"):
+                metrics["followers_closed"] = True
 
         counts = previous.get("counts", {}).copy()
         if previous.get("end") != end.isoformat():
@@ -1524,15 +1635,40 @@ def weekly_rows(graph, state, account, now, backfill):
                 feed_source="instagram_media_owned_only",
             )
             counts.pop("collaborations", None)
+            counts.pop("collab_post", None)
+            counts.pop("collab_reel", None)
+            counts.pop("post_total", None)
+            counts.pop("reel_total", None)
             counts.pop("stories_total", None)
             counts.pop("stories_total_source", None)
+            collab_contents = []
             if collaborative is not None:
-                count_collab = sum(start <= day <= end for day in collaborative.values())
-                counts.update(feed=len(contents) + count_collab, collaborations=count_collab, feed_source="instagram_media_and_collaborative_media")
+                collab_contents = [
+                    item
+                    for day, item in collaborative.values()
+                    if start <= day <= end
+                ]
+                collab_reels = sum(
+                    item.get("media_product_type") == "REELS"
+                    for item in collab_contents
+                )
+                collab_posts = len(collab_contents) - collab_reels
+                counts.update(
+                    feed=len(contents) + len(collab_contents),
+                    collaborations=len(collab_contents),
+                    collab_post=collab_posts,
+                    collab_reel=collab_reels,
+                    post_total=(len(contents) - reels) + collab_posts,
+                    reel_total=reels + collab_reels,
+                    feed_source="instagram_media_and_collaborative_media",
+                )
 
             highlights = [
                 captured_media(graph, item)
                 for item in contents
+            ] + [
+                captured_media(graph, item, collaborative=True)
+                for item in collab_contents
             ]
 
         stories = [
@@ -1609,8 +1745,18 @@ def weekly_rows(graph, state, account, now, backfill):
                 prior_reels = sum(item.get("media_product_type") == "REELS" for item in prior_contents)
                 prior_counts = {"feed": len(prior_contents), "feed_owned": len(prior_contents), "post": len(prior_contents) - prior_reels, "reel": prior_reels, "feed_source": "instagram_media_owned_only"}
                 if collaborative is not None:
-                    n = sum(prior_start <= day < prior_stop for day in collaborative.values())
-                    prior_counts.update(feed=len(prior_contents)+n, collaborations=n, feed_source="instagram_media_and_collaborative_media")
+                    prior_collab = [item for day, item in collaborative.values() if prior_start <= day < prior_stop]
+                    prior_collab_reels = sum(item.get("media_product_type") == "REELS" for item in prior_collab)
+                    prior_collab_posts = len(prior_collab) - prior_collab_reels
+                    prior_counts.update(
+                        feed=len(prior_contents) + len(prior_collab),
+                        collaborations=len(prior_collab),
+                        collab_post=prior_collab_posts,
+                        collab_reel=prior_collab_reels,
+                        post_total=(len(prior_contents) - prior_reels) + prior_collab_posts,
+                        reel_total=prior_reels + prior_collab_reels,
+                        feed_source="instagram_media_and_collaborative_media",
+                    )
             state["weeks"][start_key]["comparison"] = {
                 "start": prior_start.isoformat(), "end": (prior_stop - DAY).isoformat(),
                 "metrics": prior_metrics, "split": prior_split, "counts": prior_counts,

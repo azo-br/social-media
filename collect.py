@@ -734,6 +734,47 @@ def ads_attribution(graph, start, stop):
         result["paid_follows"] = result["paid_follows_instagram"]
         result["follows_scope"] = "instagram"
 
+    # Contexto de campanha no mesmo recorte Instagram e intervalo dos KPIs.
+    # A lista é ordenada por investimento. Ausência de permissão fica explícita.
+    try:
+        campaigns = []
+        for page in graph.pages(
+            f"{ad_account}/insights",
+            fields="campaign_id,campaign_name,spend,impressions,inline_link_clicks",
+            level="campaign",
+            breakdowns="publisher_platform",
+            time_range=time_range,
+            limit=100,
+        ):
+            for item in page:
+                if item.get("publisher_platform") != "instagram":
+                    continue
+                try:
+                    spend = float(item["spend"])
+                    if not math.isfinite(spend) or spend < 0:
+                        continue
+                except (KeyError, ValueError, TypeError):
+                    continue
+                campaigns.append({
+                    "id": str(item.get("campaign_id", "")),
+                    "name": item.get("campaign_name") or "Campanha sem nome",
+                    "spend": round(spend, 2),
+                    "impressions": ad_number(item.get("impressions")),
+                    "clicks": ad_number(item.get("inline_link_clicks")),
+                })
+        if campaigns:
+            result["campaign_context"] = {
+                "status": "ok",
+                "scope": "instagram",
+                "total_spend": round(sum(x["spend"] for x in campaigns), 2),
+                "campaigns": sorted(campaigns, key=lambda x: x["spend"], reverse=True)[:5],
+                "campaign_count": len(campaigns),
+            }
+        else:
+            result["campaign_context"] = {"status": "sem_dados"}
+    except (GraphError, RuntimeError):
+        result["campaign_context"] = {"status": "indisponivel"}
+
     # Volume exclusivo da visão Pago: anúncios e campanhas veiculados no
     # posicionamento Instagram + publicações orgânicas impulsionadas.
     try:
@@ -1280,18 +1321,24 @@ def normalize_state(state):
             counts["reel_total"] = counts["reel"] + counts["collab_reel"]
 
         comp = probes.get("interaction_components") or probes.get("interaction_recheck", {}).get("values", {})
-        if isinstance(comp.get("shares"), int):
+        mbs_ref = metrics.get("interactions_mbs_ref")
+        api_interactions = metrics.get("interactions")
+        if isinstance(mbs_ref, int) and isinstance(api_interactions, int):
+            diff_mbs = api_interactions - mbs_ref
+            pct = f"{diff_mbs / mbs_ref * 100:+.2f}%" if mbs_ref else "indefinida"
+            metrics["interactions_mbs_difference"] = diff_mbs
             annotations.append(
-                "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). "
-                f"O Meta Business Suite reporta valor superior por contabilizar shares duas vezes (+{comp['shares']} nesta semana)."
+                f"Interações da Graph API: {api_interactions}; referência Business Suite: "
+                f"{mbs_ref} (diferença API − referência: {diff_mbs:+d}, {pct}). "
+                "As definições podem divergir. A causa exige validação na Meta."
             )
-        elif isinstance(metrics.get("interactions_mbs_ref"), int) and isinstance(metrics.get("interactions"), int):
-            diff_mbs = metrics["interactions_mbs_ref"] - metrics["interactions"]
-            if diff_mbs > 0:
-                annotations.append(
-                    "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). "
-                    f"Referência Meta Business Suite: {metrics['interactions_mbs_ref']} (+{diff_mbs}, diferença estrutural ligada à dupla contagem de shares no MBS)."
-                )
+        else:
+            metrics.pop("interactions_mbs_difference", None)
+        campaign_context = probes.get("ads_attribution", {}).get("campaign_context")
+        if isinstance(campaign_context, dict) and campaign_context.get("status") == "ok":
+            week["campaign_context"] = campaign_context
+        else:
+            week.pop("campaign_context", None)
 
         split = reconciled_split(metrics, probes)
         week["split"] = split
@@ -1742,11 +1789,10 @@ def weekly_rows(graph, state, account, now, backfill):
             if start_key <= entry["date"] <= end.isoformat()
         ]
 
-        if stories or story_coverage(
-            state["polls"],
-            midnight(start),
-            midnight(stop),
-        ):
+        coverage_complete = story_coverage(
+            state["polls"], midnight(start), midnight(stop)
+        )
+        if stories or coverage_complete:
             counts["stories"] = len(stories)
 
         top = rank_highlights(highlights, stories)
@@ -1767,6 +1813,7 @@ def weekly_rows(graph, state, account, now, backfill):
             "split": split,
             "counts": counts,
             "storiesCaptured": len(stories),
+            "storyCoverageComplete": coverage_complete,
             "highlights": top,
         }
         if (collaborative is not None) or previous.get("collab_highlights_checked"):

@@ -187,7 +187,7 @@ const viewMetrics=row=>{
   return part;
 };
 const metricLabels={new_followers:'Novos seguidores',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do perfil',organic_views:'Visualizações orgânicas',story_link_clicks:'Cliques em links de Stories',active_ads:'Anúncios veiculados (Instagram)',active_campaigns:'Campanhas ativas (Instagram)',boosted_posts:'Publicações impulsionadas'};
-const metricLabel=key=>key==='reach'&&traffic==='all'?'Visualizadores':key==='reach'&&traffic==='organic'?'Alcance orgânico':key==='ad_link_clicks'?'Cliques em anúncios (Instagram)':key==='profile_clicks'?'Cliques no link do perfil':key==='new_followers'&&traffic==='paid'?'Seguidores via anúncios':key==='new_followers'&&traffic==='organic'?'Novos seguidores orgânicos':metricLabels[key];
+const metricLabel=key=>key==='reach'&&traffic==='all'?'Visualizadores':key==='reach'&&traffic==='organic'?'Alcance por formatos não AD':key==='ad_link_clicks'?'Cliques em anúncios (Instagram)':key==='profile_clicks'?'Cliques no link do perfil':key==='new_followers'&&traffic==='paid'?'Seguidores via anúncios':key==='new_followers'&&traffic==='organic'?'Novos seguidores orgânicos':metricLabels[key];
 const countLabels={feed:'Publicações no feed',feed_owned:'Publicações próprias',collaborations:'Colaborações',post:'Posts próprios (sem Reels)',reel:'Reels próprios',collab_reel:'Reels colaborativos',stories_total:'Stories publicados (Meta)',stories:'Stories capturados'};
 const int=new Intl.NumberFormat('pt-BR');
 const decimal=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -466,9 +466,9 @@ const weekInsights={
     actions:['Manter FLWER financiada em torno de R$ 2 mil+/semana para preservar a tração de aquisição e engajamento.','Avaliar o Story de 13/12 (134,6 mil de alcance) na mídia paga antes de usar o alcance orgânico da semana como benchmark.']
   },
   '2026-12-20':{
-    all:['Nos 4 primeiros dias da semana (20–23/12), o engajamento acumula 0,99% (3.366 interações em 428,1 mil views), dividido entre pago (53%) e orgânico (47%).','A conta soma +889 seguidores líquidos na parcial, com forte participação do pago na aquisição.'],
+    all:['Nos 4 primeiros dias da semana (20–23/12), o engajamento sobre a base de seguidores acumula 0,99% (3.366 interações), dividido entre pago (53%) e orgânico (47%).','A conta soma +1.220 seguidores líquidos na parcial, com participação do pago na aquisição.'],
     organic:['Um Reel colaborativo de mecânicos/carros já puxa o orgânico (586 curtidas e 21 comentários capturados), levando Reels a 975 interações (61% do orgânico).','Os conteúdos próprios de fim de ano (ajudante fiel na oficina, revisão básica gratuita e ídolos em campo) têm tração moderada até aqui.'],
-    paid:['13 anúncios ativos em 3 campanhas no Instagram já entregam 6.732 cliques, 1.771 interações e 1.132 seguidores atribuídos (86% dos novos seguidores da conta na parcial).','A aceleração de fim de ano compensa a menor frequência de posts próprios na semana natalina.'],
+    paid:['13 anúncios ativos em 3 campanhas no Instagram registraram 6.734 cliques, 1.771 interações e 1.134 seguidores atribuídos (63% dos novos seguidores da conta na parcial).','A aceleração de fim de ano compensa a menor frequência de posts próprios na semana natalina.'],
     actions:['Acompanhar o fechamento de Natal/fim de ano no domingo para avaliar a performance dos Reels de oficina e Férias Zero Stress.','Testar criativo sazonal de viagem/manutenção preventiva no pago para capturar demanda de estradas.']
   }
 };
@@ -512,10 +512,93 @@ function dynamicInsights(row,prev,comparable,compatible){
   }
   return items;
 }
+
+const moneyBR=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
+const shortTitle=h=>{const s=(h.title||'Conteúdo sem título').replace(/\s+/g,' ').trim();return s.length>75?s.slice(0,72)+'…':s;};
+function editorialReading(row,prev,comparable){
+  const result=[];
+  const org=row?.split?.organic||{}, paid=row?.split?.paid||{};
+  const po=prev?.split?.organic||{}, pp=prev?.split?.paid||{};
+  const signed=n=>(n>0?'+':'')+int.format(n);
+  const pct=n=>decimal.format(n)+'%';
+  if(traffic==='all'&&comparable){
+    for(const key of ['views','interactions']){
+      const a=org[key],b=paid[key],pa=po[key],pb=pp[key];
+      if(![a,b,pa,pb,row.metrics?.[key],prev.metrics?.[key]].every(Number.isFinite))continue;
+      const da=a-pa,db=b-pb,dt=row.metrics[key]-prev.metrics[key],rest=dt-da-db;
+      result.push(metricLabels[key]+': '+signed(dt)+' na comparação. Orgânico '+signed(da)+' e Pago '+signed(db)+(rest!==0?' · diferença não classificada '+signed(rest):'')+'.');
+    }
+  }
+  if(traffic==='all'&&Number.isFinite(org.views)&&Number.isFinite(paid.views)&&row.metrics?.views>0)
+    result.push('O pago representa '+pct(paid.views/row.metrics.views*100)+' das visualizações da conta neste período.');
+  if(traffic==='paid'||traffic==='all'){
+    const ctx=row?.campaign_context;
+    if(ctx?.status==='ok'&&Number.isFinite(ctx.total_spend)&&ctx.total_spend>0&&ctx.campaigns?.length){
+      const top=ctx.campaigns[0];
+      result.push('Mídia no Instagram: '+moneyBR(ctx.total_spend)+' investidos. '+top.name+' concentrou '+pct(top.spend/ctx.total_spend*100)+' da verba.');
+    }
+  }
+  if(traffic!=='paid'){
+    const ranked=(row.highlights||[]).filter(h=>['post','reel'].includes(h.type)&&Number.isFinite(h.interactions)).sort((a,b)=>b.interactions-a.interactions);
+    if(ranked.length){
+      const h=ranked[0];
+      result.push('Entre os conteúdos capturados, o destaque em interações foi “'+shortTitle(h)+'” ('+int.format(h.interactions)+' interações acumuladas'+(h.collaborative?', colaboração':'')+').');
+    }
+    if(row.storyCoverageComplete===false)
+      result.push('A cobertura dos Stories capturados é parcial. O volume capturado pode ficar abaixo do total publicado.');
+    else if(Number.isFinite(row.counts?.stories_total)&&Number.isFinite(row.storiesCaptured)&&row.storiesCaptured<row.counts.stories_total)
+      result.push('Stories capturados: '+int.format(row.storiesCaptured)+' de '+int.format(row.counts.stories_total)+' registrados na referência disponível.');
+  }
+  if(traffic==='organic'&&row.anomalies?.organic_reach)
+    result.push('O alcance por formato apresentou um pico em Stories. A soma pode incluir sobreposição e impulsionamento. Valide a origem antes de usar como referência orgânica.');
+  return result.length?result:dynamicInsights(row,prev,comparable,()=>true);
+}
+function editorialActions(row,prev,comparable){
+  const out=[];
+  if(traffic!=='paid'){
+    const candidates=(row.highlights||[]).filter(h=>['post','reel'].includes(h.type)&&Number.isFinite(h.interactions)&&h.views>0);
+    const best=[...candidates].sort((a,b)=>b.interactions-a.interactions)[0];
+    if(best)out.push('Testar uma nova versão de “'+shortTitle(best)+'” em '+(best.type==='reel'?'Reel':'post')+'. Comparar interações por visualização em uma janela igual após a publicação.');
+    const stories=(row.highlights||[]).filter(h=>h.type==='story'&&Number.isFinite(h.story_clicks)&&h.reach>0);
+    const link=[...stories].sort((a,b)=>b.story_clicks/b.reach-a.story_clicks/a.reach)[0];
+    if(link)out.push('Testar o link do Story de '+date(link.date)+' em nova sequência. O capturado registrou '+int.format(link.story_clicks)+' cliques para '+int.format(link.reach)+' de alcance.');
+  }
+  if(traffic!=='organic'){
+    const ctx=row.campaign_context;
+    if(ctx?.status==='ok'&&ctx.campaigns?.length){
+      const h=ctx.campaigns[0];
+      out.push('Revisar '+h.name+' com '+moneyBR(h.spend)+' investidos'+(Number.isFinite(h.clicks)&&h.clicks>0?' e '+moneyBR(h.spend/h.clicks)+' por clique no link':'')+'. Comparar com campanhas de mesmo objetivo antes de realocar verba.');
+    }else if(Number.isFinite(row.split?.paid?.ad_link_clicks))
+      out.push('Conferir investimento e objetivo das campanhas antes de decidir sobre a verba. O pago registrou '+int.format(row.split.paid.ad_link_clicks)+' cliques em links no Instagram.');
+  }
+  return out.length?out:['Validar a cobertura dos dados e comparar conteúdos da mesma janela antes de definir o próximo teste.'];
+}
+
+
+function recordedContext(row){
+  const notes=weekInsights[row.start]?.[traffic];
+  if(!notes?.length)return '';
+  return '<details class="card highlight"><summary>Contexto editorial registrado</summary><p class="muted note">Notas da análise anterior. Podem refletir uma captura diferente dos indicadores atuais.</p><ul>'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></details>';
+}
+function campaignPanel(row){
+  const ctx=row.campaign_context;
+  if(!ctx||ctx.status!=='ok'||!ctx.campaigns?.length)return '<p class="muted note">Detalhes de investimento por campanha ainda não disponíveis neste período.</p>';
+  return '<div class="card highlight"><p>Investimento no Instagram · '+esc(moneyBR(ctx.total_spend))+'</p><div class="scroll"><table><thead><tr><th>Campanha</th><th>Investimento</th><th>Cliques no link</th><th>Custo por clique</th></tr></thead><tbody>'+
+    ctx.campaigns.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(moneyBR(c.spend))+'</td><td>'+number(c.clicks)+'</td><td>'+(c.clicks>0?esc(moneyBR(c.spend/c.clicks)):'—')+'</td></tr>').join('')+
+    '</tbody></table></div><p class="muted note">Até cinco campanhas por investimento. Compare campanhas de mesmo objetivo.</p></div>';
+}
+function qualityNote(row){
+  const notes=[];
+  if(traffic==='all'&&Number.isFinite(row.metrics?.interactions_mbs_ref)&&Number.isFinite(row.metrics?.interactions)){
+    const ref=row.metrics.interactions_mbs_ref, diff=row.metrics.interactions-ref;
+    notes.push('Interações na Graph API '+int.format(row.metrics.interactions)+' · referência Business Suite '+int.format(ref)+' · diferença '+(diff>0?'+':'')+int.format(diff)+(ref?' ('+decimal.format(diff/ref*100)+'%)':'')+'. A taxa de engajamento usa o valor da API.');
+  }
+  if(traffic==='organic')notes.push('O alcance soma formatos não AD e pode conter pessoas repetidas e conteúdo impulsionado.');
+  return notes.length?'<p class="muted note">'+notes.map(esc).join(' ')+'</p>':'';
+}
+
 function analysisItems(row,prev,comparable,compatible){
-  const curated=weekInsights[row.start]?.[traffic];
-  if(curated?.length)return curated;
-  return dynamicInsights(row,prev,comparable,compatible);
+  return editorialReading(row,prev,comparable);
 }
 // O coletor deve consultar start/end inclusivos e inserir os resultados em #live-data.
 function render(focusGroup){
@@ -564,18 +647,18 @@ function render(focusGroup){
   const compatible=(key)=>key==='views'?Number.isFinite(row.metrics?.organic_views)&&Number.isFinite(previous?.metrics?.organic_views):key==='reach'&&traffic==='organic'?row.split?.organic_sources?.reach==='media_product_type_non_ad'&&previous?.split?.organic_sources?.reach==='media_product_type_non_ad':key==='ad_link_clicks'||paidVolumeKeys.includes(key)?sourceFor(row,key)===sourceFor(previous,key):key==='story_link_clicks'?Number.isFinite(curMetrics.story_link_clicks)&&Number.isFinite(prevMetrics.story_link_clicks):key==='profile_clicks'?(row.metrics?.profile_clicks_source===previous?.metrics?.profile_clicks_source):traffic==='all'||(key==='engagement'?sourceFor(row,'interactions')===sourceFor(previous,'interactions'):sourceFor(row,key)===sourceFor(previous,key));
   const accountCards=()=>accountKeys().filter(key=>key!=='story_link_clicks'||Number.isFinite(curMetrics.story_link_clicks)).map(key=>card(metricLabel(key),curMetrics[key],key,prevMetrics[key],comparable&&key!=='followers'&&compatible(key),false,undefined,deltaSuffix));
   const insights=analysisItems(row,previous,comparable,compatible);
-  const next=weekInsights[row.start]?.actions||row.actions||[
-    'Cruzar o pico de desempenho dos destaques com a pauta editorial e a alocação de mídia paga da próxima semana.',
-    ...(traffic==='paid'?['Concentrar verba nos criativos e campanhas com melhor retorno em seguidores e cliques.']:['Replicar temas e formatos que mais geraram compartilhamentos e comentários na semana.'])];
+  const next=editorialActions(row,previous,comparable);
   const reachAnomaly=traffic==='organic'&&row.anomalies?.organic_reach?row.anomalies.organic_reach:null;
   const reachWarning=reachAnomaly?'⚠ Story fora da curva: '+int.format(reachAnomaly.story_reach)+' vs mediana '+int.format(reachAnomaly.median_story_reach):null;
   target.innerHTML='<div class="section-head"><h2 class="section-title">Métricas da semana ('+modeLabel+')</h2>'+trafficHtml+'</div><div class="kpis">'+
     kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable&&compatible(key),false,traffic==='all'&&key!=='reach'?row.reported?.[key]:undefined,deltaSuffix,undefined,key==='reach'?reachWarning:undefined)).join('')+
-    '</div>'+
+    '</div>'+qualityNote(row)+
     (insights.length?'<h2 class="section-title">Análise e insights ('+modeLabel+')</h2><div class="card highlight"><ul>'+insights.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':'')+
+    recordedContext(row)+
     '<h2 class="section-title">Métricas gerais da conta ('+modeLabel+')</h2><div class="kpis">'+
     accountCards().join('')+
     '</div>'+
+    ((traffic==='paid'||traffic==='all')?'<h2 class="section-title">Campanhas no Instagram</h2>'+campaignPanel(row):'')+
     (traffic==='paid'?
     ('<h2 class="section-title">Volume de veiculação publicitária (Pago)</h2>'+(paidVolumeKeys.some(k=>Number.isFinite(curMetrics[k]))?'<div class="cards">'+paidVolumeKeys.filter(k=>Number.isFinite(curMetrics[k])).map(k=>card(metricLabel(k),curMetrics[k],k,prevMetrics[k],comparable&&compatible(k),false,undefined,deltaSuffix)).join('')+'</div>':'<p class="empty">Sem dados de veiculação detalhada para esta semana.</p>'))
     :

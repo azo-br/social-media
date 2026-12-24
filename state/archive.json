@@ -10,7 +10,7 @@
       "metrics": {
         "views": 582673,
         "reach": 278028,
-        "interactions": 9253,
+        "interactions": 8571,
         "comments": 184,
         "profile_button_taps": 0,
         "new_followers": 3114,
@@ -27,8 +27,9 @@
         "viewers": 286815,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 8571,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 2.979648354479294
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 9253,
+        "engagement": 2.76003091389193
       },
       "counts": {
         "feed": 8,
@@ -36,7 +37,11 @@
         "reel": 2,
         "feed_owned": 5,
         "collaborations": 3,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 3,
+        "post_total": 3,
+        "reel_total": 5
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -121,12 +126,14 @@
           "interactions": 3145,
           "comments": 40,
           "ad_link_clicks": 7236,
+          "active_ads": 14,
+          "active_campaigns": 3,
           "new_followers": 1790,
           "engagement": 1.0127519804212017
         },
         "residual": {
           "views": 0,
-          "interactions": 682,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -135,13 +142,14 @@
         "overlap_reach": 14277,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 682; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 9253 (+682, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-10-04": {
@@ -154,7 +162,7 @@
       "metrics": {
         "views": 630975,
         "reach": 342435,
-        "interactions": 5336,
+        "interactions": 5036,
         "comments": 120,
         "profile_button_taps": 0,
         "new_followers": 2519,
@@ -171,8 +179,9 @@
         "viewers": 334627,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 5036,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 1.7091334219503211
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 5336,
+        "engagement": 1.6130427123204303
       },
       "counts": {
         "feed": 7,
@@ -180,7 +189,11 @@
         "reel": 0,
         "feed_owned": 6,
         "collaborations": 1,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 1,
+        "post_total": 6,
+        "reel_total": 1
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -278,12 +291,14 @@
           "interactions": 2878,
           "comments": 61,
           "ad_link_clicks": 8024,
+          "active_ads": 15,
+          "active_campaigns": 4,
           "new_followers": 1244,
           "engagement": 0.9218302077160839
         },
         "residual": {
           "views": 0,
-          "interactions": 300,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -292,13 +307,14 @@
         "overlap_reach": 11622,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 300; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 5336 (+300, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-10-11": {
@@ -311,7 +327,7 @@
       "metrics": {
         "views": 852941,
         "reach": 438282,
-        "interactions": 6323,
+        "interactions": 5974,
         "comments": 110,
         "profile_button_taps": 0,
         "new_followers": 3587,
@@ -328,8 +344,9 @@
         "viewers": 452069,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 5974,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 2.0081558504252603
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 6323,
+        "engagement": 1.8973150483062635
       },
       "counts": {
         "feed": 5,
@@ -337,7 +354,11 @@
         "reel": 1,
         "feed_owned": 4,
         "collaborations": 1,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 1,
+        "post_total": 3,
+        "reel_total": 2
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -409,12 +430,14 @@
           "interactions": 3671,
           "comments": 74,
           "ad_link_clicks": 10255,
+          "active_ads": 15,
+          "active_campaigns": 4,
           "new_followers": 2130,
           "engagement": 1.1658927924895035
         },
         "residual": {
           "views": 0,
-          "interactions": 349,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -423,13 +446,14 @@
         "overlap_reach": 16169,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 349; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 6323 (+349, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-10-18": {
@@ -442,7 +466,7 @@
       "metrics": {
         "views": 837876,
         "reach": 443547,
-        "interactions": 7325,
+        "interactions": 7043,
         "comments": 179,
         "profile_button_taps": 0,
         "new_followers": 3396,
@@ -459,8 +483,9 @@
         "viewers": 439133,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 7043,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 2.3082643742634037
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 7325,
+        "engagement": 2.2194001348719663
       },
       "counts": {
         "feed": 12,
@@ -468,7 +493,11 @@
         "reel": 2,
         "feed_owned": 6,
         "collaborations": 6,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 6,
+        "post_total": 4,
+        "reel_total": 8
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -566,12 +595,14 @@
           "interactions": 4074,
           "comments": 77,
           "ad_link_clicks": 10175,
+          "active_ads": 15,
+          "active_campaigns": 4,
           "new_followers": 2263,
           "engagement": 1.2838046499316187
         },
         "residual": {
           "views": 0,
-          "interactions": 282,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -580,13 +611,14 @@
         "overlap_reach": 11629,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 282; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 7325 (+282, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-10-25": {
@@ -599,7 +631,7 @@
       "metrics": {
         "views": 811118,
         "reach": 477495,
-        "interactions": 6614,
+        "interactions": 6300,
         "comments": 117,
         "profile_button_taps": 0,
         "new_followers": 3498,
@@ -616,8 +648,9 @@
         "viewers": 468484,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 6300,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 2.0695783867677155
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 6614,
+        "engagement": 1.9713250433378602
       },
       "counts": {
         "feed": 10,
@@ -625,7 +658,11 @@
         "reel": 1,
         "feed_owned": 4,
         "collaborations": 6,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 6,
+        "post_total": 3,
+        "reel_total": 7
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -697,12 +734,14 @@
           "interactions": 3488,
           "comments": 48,
           "ad_link_clicks": 10953,
+          "active_ads": 14,
+          "active_campaigns": 3,
           "new_followers": 2285,
           "engagement": 1.0914256747876914
         },
         "residual": {
           "views": 0,
-          "interactions": 314,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -711,13 +750,14 @@
         "overlap_reach": 4274,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 314; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 6614 (+314, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-11-01": {
@@ -730,7 +770,7 @@
       "metrics": {
         "views": 810235,
         "reach": 451315,
-        "interactions": 4853,
+        "interactions": 4646,
         "comments": 98,
         "profile_button_taps": 0,
         "new_followers": 3807,
@@ -747,8 +787,9 @@
         "viewers": 471934,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 4646,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 1.5052029217002931
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 4853,
+        "engagement": 1.44099995347611
       },
       "counts": {
         "feed": 5,
@@ -756,7 +797,11 @@
         "reel": 0,
         "feed_owned": 4,
         "collaborations": 1,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 1,
+        "post_total": 4,
+        "reel_total": 1
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -828,12 +873,14 @@
           "interactions": 2887,
           "comments": 78,
           "ad_link_clicks": 11800,
+          "active_ads": 14,
+          "active_campaigns": 3,
           "new_followers": 2446,
           "engagement": 0.8954298032039452
         },
         "residual": {
           "views": 0,
-          "interactions": 207,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -842,13 +889,14 @@
         "overlap_reach": 14765,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 207; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 4853 (+207, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-11-08": {
@@ -861,7 +909,7 @@
       "metrics": {
         "views": 1338389,
         "reach": 772154,
-        "interactions": 8892,
+        "interactions": 8444,
         "comments": 225,
         "profile_button_taps": 0,
         "new_followers": 5136,
@@ -878,8 +926,9 @@
         "viewers": 760312,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 8444,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 2.722554767991917
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 8892,
+        "engagement": 2.5853860167480596
       },
       "counts": {
         "feed": 10,
@@ -887,7 +936,11 @@
         "reel": 3,
         "feed_owned": 6,
         "collaborations": 4,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 4,
+        "post_total": 3,
+        "reel_total": 7
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -985,12 +1038,14 @@
           "interactions": 5474,
           "comments": 95,
           "ad_link_clicks": 21671,
+          "active_ads": 16,
+          "active_campaigns": 4,
           "new_followers": 3868,
           "engagement": 1.6760306792608808
         },
         "residual": {
           "views": 0,
-          "interactions": 448,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -999,13 +1054,14 @@
         "overlap_reach": 27796,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 448; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 8892 (+448, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-11-15": {
@@ -1018,7 +1074,7 @@
       "metrics": {
         "views": 541141,
         "reach": 286029,
-        "interactions": 6707,
+        "interactions": 5468,
         "comments": 116,
         "profile_button_taps": 0,
         "new_followers": 3300,
@@ -1035,8 +1091,9 @@
         "viewers": 266569,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 5468,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 2.038961275848022
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 6707,
+        "engagement": 1.6622991287217808
       },
       "counts": {
         "feed": 6,
@@ -1044,7 +1101,11 @@
         "reel": 1,
         "feed_owned": 4,
         "collaborations": 2,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 2,
+        "post_total": 3,
+        "reel_total": 3
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -1116,12 +1177,14 @@
           "interactions": 1624,
           "comments": 21,
           "ad_link_clicks": 7672,
+          "active_ads": 16,
+          "active_campaigns": 4,
           "new_followers": 1272,
           "engagement": 0.4937040572502143
         },
         "residual": {
           "views": 0,
-          "interactions": 1239,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -1130,13 +1193,14 @@
         "overlap_reach": 11494,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 1239; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 6707 (+1239, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-11-22": {
@@ -1149,7 +1213,7 @@
       "metrics": {
         "views": 1054730,
         "reach": 455719,
-        "interactions": 22493,
+        "interactions": 21280,
         "comments": 650,
         "profile_button_taps": 0,
         "new_followers": 5888,
@@ -1166,8 +1230,9 @@
         "viewers": 419878,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 21280,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 6.7405662639048725
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 22493,
+        "engagement": 6.377061756808593
       },
       "counts": {
         "feed": 9,
@@ -1175,7 +1240,11 @@
         "reel": 1,
         "feed_owned": 6,
         "collaborations": 3,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 1,
+        "collab_reel": 2,
+        "post_total": 6,
+        "reel_total": 3
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -1273,12 +1342,14 @@
           "interactions": 5687,
           "comments": 132,
           "ad_link_clicks": 16608,
+          "active_ads": 20,
+          "active_campaigns": 6,
           "new_followers": 4602,
           "engagement": 1.7042457805907172
         },
         "residual": {
           "views": 0,
-          "interactions": 1213,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -1287,13 +1358,14 @@
         "overlap_reach": 22279,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 1213; total da conta preservado.",
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 22493 (+1213, diferença estrutural ligada à dupla contagem de shares no MBS).",
         "Live na semana: 328 interações e 302 comentários de live entram nos KPIs, sem card correspondente nos Destaques."
       ]
     },
@@ -1307,7 +1379,7 @@
       "metrics": {
         "views": 472216,
         "reach": 209914,
-        "interactions": 9236,
+        "interactions": 8885,
         "comments": 100,
         "profile_button_taps": 0,
         "new_followers": 2284,
@@ -1324,8 +1396,9 @@
         "viewers": 219256,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 8885,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 2.7568174220354362
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 9236,
+        "engagement": 2.652048808443574
       },
       "counts": {
         "feed": 7,
@@ -1333,7 +1406,11 @@
         "reel": 3,
         "feed_owned": 7,
         "collaborations": 0,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 0,
+        "post_total": 4,
+        "reel_total": 3
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -1444,12 +1521,14 @@
           "interactions": 2029,
           "comments": 40,
           "ad_link_clicks": 5712,
+          "active_ads": 19,
+          "active_campaigns": 6,
           "new_followers": 1310,
           "engagement": 0.6056282534982569
         },
         "residual": {
           "views": 0,
-          "interactions": 351,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -1458,13 +1537,14 @@
         "overlap_reach": 17248,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 351; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). O Meta Business Suite reporta valor superior por contabilizar shares duas vezes (+368 nesta semana)."
       ]
     },
     "2026-12-06": {
@@ -1477,7 +1557,7 @@
       "metrics": {
         "views": 296757,
         "reach": 102205,
-        "interactions": 3415,
+        "interactions": 3169,
         "comments": 58,
         "profile_button_taps": 0,
         "new_followers": 1617,
@@ -1494,8 +1574,9 @@
         "viewers": 106691,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 3169,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 1.0176229044119838
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 3415,
+        "engagement": 0.9443182969492172
       },
       "split": {
         "organic": {
@@ -1512,12 +1593,14 @@
           "interactions": 914,
           "comments": 13,
           "ad_link_clicks": 2350,
+          "active_ads": 13,
+          "active_campaigns": 3,
           "new_followers": 520,
           "engagement": 0.2723593952071898
         },
         "residual": {
           "views": 0,
-          "interactions": 246,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -1526,6 +1609,8 @@
         "overlap_reach": 13670,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
@@ -1536,7 +1621,11 @@
         "reel": 1,
         "feed_owned": 4,
         "collaborations": 1,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 1,
+        "post_total": 3,
+        "reel_total": 2
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -1594,8 +1683,7 @@
         }
       ],
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 246; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). O Meta Business Suite reporta valor superior por contabilizar shares duas vezes (+281 nesta semana)."
       ]
     },
     "2026-12-13": {
@@ -1608,7 +1696,7 @@
       "metrics": {
         "views": 780921,
         "reach": 459631,
-        "interactions": 7104,
+        "interactions": 6388,
         "comments": 123,
         "profile_button_taps": 0,
         "viewers": 457992,
@@ -1621,11 +1709,11 @@
         "story_views": 247992,
         "story_reach": 149957,
         "followers": 337549,
-        "interactions_api": 6388,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 7104,
         "followers_expected": 337727,
         "followers_diff": -178,
-        "engagement": 2.104583334567722
+        "engagement": 1.8924659827165833
       },
       "split": {
         "organic": {
@@ -1636,7 +1724,9 @@
           "new_followers": 1432,
           "engagement": 1.0229625920977399,
           "content_follows": 10,
-          "content_follows_items": 4
+          "content_follows_items": 4,
+          "story_link_clicks": 270,
+          "story_link_clicks_items": 12
         },
         "paid": {
           "views": 383018,
@@ -1644,12 +1734,14 @@
           "interactions": 2935,
           "comments": 33,
           "ad_link_clicks": 8547,
+          "active_ads": 13,
+          "active_campaigns": 3,
           "new_followers": 1629,
           "engagement": 0.8695033906188434
         },
         "residual": {
           "views": 0,
-          "interactions": 716,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -1658,6 +1750,8 @@
         "overlap_reach": 24038,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
@@ -1670,6 +1764,10 @@
         "feed_owned": 7,
         "feed_source": "meta_business_suite_verified_2026_12_23",
         "collaborations": 3,
+        "collab_post": 0,
+        "collab_reel": 3,
+        "post_total": 4,
+        "reel_total": 6,
         "stories_total": 27,
         "stories_total_source": "meta_business_suite_verified_2026_12_23"
       },
@@ -1682,13 +1780,13 @@
           "published_at": "14/12/2026 14:23",
           "published_iso": "2026-12-14T14:23:01-03:00",
           "title": "Dá uma olhada nas máquinas que passaram por aqui e roubaram a cena no nosso estacionamento! Quer ver a sua máquina brilhando por aqui também",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958125039_18407970538205517_7812771176027752977_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=dJojyiv5GdYQ7kNvwEe7LI_&_nc_oc=AdqH2Z-XcCfmHJMkIcLX7x1c2Cs9N_s5DRdlpP5pN_ZKjsSJi1SAbJi9e2RGZX6LwCU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQU87EzyVPhJLlk1MCfOhmRvi90W11a1EEALxgEtVrYbHw&oe=6B3223DB",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/958125039_18407970538205517_7812771176027752977_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=dJojyiv5GdYQ7kNvwGvy_CQ&_nc_oc=Adrc956if2NV2FWMwwh_4svr61TAdfCLuOk4xJ4_Tn4VnYwzL7XsxhPLIKedolyvUOk&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVHqQ87-w2wYEdYp7GK4M7C5f9BOLVLJgW28v1R4P5MRw&oe=6B3223DB",
           "url": "https://www.instagram.com/p/Dg7-xaZn8YC/",
-          "likes": 634,
+          "likes": 635,
           "comments": 13,
-          "views": 43980,
-          "reach": 21722,
-          "interactions": 722,
+          "views": 44145,
+          "reach": 21857,
+          "interactions": 723,
           "shares": 45,
           "saved": 23,
           "follows": 7
@@ -1700,12 +1798,12 @@
           "published_at": "17/12/2026 10:24",
           "published_iso": "2026-12-17T10:24:36-03:00",
           "title": "Atenção, apaixonados por carros! 🚗💨 A agenda de encontros na AutoZone está no ar! Marque aqui nos comentários quem não pode perder isso!",
-          "image": "https://scontent-sea5-2.cdninstagram.com/v/t39.30808-6/972103765_1627128752774324_7161726139066876640_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=j39NNjdWUQ0Q7kNvwF0bc5y&_nc_oc=AdoI8NR_I40WBFyE9z2k0a2pdTmugNLREQnwvHX0slZiaKeVdmsVtelBERDFUCHQims&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUs79vXE48TBYEuICu6A9v8ddV7xVPlCG0f4fOjmroXxg&oe=6B322B9C",
+          "image": "https://scontent-dfw5-3.cdninstagram.com/v/t39.30808-6/972103765_1627128752774324_7161726139066876640_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=j39NNjdWUQ0Q7kNvwEeZ0uw&_nc_oc=AdoZmmObeXvMuCZ8Wstm73fH2pzDF0DQVKPYJvA9ooddSdYsdZyeiWeAVHf4dhOWnsc&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWKlmt4CDMl0Anp0MFG3Hv2TQ2B8-xdGWtoPxjETD0FXw&oe=6B322B9C",
           "url": "https://www.instagram.com/p/DhDR32iDqKn/",
           "likes": 79,
           "comments": 5,
-          "views": 9148,
-          "reach": 4315,
+          "views": 9207,
+          "reach": 4332,
           "interactions": 98,
           "shares": 8,
           "saved": 3,
@@ -1718,12 +1816,12 @@
           "published_at": "18/12/2026 17:42",
           "published_iso": "2026-12-18T17:42:04-03:00",
           "title": "Mais do que trocar peças, é sobre entregar confiança. 🔧 Celebramos quem cuida da nossa segurança em cada quilômetro rodado! Conte sempre com",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/937677031_1628762722610927_624973780183133950_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=pROkUteyLf8Q7kNvwGxOH27&_nc_oc=AdqeBxeNnwmFWsCYdTn2yumNfMcm2poZHUqSyoTYotXR-PeB3irMEfpfoiXcNBnRVus&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUfxUskTUsNUq8D7vtoKnvqAyj4yWNiSG1m1mQVf4Nx_A&oe=6B320491",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t39.30808-6/937677031_1628762722610927_624973780183133950_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=pROkUteyLf8Q7kNvwGlClFB&_nc_oc=AdryPUtznXjD_KLBB-oc4rnbKTIr-ISxo-0mprktHJ1YrfBnTmirFURLnQM1FP31iyI&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWVMCiJMX3PdnuCHHsVx8w_cPaXRFTCwpnBuFPRcm9-5Q&oe=6B323CD1",
           "url": "https://www.instagram.com/p/DhGou3-ltxM/",
           "likes": 25,
           "comments": 1,
-          "views": 6353,
-          "reach": 2933,
+          "views": 6391,
+          "reach": 2980,
           "interactions": 32,
           "shares": 5,
           "saved": 0,
@@ -1736,12 +1834,12 @@
           "published_at": "15/12/2026 18:30",
           "published_iso": "2026-12-15T18:30:27-03:00",
           "title": "Férias combinam com descanso, não com imprevistos! Prepare seu porta-malas antes de pegar a estrada, arraste para o lado e confira o checkli",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/961467579_1625302492956950_1764662056617485587_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=j9xfJmwAtTUQ7kNvwF-dXGn&_nc_oc=AdrFicN7-Ab1UKqG7-41RUcVUZAm4eTHWkAl1C4G20B-d5gdkcxcxgo8_DeSlTtUz-M&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVjZkkzTu5P77n8ccmd0S6OWySZmakKRQK-LlYKkcouTw&oe=6B320E68",
+          "image": "https://scontent-dfw5-1.cdninstagram.com/v/t39.30808-6/961467579_1625302492956950_1764662056617485587_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=j9xfJmwAtTUQ7kNvwFByH9O&_nc_oc=Adr5jbKeHqkrV3cnm14kK6w-zpLigymSzBrlOPJ_5ZnnDGDszzwvZYoQdnV7XG7dV3A&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVgQUJPHEPwm-dBV-5M9v0cgm-ZE42HBIcO5SyVq8fsQg&oe=6B3246A8",
           "url": "https://www.instagram.com/p/Dg-_4irjpGp/",
           "likes": 18,
           "comments": 0,
-          "views": 5744,
-          "reach": 2896,
+          "views": 5774,
+          "reach": 2921,
           "interactions": 23,
           "shares": 2,
           "saved": 2,
@@ -1754,13 +1852,13 @@
           "published_at": "16/12/2026 17:57",
           "published_iso": "2026-12-16T17:57:19-03:00",
           "title": "Esqueça o multiverso: a maior ameaça de fim de ano é o carro te deixar na mão! Ainda bem que os verdadeiros heróis usam macacão, carregam Du",
-          "image": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/954633256_18408308176205517_7627526561052238314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=5kw_qwz7KG8Q7kNvwHunR30&_nc_oc=Adq9TeS_OOL8RyOBeayIBelFCEIZKYCDTKljjQlUf542BCZWDH7To85hh6MPm-o1UFQ&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_tpa=Q5bMBQLueZJlYjpBex_JhJKfvBEbfN5SnhsT3nR7GvbxKl442o2nuuzdw8oDUf94kpqeyYGSVHLmdrZNiw&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQWgzRoY_SWv2SOWUUri7UfmkzBQmVUrqz6bK_cM4PcnVw&oe=6B31F8DF",
+          "image": "https://scontent-dfw5-3.cdninstagram.com/v/t51.82787-15/954633256_18408308176205517_7627526561052238314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=5kw_qwz7KG8Q7kNvwEhRYU0&_nc_oc=Adrh6LvSgp37wFNPpicFz6yQS5zGVUZAs8MXLN-K7Ut2VpCutHNoAaZs_myldym2yPI&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_tpa=Q5bMBQJwYywVkGOaVtRqfigTOQBZsp6-mh8pOidG015h90xWp5EOGd4DPCWK3kCbDwr1bE6snX0EBW-POg&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQWPsjkKMnKjYf-ZFc9T-8_7sT2I4O-7sItwD9YVDXq2dQ&oe=6B32311F",
           "url": "https://www.instagram.com/reel/DhBgztqTmyk/",
-          "likes": 233,
+          "likes": 234,
           "comments": 7,
-          "views": 12411,
-          "reach": 9111,
-          "interactions": 341,
+          "views": 12452,
+          "reach": 9150,
+          "interactions": 342,
           "shares": 76,
           "saved": 11
         },
@@ -1771,13 +1869,13 @@
           "published_at": "13/12/2026 12:01",
           "published_iso": "2026-12-13T12:01:27-03:00",
           "title": "🚗🔥 A inauguração da AutoZone de Petrópolis foi um sucesso absoluto! Que encontro de carros inesquecível, com a presença ilustre do público d",
-          "image": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958125386_18407785525205517_4191571837077651183_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=iO8uK-468HwQ7kNvwGRjOsY&_nc_oc=AdrOFKqH0RbpIHM_kQMZYftA8dFgqfZG6xDlYdflGULfGkXl0v-Qx4x-GNvMdPebf8I&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_tpa=Q5bMBQJwGvIactU_KRypp2S6EZj9i4Z3SzsIjxeMM0MT5CQJQ8vbGML1MKsSy8oKT3EStmrjMkSUibZDCg&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQXDWXqfoj-lAVUoiekxpi0LMmoZY3MEMAxiRcHAYrQQCw&oe=6B320FB5",
+          "image": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/958125386_18407785525205517_4191571837077651183_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=iO8uK-468HwQ7kNvwFkJoZH&_nc_oc=AdpW5BUhD4DgW2x5Oxdr5gNEc7Xa7uhLyXbdIlHJOpQKHrAi46b3lggSehOkbUKuigc&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_tpa=Q5bMBQJfAkceR85SYmjmWI3HmPMsirnGpEkU4ZAEA6jz0vbeex0V6wW_x4rRLN8A_2y2I-Ox0HlIDr886A&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQW38XLb8dS-JCmF6XVzaBUUtcn_uo-Mplci3YuIJ8prrg&oe=6B3247F5",
           "url": "https://www.instagram.com/reel/Dg5JhOKTZlv/",
-          "likes": 184,
+          "likes": 185,
           "comments": 12,
-          "views": 5502,
-          "reach": 4267,
-          "interactions": 232,
+          "views": 5516,
+          "reach": 4275,
+          "interactions": 233,
           "shares": 20,
           "saved": 3
         },
@@ -1788,15 +1886,54 @@
           "published_at": "14/12/2026 18:00",
           "published_iso": "2026-12-14T18:00:06-03:00",
           "title": "🏁🔥 Velocidade, adrenalina e muita emoção para fechar o ano! O último grande encontro da temporada reuniu Ultimate Drift e Stock Car no Autód",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958291150_18407982430205517_9102380088674663583_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=JSd1MRTEdp8Q7kNvwG3-MKY&_nc_oc=AdqeTuvUnDOsv5Tr9zJLUTT9YFJNRRSdcU2_pmxZgBI52_Z8bV3DCDCgEfyp6Z0pbxY&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_tpa=Q5bMBQLC2R_KUQDXjFGm0srmGJ_FY_pq38tXOQs8VhyVK2KH6m1Vu-s2CyRICi7MvzAI_OGnyb7uYWyY0Q&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQV8zLDoL7MC-vea6dT38JyiaPclo5Hlk4tb9WnvR_2XMA&oe=6B321608",
+          "image": "https://scontent-dfw6-2.cdninstagram.com/v/t51.82787-15/958291150_18407982430205517_9102380088674663583_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=JSd1MRTEdp8Q7kNvwEfTlf8&_nc_oc=AdoWW70qawUUaw7jwK-o4XIXx0Ebqikp9GVdWsFQhuT4_TXL1GczoeeRFowR_MUu37E&_nc_zt=23&_nc_ht=scontent-dfw6-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_tpa=Q5bMBQLdjDBEv83eU3z0fS0a6Q7r7BS-DdGsm1O_qeSV-B95rr60SPdTwN1GQoDBChOs_2gfJAelfzbkpQ&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQXV2oG02zvBwBm70txTRhSlSCfdKZEfgBRV5EjjRvDwvA&oe=6B324E48",
           "url": "https://www.instagram.com/reel/Dg8Xo0UBC9k/",
-          "likes": 81,
+          "likes": 82,
           "comments": 0,
-          "views": 4965,
-          "reach": 4227,
-          "interactions": 93,
+          "views": 4982,
+          "reach": 4235,
+          "interactions": 94,
           "shares": 7,
           "saved": 2
+        },
+        {
+          "id": "18124959007981885",
+          "type": "reel",
+          "date": "2026-12-16",
+          "published_at": "16/12/2026 15:00",
+          "published_iso": "2026-12-16T15:00:07-03:00",
+          "title": "😱Atenção, apaixonados por carros e motos! Tem novidade chegando a Petrópolis! 🚘A AutoZone acaba de inaugurar sua unidade na cidade e traz um",
+          "collaborative": true,
+          "image": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/958132739_18034260551875878_27744058723689526_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=_I4_pyLGWKoQ7kNvwF5xSJf&_nc_oc=Adra9EtnzROZkqGGrepLM920aizJPyzHwbKTIjPwNXYUOgez7cnyIBPZPR1p4x_YIYc&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&edm=ACEIg2EEAAAA&_nc_gid=E1aXRL1sREartjkmfWVlHA&_nc_tpa=Q5bMBQImxayc17nazpZHGjXkzod8YL2WOrB-Zorl7jgLj6tEmrVfM4k8_VcZycSOFds9FAJCmSOA3KDb3g&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQW_Sah_wQrZinA482AGqDzeNpx4dMwLp60aQABSIGwuxQ&oe=6B3243DD",
+          "url": "https://www.instagram.com/reel/DhBMreJSXi2/",
+          "likes": 122,
+          "comments": 8
+        },
+        {
+          "id": "18111245531207337",
+          "type": "reel",
+          "date": "2026-12-15",
+          "published_at": "15/12/2026 19:39",
+          "published_iso": "2026-12-15T19:39:29-03:00",
+          "title": "Mega inauguração da maior auto peças do Brasil agora em Petrópolis! Tivemos o prazer de estar presentes nessa data tão importante e mostrar ",
+          "collaborative": true,
+          "image": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/958288671_18656475397024247_3090288569485637612_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=_W8aDPvo_mAQ7kNvwGpZ1_g&_nc_oc=Adp0jqkfuvI8oNyy3e4M-ujcI4BDqtsbxXuyqxg4Emjnwi84C-ncnQH70slFQkn5F0o&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&edm=ACEIg2EEAAAA&_nc_gid=E1aXRL1sREartjkmfWVlHA&_nc_tpa=Q5bMBQLfEANXA9b8DiK-RRUzBW66kKAOEE7lSco1mtu9Dl2s6B-lyTAO-JPDFyB-_eisyN8jCKHjZuWiEA&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQUjAyKctk3GUkNUmOcBgp6OIXMwXabeRz5IxWT0jwIE8w&oe=6B3230AD",
+          "url": "https://www.instagram.com/reel/Dg_Hkt9h8bc/",
+          "likes": 689,
+          "comments": 46
+        },
+        {
+          "id": "18092251106309386",
+          "type": "reel",
+          "date": "2026-12-15",
+          "published_at": "15/12/2026 12:02",
+          "published_iso": "2026-12-15T12:02:53-03:00",
+          "title": "Petrópolis ganhou um novo endereço para quem vive a cultura automotiva. Estivemos presentes na inauguração da autozonebrasil para conhecer d",
+          "collaborative": true,
+          "image": "https://scontent-dfw6-2.cdninstagram.com/v/t51.82787-15/961419153_18169376212549485_7066835515257032604_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=t_AnSwL9zMYQ7kNvwFFefaO&_nc_oc=AdqaKTQ-PWFCzPaMQB0Tt1JJBBKyLhQWmf67XA2ab6Umds9DVGOG7A4POLNBTMRnOPI&_nc_zt=23&_nc_ht=scontent-dfw6-2.cdninstagram.com&edm=ACEIg2EEAAAA&_nc_gid=E1aXRL1sREartjkmfWVlHA&_nc_tpa=Q5bMBQLBIh7QEGoMu55bOEf1CiyjePd_Mh0BoM1cRTQRvpExIr078V7aZE2kBmQtNT2oKZUsT_omZEVDjg&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQUtFW06sUJJvWLCcix7QiZcYYHMf5DAjRnMjjGl8JxQwQ&oe=6B3234FF",
+          "url": "https://www.instagram.com/reel/Dg-TK8rBtUg/",
+          "likes": 111,
+          "comments": 5
         },
         {
           "type": "story",
@@ -1935,8 +2072,7 @@
         }
       ],
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 716; total da conta preservado.",
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). O Meta Business Suite reporta valor superior por contabilizar shares duas vezes (+742 nesta semana).",
         "Alcance de story fora da curva: 149957 pessoas contra mediana de 11633 nas semanas anteriores. Visualizações/alcance de story: 1.65, contra 4,56–11,46 nas semanas anteriores e cerca de 1,3 no bucket AD; mudança que exige validação. Hipótese a confirmar na Meta: anúncio em placement de Stories ou story impulsionado classificado no bucket STORY do breakdown media_product_type, em vez de AD. Os stories orgânicos capturados na semana somam só uma fração dessas visualizações. Sem causa afirmada; probes reach_by_follow_type e views_by_follower_type gravam a evidência nas próximas coletas.",
         "Base de seguidores é captura dentro da semana, não fechamento de sábado: base anterior + líquido = 337727, captura exibida 337549 (diferença de -178)."
       ],
@@ -1958,7 +2094,7 @@
       "metrics": {
         "views": 1191119,
         "reach": 533961,
-        "interactions": 15457,
+        "interactions": 14725,
         "comments": 135,
         "profile_button_taps": 0,
         "new_followers": 4050,
@@ -1975,8 +2111,9 @@
         "viewers": 552166,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 14725,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 5.014729165044511
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 15457,
+        "engagement": 4.777245711022866
       },
       "counts": {
         "feed": 13,
@@ -1984,7 +2121,11 @@
         "reel": 2,
         "feed_owned": 5,
         "collaborations": 8,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 8,
+        "post_total": 3,
+        "reel_total": 10
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -2069,12 +2210,14 @@
           "interactions": 4214,
           "comments": 57,
           "ad_link_clicks": 12351,
+          "active_ads": 14,
+          "active_campaigns": 3,
           "new_followers": 2616,
           "engagement": 1.3671520153650496
         },
         "residual": {
           "views": 0,
-          "interactions": 732,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -2083,13 +2226,14 @@
         "overlap_reach": 16043,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 732; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 15457 (+732, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-08-30": {
@@ -2102,7 +2246,7 @@
       "metrics": {
         "views": 971283,
         "reach": 549821,
-        "interactions": 7325,
+        "interactions": 6709,
         "comments": 207,
         "profile_button_taps": 0,
         "new_followers": 4893,
@@ -2117,8 +2261,9 @@
         "viewers": 533187,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 6709,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 2.4637583666879688
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 7325,
+        "engagement": 2.2565672194006257
       },
       "counts": {
         "feed": 9,
@@ -2126,7 +2271,11 @@
         "reel": 2,
         "feed_owned": 6,
         "collaborations": 3,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 3,
+        "post_total": 4,
+        "reel_total": 5
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -2224,12 +2373,14 @@
           "interactions": 3385,
           "comments": 68,
           "ad_link_clicks": 12639,
+          "active_ads": 16,
+          "active_campaigns": 5,
           "new_followers": 3150,
           "engagement": 1.138542262285157
         },
         "residual": {
           "views": 0,
-          "interactions": 616,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -2238,13 +2389,14 @@
         "overlap_reach": 22186,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 616; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 7325 (+616, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-09-06": {
@@ -2257,7 +2409,7 @@
       "metrics": {
         "views": 1022158,
         "reach": 518287,
-        "interactions": 6352,
+        "interactions": 6070,
         "comments": 110,
         "profile_button_taps": 0,
         "new_followers": 4870,
@@ -2274,8 +2426,9 @@
         "viewers": 518180,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 6070,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 2.1086667131423185
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 6352,
+        "engagement": 2.0150514717842998
       },
       "counts": {
         "feed": 5,
@@ -2283,7 +2436,11 @@
         "reel": 0,
         "feed_owned": 4,
         "collaborations": 1,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 1,
+        "post_total": 4,
+        "reel_total": 1
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -2355,12 +2512,14 @@
           "interactions": 3470,
           "comments": 61,
           "ad_link_clicks": 11559,
+          "active_ads": 14,
+          "active_campaigns": 3,
           "new_followers": 2950,
           "engagement": 1.1519322252210082
         },
         "residual": {
           "views": 0,
-          "interactions": 282,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -2369,13 +2528,14 @@
         "overlap_reach": 14069,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 282; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 6352 (+282, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-09-13": {
@@ -2388,7 +2548,7 @@
       "metrics": {
         "views": 919924,
         "reach": 506650,
-        "interactions": 12823,
+        "interactions": 12331,
         "comments": 213,
         "profile_button_taps": 0,
         "new_followers": 4519,
@@ -2405,8 +2565,9 @@
         "viewers": 513036,
         "viewers_source": "meta_business_suite_verified",
         "interactions_api": 12331,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
-        "engagement": 4.204538002491966
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 12823,
+        "engagement": 4.043215948586792
       },
       "counts": {
         "feed": 9,
@@ -2414,7 +2575,11 @@
         "reel": 2,
         "feed_owned": 5,
         "collaborations": 4,
-        "feed_source": "meta_business_suite_verified_2026_12_23"
+        "feed_source": "meta_business_suite_verified_2026_12_23",
+        "collab_post": 0,
+        "collab_reel": 4,
+        "post_total": 3,
+        "reel_total": 6
       },
       "storiesCaptured": 0,
       "highlights": [
@@ -2499,12 +2664,14 @@
           "interactions": 3068,
           "comments": 62,
           "ad_link_clicks": 11454,
+          "active_ads": 14,
+          "active_campaigns": 3,
           "new_followers": 3110,
           "engagement": 1.0059676044330774
         },
         "residual": {
           "views": 0,
-          "interactions": 492,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -2513,13 +2680,14 @@
         "overlap_reach": 16336,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
       },
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 492; total da conta preservado."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). Referência Meta Business Suite: 12823 (+492, diferença estrutural ligada à dupla contagem de shares no MBS)."
       ]
     },
     "2026-12-20": {
@@ -2532,7 +2700,7 @@
       "metrics": {
         "views": 299667,
         "reach": 201375,
-        "interactions": 2177,
+        "interactions": 2040,
         "comments": 51,
         "profile_button_taps": 0,
         "viewers": 207350,
@@ -2544,12 +2712,12 @@
         "organic_views": 93414,
         "story_views": 57617,
         "story_reach": 25592,
-        "followers": 338692,
-        "interactions_api": 2040,
-        "interactions_source": "meta_business_suite_verified_2026_12_23",
+        "followers": 338746,
+        "interactions_source": "instagram_insights_api",
+        "interactions_mbs_ref": 2177,
         "followers_expected": 338438,
-        "followers_diff": 254,
-        "engagement": 0.6427668796428613
+        "followers_diff": 308,
+        "engagement": 0.6022211332384736
       },
       "split": {
         "organic": {
@@ -2558,9 +2726,11 @@
           "interactions": 753,
           "comments": 28,
           "new_followers": 471,
-          "engagement": 0.22232588900830252,
+          "engagement": 0.22229044771008366,
           "content_follows": 5,
-          "content_follows_items": 13
+          "content_follows_items": 13,
+          "story_link_clicks": 0,
+          "story_link_clicks_items": 12
         },
         "paid": {
           "views": 206253,
@@ -2568,12 +2738,14 @@
           "interactions": 1287,
           "comments": 23,
           "ad_link_clicks": 5092,
+          "active_ads": 13,
+          "active_campaigns": 3,
           "new_followers": 850,
-          "engagement": 0.3799912604962621
+          "engagement": 0.37993068552839
         },
         "residual": {
           "views": 0,
-          "interactions": 137,
+          "interactions": 0,
           "comments": 0
         },
         "organic_sources": {
@@ -2582,6 +2754,8 @@
         "overlap_reach": 5445,
         "paid_sources": {
           "ad_link_clicks": "paid_link_clicks",
+          "active_ads": "paid_active_ads",
+          "active_campaigns": "paid_active_campaigns",
           "new_followers": "paid_follows_account"
         },
         "ads_scope": "instagram"
@@ -2594,6 +2768,10 @@
         "feed_owned": 3,
         "feed_source": "meta_business_suite_verified_2026_12_23",
         "collaborations": 0,
+        "collab_post": 0,
+        "collab_reel": 0,
+        "post_total": 1,
+        "reel_total": 2,
         "stories_total": 12,
         "stories_total_source": "meta_business_suite_verified_2026_12_23"
       },
@@ -2606,13 +2784,13 @@
           "published_at": "22/12/2026 16:50",
           "published_iso": "2026-12-22T16:50:01-03:00",
           "title": "Revisão básica do carro, com custo zero, só na AutoZone! Troca de óleo e filtro, check-up de motor, teste e troca de bateria… Tudo para faci",
-          "image": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/957934333_18409106311205517_3377541357391604308_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=XJM2Kmt6Z68Q7kNvwFRuW9t&_nc_oc=AdpnligOs11zpOkYcMQjDpV1hglpNa5wIVdAV_ZpuBga0m1fkcvfwM85bnhuFR1TNq0&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXVddV8H8ihUIEqfAYyOzsD6q-pwrEuF8vFitflDPR62w&oe=6B32062A",
+          "image": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/957934333_18409106311205517_3377541357391604308_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=XJM2Kmt6Z68Q7kNvwFsU5xG&_nc_oc=AdrEGJd8MhT8eXYz_MY1YL92NXjBEDZ0M_0zbU676Kvf823dwJh1b9qFSkUtRXm0d4o&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVUk317XJhDCY8dzPzcJUigHm4FlvcceuGFajN468sATQ&oe=6B323E6A",
           "url": "https://www.instagram.com/p/DhQ19GJn47u/",
-          "likes": 27,
+          "likes": 28,
           "comments": 0,
-          "views": 4513,
-          "reach": 1835,
-          "interactions": 32,
+          "views": 4625,
+          "reach": 1892,
+          "interactions": 34,
           "shares": 2,
           "saved": 2,
           "follows": 0
@@ -2624,12 +2802,12 @@
           "published_at": "20/12/2026 10:01",
           "published_iso": "2026-12-20T10:01:10-03:00",
           "title": "Toda oficina tem o seu mestre... e aquele ajudante fiel! 🐶🔧 A gente sabe que, com a ferramenta certa e uma parceria de verdade, o serviço fl",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/966321158_18408822151205517_363982174082345027_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=e-QVtfYFH9kQ7kNvwGIwBhR&_nc_oc=AdqFjfuDisGcrnWKGwNHwmJmp1W0ej1wyO5XT8kqw0bh4-rMCR7knvVRvcBbJeBgdK8&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_tpa=Q5bMBQLOUInFqq3cRx7mqFGb8cp5ib94Yj4wm7-vjPf0NQnRhQyqKnsuynszvfWMZ2ktsbQgbRfjnitgjQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQXt2a9unQSs6KozAVDtbb0jTQZUCqbuXF8LmovXBmf7Xw&oe=6B320A3D",
+          "image": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/966321158_18408822151205517_363982174082345027_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=e-QVtfYFH9kQ7kNvwGK17_A&_nc_oc=Adp0Wf_JLV6Js-xxabN8PjVwdiIc-78t_lbj2XpoC551nl-pcHcpNyd8IJIBu2tg8Pg&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_tpa=Q5bMBQIxJP56xloA8RtW_bP4LUff847aisZFNzGE4jUpwPgZKWzjuwTuRaWHbLyOQAjoDnXKAtsqLsG05w&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQX-QYuIiLOJGGH_BpJ_lXDrhsVHHRclrLrZ19vftdDgwQ&oe=6B32427D",
           "url": "https://www.instagram.com/reel/DhK9h9DDRoD/",
           "likes": 42,
           "comments": 6,
-          "views": 3218,
-          "reach": 2285,
+          "views": 3261,
+          "reach": 2322,
           "interactions": 62,
           "shares": 12,
           "saved": 2
@@ -2641,13 +2819,13 @@
           "published_at": "21/12/2026 17:58",
           "published_iso": "2026-12-21T17:58:04-03:00",
           "title": "Ídolos em campo, mecânicos na torcida e um motivo gigante para comemorar. 🙌⚽ Assim foi o Jogo das Estrelas com os amigos do Marcos Assunção ",
-          "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958127180_18408984019205517_8523315320753025064_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=WePW6BRITREQ7kNvwHIo2w8&_nc_oc=AdrplauTf9hh0uTYJB6BAJ-zj7RyIJ0xFPKtl7byHpxcoENE9r3knyOyc8zXcaShM64&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=mn98vlE9ziHZ5MGFy5ve-g&_nc_tpa=Q5bMBQL_H7fAo9lmU_utWimCx--Rs5dINPkXs9XKRGccsosJ0J_-Ou8pvSJJU99pBNjZ9WYXpSZZI1lDUA&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQVTh0djNiZOgxHvm-Vadn6emJQ06UokVuE6qBjj6TOJnw&oe=6B3215B8",
+          "image": "https://scontent-dfw5-3.cdninstagram.com/v/t51.82787-15/958127180_18408984019205517_8523315320753025064_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=WePW6BRITREQ7kNvwGYwK1T&_nc_oc=Adq67MFIZ7lQrn0DAIWCdn644fqY0iCvmsLgs84yqSXeR_9GZOff0Vz7lCyRk0Rmlwo&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=I99ai_SKgMEQXoP9JTdWFA&_nc_tpa=Q5bMBQKM0F7Dwf2WnFcHzOLfPmdDOJZnQmxV-34ivxpAG5ZnNuZ4Hg9R63Wtd5xvizASiFBJ6BdPQ8N3LA&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQWbRWiqplWUHYLIVCTfE5izR3m0LqSP99z27AzrkVFCXQ&oe=6B324DF8",
           "url": "https://www.instagram.com/reel/DhOYaWmTeu4/",
-          "likes": 63,
+          "likes": 65,
           "comments": 2,
-          "views": 2271,
-          "reach": 1782,
-          "interactions": 79,
+          "views": 2330,
+          "reach": 1813,
+          "interactions": 81,
           "shares": 8,
           "saved": 3
         },
@@ -2868,6 +3046,8 @@
             "interactions": 1066,
             "comments": 8,
             "ad_link_clicks": 2738,
+            "active_ads": 13,
+            "active_campaigns": 3,
             "new_followers": 541,
             "engagement": 0.31580600149904164
           },
@@ -2882,6 +3062,8 @@
           "overlap_reach": 11507,
           "paid_sources": {
             "ad_link_clicks": "paid_link_clicks",
+            "active_ads": "paid_active_ads",
+            "active_campaigns": "paid_active_campaigns",
             "new_followers": "paid_follows_account"
           },
           "ads_scope": "instagram"
@@ -2892,14 +3074,17 @@
           "post": 2,
           "reel": 2,
           "feed_source": "instagram_media_and_collaborative_media",
-          "collaborations": 2
+          "collaborations": 2,
+          "collab_post": 0,
+          "collab_reel": 2,
+          "post_total": 2,
+          "reel_total": 4
         }
       },
       "collectionWarning": "Fechamento sujeito a atraso da Meta",
       "annotations": [
-        "Interações totais conciliadas com Meta Business Suite em 23/12/2026; orgânico e pago mantêm os recortes da API, sem rateio da diferença.",
-        "Detalhamento interactions: diferença não classificada de 137; total da conta preservado.",
-        "Base de seguidores é captura dentro da semana, não fechamento de sábado: base anterior + líquido = 338438, captura exibida 338692 (diferença de 254)."
+        "Interações seguem a Instagram Graph API nas 3 visões (Orgânico + Pago = Todos). O Meta Business Suite reporta valor superior por contabilizar shares duas vezes (+171 nesta semana).",
+        "Base de seguidores é captura dentro da semana, não fechamento de sábado: base anterior + líquido = 338438, captura exibida 338746 (diferença de 308)."
       ]
     }
   },
@@ -3226,10 +3411,10 @@
       "published_at": "23/12/2026 17:57",
       "published_iso": "2026-12-23T17:57:28-03:00",
       "title": "Story · 23/12 às 17h57",
-      "image": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958125031_18409248796205517_197472476510386467_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=xZGcxpNlMDsQ7kNvwG8X7oi&_nc_oc=AdqyEhCKSjcsvTtiv2vTjqHRMdJ91J5zi__QRXlS9aT7siJ0koLENaYYywt7LvuSae0&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=PZF80YHOf4IobCl8DEWcuw&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQXpfDUct0Q_fg4cyX76VeIsFUPTJEuktT1VXNyxB0wHtw&oe=6B31FDE7",
-      "views": 254,
-      "reach": 129,
-      "interactions": 3,
+      "image": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/958125031_18409248796205517_197472476510386467_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=xZGcxpNlMDsQ7kNvwHjoQaq&_nc_oc=AdpyMYkeLYZb9Xgb_fz1JXXTCq-xrqFlCOandL5wOQP8P6Gsn3kcC7M6b-10rXoWxQs&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=kwEw2jUBQlF4y2NKt1P4GA&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQW3KHvuK2SyRrnKj5dDKyKaxeIW0r_1ItlT4SYXaXqFoQ&oe=6B323627",
+      "views": 769,
+      "reach": 592,
+      "interactions": 1,
       "shares": 0,
       "follows": 0,
       "story_clicks": 0
@@ -3241,11 +3426,11 @@
       "published_at": "23/12/2026 17:57",
       "published_iso": "2026-12-23T17:57:25-03:00",
       "title": "Story · 23/12 às 17h57",
-      "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958841695_18409248769205517_6298009072900577687_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=mCmqhK65LJIQ7kNvwGlmB29&_nc_oc=Adqc3hhdLeQJ4YkC2cvk6FlycC960I5TUAI9EMLz--a_6ATozwQ0r3nI9Uu7qKBYmls&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=PZF80YHOf4IobCl8DEWcuw&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQWxJPyO0aPh2kfWVpWhwAyU4_y6YiPwXM88VYDLSiUqGA&oe=6B322B8A",
-      "views": 268,
-      "reach": 156,
-      "interactions": 2,
-      "shares": 0,
+      "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/958841695_18409248769205517_6298009072900577687_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=mCmqhK65LJIQ7kNvwG6o1Ee&_nc_oc=Adp1YlagN3u8U5-Ktx0qXaXKzhYOM5Dw8dFlz1iTXEkTSvtmU2kA8OG1poJbb5zF0mw&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=kwEw2jUBQlF4y2NKt1P4GA&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQW4mtFb7fM7Ij5jIEInh4yzY_BLfYC7GdEv-xRBlQ8xAQ&oe=6B322B8A",
+      "views": 869,
+      "reach": 655,
+      "interactions": 3,
+      "shares": 3,
       "follows": 0,
       "story_clicks": 0
     },
@@ -3256,13 +3441,13 @@
       "published_at": "23/12/2026 16:52",
       "published_iso": "2026-12-23T16:52:01-03:00",
       "title": "Story · 23/12 às 16h52",
-      "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/957934332_18409243006205517_6410800426413086099_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=heHypvtviKAQ7kNvwFDeAuC&_nc_oc=AdrXR9t5lnOu0xpy498hQNdC_nQS3tqM_viaQC3gSI9c2E0JJ9k6Kl5oxrD1sOyfNxg&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=PZF80YHOf4IobCl8DEWcuw&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQUiZcWUwTvwWtj0dSGjLV5K6NGSdfnVWSXbUl8b0jY0gg&oe=6B321A39",
-      "views": 660,
-      "reach": 534,
-      "interactions": 5,
+      "image": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/957934332_18409243006205517_6410800426413086099_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=heHypvtviKAQ7kNvwGpZfAg&_nc_oc=Adrd-iOgyYUXcs7BHf7tR2ZzjTKSSW5AtNYNcknJAEVRTIU5dOhO5xgVYSU97siUstg&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=kwEw2jUBQlF4y2NKt1P4GA&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQXOaOGIFq4GeoZ4n2OiJTFW3bm3qdJvdZQKW7JoNHCYPQ&oe=6B321A39",
+      "views": 1175,
+      "reach": 939,
+      "interactions": 0,
       "shares": 0,
       "follows": 0,
-      "story_clicks": 5
+      "story_clicks": 20
     },
     "18129175255924789": {
       "id": "18129175255924789",
@@ -3271,10 +3456,10 @@
       "published_at": "23/12/2026 16:50",
       "published_iso": "2026-12-23T16:50:03-03:00",
       "title": "Story · 23/12 às 16h50",
-      "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958753787_18409242775205517_3665936584893184774_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=x6KpyH8AINYQ7kNvwF5fU3p&_nc_oc=Adp3ZegaP19NTWIaCLNI_GNTzvwfxIa6dxTpbyhoCjOgTm1lEvXf1FOEKb0C_nQs8qw&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=PZF80YHOf4IobCl8DEWcuw&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQXCZ89oRLz_VmxECFItxekq5BQM4LcvSEb-pUdAvImInw&oe=6B321EC7",
-      "views": 692,
-      "reach": 531,
-      "interactions": 4,
+      "image": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/958753787_18409242775205517_3665936584893184774_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=x6KpyH8AINYQ7kNvwGt4COn&_nc_oc=AdqZqi7TYKS_O6CHSGqkJUJUkJR1HOOezEpGrvqOUKXy1lEE4hNHnml8NnFya-VzXh4&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=kwEw2jUBQlF4y2NKt1P4GA&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQVJ-lVTRKIvw8L3vWNcfL8tqc4p68iciM4nWyRsTHaZbg&oe=6B321EC7",
+      "views": 1168,
+      "reach": 969,
+      "interactions": 0,
       "shares": 0,
       "follows": 0,
       "story_clicks": 0
@@ -3286,10 +3471,10 @@
       "published_at": "23/12/2026 16:48",
       "published_iso": "2026-12-23T16:48:53-03:00",
       "title": "Story · 23/12 às 16h48",
-      "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958126984_18409242565205517_2329829333783882381_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=CzL5Lto5dB8Q7kNvwEopkmT&_nc_oc=AdqTAaGO8dFw6unG2V3_nalBBkU-8YzIEeRWPDsm6TirjDz-s92_lm4PcQeON97JEMg&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=PZF80YHOf4IobCl8DEWcuw&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQWU_9m9kCXXPeIe1RSJz8uEQomNWD33lT-CVpPOFeQmFA&oe=6B322612",
-      "views": 756,
-      "reach": 550,
-      "interactions": 3,
+      "image": "https://scontent-dfw5-3.cdninstagram.com/v/t51.82787-15/958126984_18409242565205517_2329829333783882381_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=CzL5Lto5dB8Q7kNvwH-KNZF&_nc_oc=AdqpnSnYiRoxvSQo__P_x_wrVuIN2WXEafd5kMk2dvCinR9vOPf3YT8DVTRyGoQIqxk&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=kwEw2jUBQlF4y2NKt1P4GA&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQUGAvHH_jlW6i6PLdXnjxOPLRh6pxoAY2qQOW15HaNLuQ&oe=6B322612",
+      "views": 1274,
+      "reach": 995,
+      "interactions": 0,
       "shares": 0,
       "follows": 0,
       "story_clicks": 0
@@ -3301,10 +3486,10 @@
       "published_at": "23/12/2026 16:48",
       "published_iso": "2026-12-23T16:48:15-03:00",
       "title": "Story · 23/12 às 16h48",
-      "image": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/957892356_18409242517205517_7028958619079019575_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=yg65KqHmcBMQ7kNvwEO_YXe&_nc_oc=AdrglGxTUI73BCCKcQY2e5r3Gfj_QcEdjmUndntI-znCEE5l0m7Q89oV3kS5DvVTWb0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=PZF80YHOf4IobCl8DEWcuw&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQXoaS0r7eLKpjQdaeO4z5joN7C4E4Bwmopbp2syt91xGA&oe=6B322CBE",
-      "views": 795,
-      "reach": 593,
-      "interactions": 5,
+      "image": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/957892356_18409242517205517_7028958619079019575_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=yg65KqHmcBMQ7kNvwESW4QZ&_nc_oc=AdqsBE-hDbBZnmJqr1cMmB3b0XNCNT5Uv3MUcVrqTuFxmyrRGakrj1ziiAsrbJ3Ar7g&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=kwEw2jUBQlF4y2NKt1P4GA&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQU4lmUYF9Syj4S81cFdyih-Eca1iEEPSDMJqMSvcqXbWw&oe=6B322CBE",
+      "views": 1331,
+      "reach": 1078,
+      "interactions": 0,
       "shares": 0,
       "follows": 0,
       "story_clicks": 0
@@ -3316,10 +3501,10 @@
       "published_at": "23/12/2026 16:46",
       "published_iso": "2026-12-23T16:46:36-03:00",
       "title": "Story · 23/12 às 16h46",
-      "image": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958292234_18409242367205517_2153161688139823314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=_QcwQwHGHesQ7kNvwFZZ6_l&_nc_oc=Adosq2_vMCVhPolEfqPmk7okDhcetnlURvwj7swDXkS7SzoqjNgixh7zD6CkSenALVE&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=PZF80YHOf4IobCl8DEWcuw&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQWmDLYyPH4tW4xHpiJQCyg0aQBMZeST-5EMf71Sju2Lpw&oe=6B3228BD",
-      "views": 926,
-      "reach": 734,
-      "interactions": 6,
+      "image": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/958292234_18409242367205517_2153161688139823314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiU1RPUlkuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=_QcwQwHGHesQ7kNvwEDG4Z-&_nc_oc=Adq4r3T49_wmfCQumZp3ulXS7u5r1A2vrSKWn1gov1FIq0Q_pth2VFMIEdC7seC646w&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&edm=AKT8UfUEAAAA&_nc_gid=kwEw2jUBQlF4y2NKt1P4GA&_nc_ct=FQQlABUKLDwVChUCAAAA&oh=00_AQUr6hMuIxAmYEpE6z-O1u9ZqdoSgeac5j_TuBv0g7hb4g&oe=6B3228BD",
+      "views": 1496,
+      "reach": 1260,
+      "interactions": 0,
       "shares": 0,
       "follows": 1,
       "story_clicks": 0
@@ -3384,7 +3569,8 @@
     "2026-12-23T10:27:59-03:00",
     "2026-12-23T14:11:08-03:00",
     "2026-12-23T18:01:06-03:00",
-    "2026-12-23T18:39:54-03:00"
+    "2026-12-23T18:39:54-03:00",
+    "2026-12-23T20:58:11-03:00"
   ],
   "probes": {
     "2026-09-27": {
@@ -3458,7 +3644,9 @@
         "paid_comments": 36,
         "paid_follows_instagram": 1359,
         "paid_follows_account": 1790,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 14,
+        "paid_active_campaigns": 3
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3571,7 +3759,9 @@
         "paid_comments": 52,
         "paid_follows_instagram": 1013,
         "paid_follows_account": 1244,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 15,
+        "paid_active_campaigns": 4
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3689,7 +3879,9 @@
         "paid_comments": 66,
         "paid_follows_instagram": 1676,
         "paid_follows_account": 2130,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 15,
+        "paid_active_campaigns": 4
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3807,7 +3999,9 @@
         "paid_comments": 70,
         "paid_follows_instagram": 2063,
         "paid_follows_account": 2263,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 15,
+        "paid_active_campaigns": 4
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -3919,7 +4113,9 @@
         "paid_comments": 46,
         "paid_follows_instagram": 2119,
         "paid_follows_account": 2285,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 14,
+        "paid_active_campaigns": 3
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4026,7 +4222,9 @@
         "paid_comments": 73,
         "paid_follows_instagram": 2008,
         "paid_follows_account": 2446,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 14,
+        "paid_active_campaigns": 3
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4138,7 +4336,9 @@
         "paid_comments": 89,
         "paid_follows_instagram": 3450,
         "paid_follows_account": 3868,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 16,
+        "paid_active_campaigns": 4
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4256,7 +4456,9 @@
         "paid_comments": 19,
         "paid_follows_instagram": 1129,
         "paid_follows_account": 1272,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 16,
+        "paid_active_campaigns": 4
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4380,7 +4582,9 @@
         "paid_comments": 117,
         "paid_follows_instagram": 3840,
         "paid_follows_account": 4602,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 20,
+        "paid_active_campaigns": 6
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4500,7 +4704,9 @@
         "paid_comments": 38,
         "paid_follows_instagram": 1217,
         "paid_follows_account": 1310,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 19,
+        "paid_active_campaigns": 6
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4542,7 +4748,7 @@
         "paid_link_clicks_actions": 8413
       },
       "interaction_recheck": {
-        "date": "2026-12-23T18:39:54-03:00",
+        "date": "2026-12-23T20:58:11-03:00",
         "values": {
           "total_interactions": 8885,
           "likes": 7948,
@@ -4629,7 +4835,9 @@
         "paid_comments": 14,
         "paid_follows_instagram": 497,
         "paid_follows_account": 520,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 13,
+        "paid_active_campaigns": 3
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4669,7 +4877,7 @@
         "paid_link_clicks_actions": 3662
       },
       "interaction_recheck": {
-        "date": "2026-12-23T18:39:54-03:00",
+        "date": "2026-12-23T20:58:11-03:00",
         "values": {
           "total_interactions": 3169,
           "likes": 2419,
@@ -4704,17 +4912,17 @@
       },
       "reach": {
         "IGTV": 1,
-        "CAROUSEL_ITEM": 106,
-        "POST": 1980,
         "STORY": 149957,
+        "CAROUSEL_CONTAINER": 23901,
         "REEL": 14676,
         "AD": 293048,
-        "CAROUSEL_CONTAINER": 23901
+        "POST": 1980,
+        "CAROUSEL_ITEM": 106
       },
       "total_interactions": {
         "POST": 1010,
-        "STORY": 473,
         "REEL": 1970,
+        "STORY": 473,
         "AD": 2935
       },
       "comments": {
@@ -4773,7 +4981,9 @@
         "paid_link_clicks_actions": 8547,
         "paid_follows_account": 1629,
         "paid_follows": 1629,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 13,
+        "paid_active_campaigns": 3
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -4830,12 +5040,12 @@
           "status": "returned",
           "buckets": {
             "IGTV": 1,
-            "CAROUSEL_ITEM": 106,
-            "CAROUSEL_CONTAINER": 23901,
             "REEL": 14676,
+            "CAROUSEL_CONTAINER": 23901,
             "STORY": 149957,
             "AD": 293048,
-            "POST": 1980
+            "POST": 1980,
+            "CAROUSEL_ITEM": 106
           }
         }
       }
@@ -4912,7 +5122,9 @@
         "paid_comments": 57,
         "paid_follows_instagram": 2218,
         "paid_follows_account": 2616,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 14,
+        "paid_active_campaigns": 3
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -5021,7 +5233,9 @@
         "paid_comments": 69,
         "paid_follows_instagram": 2615,
         "paid_follows_account": 3150,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 16,
+        "paid_active_campaigns": 5
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -5132,7 +5346,9 @@
         "paid_comments": 63,
         "paid_follows_instagram": 2455,
         "paid_follows_account": 2950,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 14,
+        "paid_active_campaigns": 3
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -5255,7 +5471,9 @@
         "paid_comments": 61,
         "paid_follows_instagram": 2581,
         "paid_follows_account": 3110,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 14,
+        "paid_active_campaigns": 3
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -5312,12 +5530,12 @@
         "NON_FOLLOWER": 432
       },
       "views": {
+        "CAROUSEL_ITEM": 147,
         "AD": 206253,
-        "POST": 1087,
-        "CAROUSEL_CONTAINER": 19117,
         "REEL": 15446,
-        "STORY": 57617,
-        "CAROUSEL_ITEM": 147
+        "CAROUSEL_CONTAINER": 19117,
+        "POST": 1087,
+        "STORY": 57617
       },
       "reach": {
         "CAROUSEL_ITEM": 73,
@@ -5330,8 +5548,8 @@
       "total_interactions": {
         "POST": 205,
         "REEL": 292,
-        "AD": 1287,
-        "STORY": 256
+        "STORY": 256,
+        "AD": 1287
       },
       "comments": {
         "POST": 14,
@@ -5389,7 +5607,9 @@
         "paid_link_clicks_actions": 5092,
         "paid_follows_account": 850,
         "paid_follows": 850,
-        "follows_scope": "account_instagram_profile"
+        "follows_scope": "account_instagram_profile",
+        "paid_active_ads": 13,
+        "paid_active_campaigns": 3
       },
       "ads_attribution_legacy": {
         "status": "ok",
@@ -5432,8 +5652,8 @@
     }
   },
   "account": "17841406165492228",
-  "followers": 338692,
-  "updatedAt": "2026-12-23T18:39:54-03:00",
+  "followers": 338746,
+  "updatedAt": "2026-12-23T20:58:11-03:00",
   "temperature": {
     "18150894106576893": {
       "type": "post",
@@ -5960,10 +6180,19 @@
           "comments": 5,
           "shares": 8,
           "saved": 3
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 9207,
+          "reach": 4332,
+          "likes": 79,
+          "comments": 5,
+          "shares": 8,
+          "saved": 3
         }
       ],
       "early": false,
-      "score": 0.87,
+      "score": 0.88,
       "level": "Morno"
     },
     "18111454589530639": {
@@ -6581,6 +6810,15 @@
           "comments": 1,
           "shares": 5,
           "saved": 0
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 6391,
+          "reach": 2980,
+          "likes": 25,
+          "comments": 1,
+          "shares": 5,
+          "saved": 0
         }
       ],
       "early": false,
@@ -6884,6 +7122,15 @@
           "views": 12411,
           "reach": 9111,
           "likes": 233,
+          "comments": 7,
+          "shares": 76,
+          "saved": 11
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 12452,
+          "reach": 9150,
+          "likes": 234,
           "comments": 7,
           "shares": 76,
           "saved": 11
@@ -8685,6 +8932,15 @@
           "comments": 6,
           "shares": 12,
           "saved": 2
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 3261,
+          "reach": 2322,
+          "likes": 42,
+          "comments": 6,
+          "shares": 12,
+          "saved": 2
         }
       ],
       "early": false,
@@ -8847,10 +9103,19 @@
           "comments": 2,
           "shares": 8,
           "saved": 3
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 2330,
+          "reach": 1813,
+          "likes": 65,
+          "comments": 2,
+          "shares": 8,
+          "saved": 3
         }
       ],
       "early": false,
-      "score": 0.74,
+      "score": 0.75,
       "level": "Frio"
     },
     "18123827627094713": {
@@ -8984,6 +9249,15 @@
           "comments": 0,
           "shares": 2,
           "saved": 2
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 4625,
+          "reach": 1892,
+          "likes": 28,
+          "comments": 0,
+          "shares": 2,
+          "saved": 2
         }
       ],
       "early": false,
@@ -9002,10 +9276,16 @@
           "views": 254,
           "reach": 129,
           "shares": 0
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 769,
+          "reach": 592,
+          "shares": 0
         }
       ],
       "early": true,
-      "score": 0.1,
+      "score": 0.16,
       "level": "Frio",
       "prediction": {
         "based_on_age_min": 42,
@@ -9034,11 +9314,17 @@
           "views": 268,
           "reach": 156,
           "shares": 0
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 869,
+          "reach": 655,
+          "shares": 3
         }
       ],
       "early": true,
-      "score": 0.11,
-      "level": "Frio",
+      "score": 1.06,
+      "level": "Morno",
       "prediction": {
         "based_on_age_min": 42,
         "reach_24h": 458,
@@ -9069,6 +9355,12 @@
           "views": 660,
           "reach": 534,
           "shares": 0
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 1175,
+          "reach": 939,
+          "shares": 0
         }
       ],
       "prediction": {
@@ -9086,7 +9378,7 @@
         "confidence": "baixa"
       },
       "early": true,
-      "score": 0.17,
+      "score": 0.21,
       "level": "Frio"
     },
     "18129175255924789": {
@@ -9103,6 +9395,12 @@
           "at": "2026-12-23T18:39:54-03:00",
           "views": 692,
           "reach": 531,
+          "shares": 0
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 1168,
+          "reach": 969,
           "shares": 0
         }
       ],
@@ -9121,7 +9419,7 @@
         "confidence": "baixa"
       },
       "early": true,
-      "score": 0.17,
+      "score": 0.21,
       "level": "Frio"
     },
     "17928448731219864": {
@@ -9138,6 +9436,12 @@
           "at": "2026-12-23T18:39:54-03:00",
           "views": 756,
           "reach": 550,
+          "shares": 0
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 1274,
+          "reach": 995,
           "shares": 0
         }
       ],
@@ -9156,7 +9460,7 @@
         "confidence": "baixa"
       },
       "early": true,
-      "score": 0.18,
+      "score": 0.22,
       "level": "Frio"
     },
     "18187271740438579": {
@@ -9173,6 +9477,12 @@
           "at": "2026-12-23T18:39:54-03:00",
           "views": 795,
           "reach": 593,
+          "shares": 0
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 1331,
+          "reach": 1078,
           "shares": 0
         }
       ],
@@ -9191,7 +9501,7 @@
         "confidence": "baixa"
       },
       "early": true,
-      "score": 0.19,
+      "score": 0.23,
       "level": "Frio"
     },
     "18098849093676030": {
@@ -9208,6 +9518,12 @@
           "at": "2026-12-23T18:39:54-03:00",
           "views": 926,
           "reach": 734,
+          "shares": 0
+        },
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "views": 1496,
+          "reach": 1260,
           "shares": 0
         }
       ],
@@ -9226,8 +9542,22 @@
         "confidence": "baixa"
       },
       "early": true,
-      "score": 0.22,
+      "score": 0.26,
       "level": "Frio"
+    },
+    "18124959007981885": {
+      "type": "reel",
+      "published_iso": "2026-12-16T15:00:07-03:00",
+      "snapshots": [
+        {
+          "at": "2026-12-23T20:58:11-03:00",
+          "likes": 122,
+          "comments": 8
+        }
+      ],
+      "early": false,
+      "score": null,
+      "level": null
     }
   },
   "collaboration_audit": {

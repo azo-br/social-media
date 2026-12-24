@@ -186,8 +186,8 @@ const viewMetrics=row=>{
   if(base>0&&Number.isFinite(part.interactions))part.engagement=part.interactions/base*100;
   return part;
 };
-const metricLabels={new_followers:'Novos seguidores (bruto)',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores (captura)',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do site',organic_views:'Visualizações orgânicas',story_link_clicks:'Cliques em links de Stories',active_ads:'Anúncios veiculados (posic. Instagram)',active_campaigns:'Campanhas ativas (posic. Instagram)',boosted_posts:'Publicações impulsionadas'};
-const metricLabel=key=>key==='reach'&&traffic==='all'?'Visualizadores':key==='reach'&&traffic==='organic'?'Alcance orgânico':key==='ad_link_clicks'?'Cliques em links de anúncios (posic. Instagram)':key==='profile_clicks'?'Cliques no link do perfil':key==='new_followers'&&traffic==='paid'?'Seguidores atribuídos a anúncios (total conta)':key==='new_followers'&&traffic==='organic'?'Novos seguidores orgânicos (derivado)':metricLabels[key];
+const metricLabels={new_followers:'Novos seguidores',lost_followers:'Seguidores perdidos',net_followers:'Seguidores líquidos',followers:'Base de seguidores',views:'Visualizações',reach:'Pessoas Alcançadas',interactions:'Interações',engagement:'Taxa de engajamento',comments:'Comentários',profile_clicks:'Cliques no link do perfil',organic_views:'Visualizações orgânicas',story_link_clicks:'Cliques em links de Stories',active_ads:'Anúncios veiculados (Instagram)',active_campaigns:'Campanhas ativas (Instagram)',boosted_posts:'Publicações impulsionadas'};
+const metricLabel=key=>key==='reach'&&traffic==='all'?'Visualizadores':key==='reach'&&traffic==='organic'?'Alcance orgânico':key==='ad_link_clicks'?'Cliques em anúncios (Instagram)':key==='profile_clicks'?'Cliques no link do perfil':key==='new_followers'&&traffic==='paid'?'Seguidores via anúncios':key==='new_followers'&&traffic==='organic'?'Novos seguidores orgânicos':metricLabels[key];
 const countLabels={feed:'Publicações no feed',feed_owned:'Publicações próprias',collaborations:'Colaborações',post:'Posts próprios (sem Reels)',reel:'Reels próprios',collab_reel:'Reels colaborativos',stories_total:'Stories publicados (Meta)',stories:'Stories capturados'};
 const int=new Intl.NumberFormat('pt-BR');
 const decimal=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -368,13 +368,154 @@ function history(rows,row){
       return '<tr aria-current="'+(item===row)+'"><td>'+esc(item.label)+'</td><td>'+range(item.end?item:{...item,end:item.fiscalEnd})+'</td>'+
       keys.map(key=>'<td>'+number(m[key],key)+'</td>').join('')+'</tr>';}).join('')+'</tbody></table></div>';
 }
-function analysis(row,prev,comparable,compatible){
-  if(row.analysis&&traffic==='all')return esc(row.analysis);
+const weekInsights={
+  '2026-08-30':{
+    all:['Interações divididas meio a meio entre orgânico (50%) e pago (50%), com engajamento em 2,26% e saldo líquido de +4.033 seguidores.','A inauguração de Del Castilho (RJ) movimentou os comentários via colaborações locais, enquanto o pago gerou 75% das visualizações (R$ 5.044 no IG).'],
+    organic:['O carrossel de agenda de eventos nas lojas puxou o desempenho próprio (39,0 mil views, 648 curtidas e 174 compartilhamentos).','Os 3 Reels colaborativos da inauguração de Del Castilho (RJ) — destaque para @mundoautorj (156 comentários) — sustentaram metade das interações da semana.'],
+    paid:['R$ 5.044 investidos no Instagram (16 anúncios em 5 campanhas) trouxeram 3.150 novos seguidores (64% do total) e 12.639 cliques.','[Eng] Posts Instagram FLWER concentrou 76% da verba (R$ 3.846) e quase todos os seguidores pagos (3.109).'],
+    actions:['Replicar o modelo de cobertura colaborativa local nas próximas inaugurações de loja.','Avaliar o retorno de [Eng] Troca de óleo Castrol e Festival Interlagos frente à eficiência de FLWER.']
+  },
+  '2026-09-06':{
+    all:['Mesmo com +5,2% em visualizações (1,02 mi), o engajamento recuou para 2,02% (−0,24 p.p.) porque as interações orgânicas caíram 22%.','A queda no volume do feed (5 posts vs. 9) e apenas 1 colaboração deixaram o resultado mais dependente do pago (57% das interações).'],
+    organic:['Stories ganharam protagonismo (1.025 interações, quase o dobro da semana anterior), compensando a queda de 70% nas interações de Reels.','No feed, lideraram o carrossel de registros de carros (31,2 mil views, 503 curtidas) e a collab de Cajamar (@jaquegarage, 285 curtidas).'],
+    paid:['O pago sustentou a semana com verba estável no Instagram (R$ 4.981) e 14 anúncios ativos em 3 campanhas.','FLWER gerou 2.896 dos 2.950 seguidores atribuídos e 10.326 cliques; MSG consumiu R$ 698 com apenas 9 seguidores.'],
+    actions:['Evitar semanas sem Reels próprios ou collabs de alcance para não pressionar o engajamento orgânico.','Rever a parcela de verba em MSG caso o objetivo principal da semana seja crescimento de seguidores.']
+  },
+  '2026-09-13':{
+    all:['O engajamento dobrou para 4,04% (+2,02 p.p.) mesmo com queda de 10% nas visualizações.','O salto veio do orgânico (+256% em interações), impulsionado pelo viral do Mês do Cliente com @josigamer e pela inauguração de Cajamar (SP).'],
+    organic:['Reels saltaram de 440 para 7.982 interações (18x), concentrando 86% das interações orgânicas.','@josigamer entregou 458,3 mil views, 2.814 curtidas, 160 comentários e 718 compartilhamentos; @splendoregarage (637 curtidas) e o Reel próprio de Cajamar completaram a alta.'],
+    paid:['Verba estável no Instagram (R$ 5.032) com entrega consistente: 3.110 novos seguidores (69% do total) e 11.454 cliques.','O pago recuou em participação nas interações (25%) apenas pelo pico viral do orgânico.'],
+    actions:['Aproveitar criadores de alta viralização (formato @josigamer) como base para impulsionamento pago em semanas promocionais.','Manter cadência de Reels em inaugurações para sustentar comentários e compartilhamentos.']
+  },
+  '2026-09-20':{
+    all:['Melhor semana do P1: 1,19 mi de visualizações (+29%), 14.725 interações (+19%) e engajamento em 4,78% (+0,74 p.p.).','O recorde de 8 colaborações somado ao aumento de 60% na verba paga (R$ 8.076 no IG) elevou os dois motores simultaneamente.'],
+    organic:['Reels colaborativos mantiveram o engajamento orgânico em 3,41%, liderados pela Semana Nacional do Trânsito com @media.acf (102,9 mil views, 3.385 curtidas) e @valentim_o_anjo (54,9 mil views, 1.260 curtidas).','As inaugurações em São João de Meriti e Florianópolis reforçaram o volume de comentários locais.'],
+    paid:['A verba subiu para R$ 8.076 no Instagram (+60%), elevando as interações pagas em +37% (4.214).','Ponto de atenção: quase metade do orçamento foi para MSG (R$ 3.870 → apenas 65 seguidores), reduzindo os seguidores pagos totais de 3.110 para 2.616 (−16%).'],
+    actions:['Realocar parte da verba de MSG para FLWER para recuperar o volume de novos seguidores por real investido.','Continuar apostando em pautas sazonais/culturais com criadores automotivos (alto poder de curtidas).']
+  },
+  '2026-09-27':{
+    all:['Recuo esperado após o recorde do P1 (−51% em views e −42% em interações), acompanhando corte de 48% na verba paga (R$ 4.174 no IG).','Ainda assim, o engajamento permaneceu sólido em 2,76%, sustentado por encontro de carros e collab com João Barion.'],
+    organic:['O carrossel de agenda de encontros foi o melhor post próprio da série (93,3 mil views, 2.175 curtidas, 131 comentários, 495 compartilhamentos e 191 salvamentos).','Nos Reels, @joaobarion (33,9 mil views, 1.085 curtidas) e a inauguração de Palhoça (@azolini_films) mantiveram o orgânico em 1,75%.'],
+    paid:['Com a verba reduzida para R$ 4.174 no Instagram (−48%), as views pagas caíram 61% e os novos seguidores pagos recuaram para 1.790 (−32%).','MSG ainda absorveu 42% da verba (R$ 1.742) com retorno marginal em seguidores (16).'],
+    actions:['Transformar a agenda de encontros em série recorrente semanal — gera alcance, comentários e salvamentos acima da média.','Testar criativos de encontro de carros também na campanha FLWER.']
+  },
+  '2026-10-04':{
+    all:['Vale do P2: engajamento caiu para 1,61% (−1,15 p.p.) mesmo com +8% em visualizações (631 mil).','As interações orgânicas caíram 60% com grade própria mais técnica/institucional e apenas 1 colaboração (Castrol/Bortoleto).'],
+    organic:['Sem encontros nem inaugurações próprias, POST caiu 69% e REEL recuou 61% em interações.','Os carrosséis técnicos fizeram ~19 mil views, mas quase nenhum comentário (0–1); apenas a collab com @castrol.brasil (95 compartilhamentos) gerou conversa.'],
+    paid:['Mesmo com 11% menos verba no IG (R$ 3.705), os cliques subiram 11% (8.024) com a entrada da campanha de leads Expo AutoZone (R$ 206).','Seguidores pagos caíram 31% (1.244) pela menor fatia alocada em FLWER (R$ 1.681).'],
+    actions:['Combinar pautas técnicas com ganchos de comunidade ou perguntas diretas para gerar comentários.','Evitar semanas com apenas 1 colaboração quando a grade própria for majoritariamente educativa.']
+  },
+  '2026-10-11':{
+    all:['Recuperação para 1,90% (+0,29 p.p.) com +35% em visualizações (853 mil).','O crescimento veio quase todo do pago (+31% em views e +28% em interações); o orgânico avançou apenas +7% em interações.'],
+    organic:['Stories reagiram forte (+165% em interações, chegando a 902), compensando o feed enxuto (5 posts).','@joaobarion (23,9 mil views, 378 curtidas) e a inauguração de Guarapuava (PR) puxaram o feed; posts técnicos seguiram com baixa conversa.'],
+    paid:['Verba voltou a subir para R$ 4.197 no Instagram (+13%), com FLWER indo a R$ 2.251 (+34%).','O efeito foi imediato: seguidores pagos saltaram +71% (2.130) e cliques subiram +28% (10.255).'],
+    actions:['Manter FLWER como eixo principal da verba semanal de aquisição de seguidores.','Usar enquetes e sequências de Stories em semanas de menor volume de feed.']
+  },
+  '2026-10-18':{
+    all:['Engajamento subiu para 2,22% (+0,32 p.p.) e interações cresceram +18% (7.043) com views estáveis (−2%).','A volta para 12 publicações (6 próprias + 6 colaborações) reativou o orgânico (+29% em interações).'],
+    organic:['O carrossel de comunidade ("Quer mostrar sua máquina por aqui?", 30,7 mil views, 672 curtidas) e a collab com @doutorcarro (promo Castrol/Bortoleto, 54 compartilhamentos) lideraram.','Comentários quase triplicaram (36 → 102) impulsionados por comunidade e pela inauguração de Guarapuava.'],
+    paid:['O pago gerou 58% das interações (4.074, +11%) com verba quase estável (R$ 4.296, +2%).','A maior concentração em FLWER (R$ 2.614) manteve os seguidores pagos firmes em 2.263 (+6%).'],
+    actions:['Escalar o formato de UGC/carros de clientes, que entrega curtidas e salvamentos acima do padrão institucional.','Repetir parcerias com canais automotivos de autoridade (@doutorcarro) em promoções de marca parceira.']
+  },
+  '2026-10-25':{
+    all:['Leve recuo no engajamento para 1,97% (−0,25 p.p.) com queda moderada em interações orgânicas (−5%) e pagas (−14%).','Ponto de atenção: pico de saídas da base em todo o FY27 (1.254 seguidores perdidos), reduzindo o saldo líquido para 2.244.'],
+    organic:['As 6 colaborações sustentaram os Reels (+20% em interações, 1.626), destacando dois Reels de @joaobarion (Expo AutoZone e Chevette, somando 905 curtidas) e a inauguração de Curitiba.','No próprio, o carrossel temático de Halloween (422 curtidas) superou com folga os posts educativos.'],
+    paid:['Verba subiu para R$ 4.471 no IG (+4%), elevando cliques para 10.953 (+8%) e mantendo seguidores em 2.285 (+1%).','As interações pagas caíram 14% (3.488), sinalizando início de desgaste nos criativos ativos.'],
+    actions:['Monitorar frequência e renovar criativos de anúncio para conter perda de eficiência e saídas da base.','Explorar datas temáticas com humor/identificação (como Halloween) no feed próprio.']
+  },
+  '2026-11-01':{
+    all:['Forte retração no engajamento para 1,44% (−0,53 p.p.) e −26% em interações (4.646) mesmo com visualizações estáveis (810 mil).','O impacto veio do orgânico (−37% em interações) após queda de 10 para 5 publicações e apenas 1 colaboração.'],
+    organic:['Sem Reels próprios e com apenas 1 collab de menor alcance (@castrol.brasil), as interações de Reels caíram 72% (1.626 → 453) e comentários recuaram 71% (69 → 20).','Posts técnicos sobre óleo e peças tiveram alcance (~22 mil views), mas engajamento muito baixo.'],
+    paid:['O pago segurou 62% das interações e ainda subiu cliques (+8%, para 11.800) e seguidores (+7%, para 2.446) com R$ 4.651 no IG.','Aquisição se manteve saudável apesar da semana fraca no orgânico.'],
+    actions:['Evitar janelas semanais sem Reels próprios e sem collabs de impacto.','Dar mais força visual ou gancho prático aos conteúdos técnicos para estimular compartilhamento e salvamento.']
+  },
+  '2026-11-08':{
+    all:['Recorde de alcance e cliques do FY27: 1,34 mi de views (+65%), 760 mil visualizadores e 21.671 cliques em anúncios.','Engajamento subiu para 2,59% (+1,15 p.p.) puxado principalmente pelo salto de 109% na verba paga (R$ 9.742 no IG).'],
+    organic:['Com o dobro de publicações (10, sendo 4 collabs), as interações orgânicas cresceram +69% (2.970) e os comentários saltaram de 20 para 130.','Carrossel de carros clássicos (148 compartilhamentos, 66 comentários) e collabs @doidaodoscarros (647 curtidas) e @friendsfuel lideraram.'],
+    paid:['Pico histórico de investimento no Instagram (R$ 9.742, +109%): FLWER recebeu R$ 6.914 e gerou 20.635 cliques e 3.791 seguidores (de 3.868 pagos totais, +58%).','Interações pagas quase dobraram para 5.474 (+90%), com nova frente de leads em Nova Friburgo.'],
+    actions:['Usar semanas de grande aceleração paga com cautela para preservar retorno marginal de seguidores.','Apostar mais em nostalgia automotiva/carros clássicos, formato com forte taxa de compartilhamento.']
+  },
+  '2026-11-15':{
+    all:['Mesmo com corte de 66% na verba paga (R$ 3.346 no IG) e −60% nas visualizações, o orgânico cresceu +29% em interações.','A semana bateu recorde de novos seguidores orgânicos (2.028) graças à viralização de Caxias do Sul (RS), fechando em 1,66% de engajamento.'],
+    organic:['A inauguração de Caxias do Sul (RS) puxou tudo: @beckercars_ alcançou 69,6 mil views, 1.933 curtidas e 1.198 compartilhamentos (maior volume único pré-Black Friday).','Reels subiram +73% em interações (3.186) e os comentários se mantiveram altos (95).'],
+    paid:['Corte brusco na verba do Instagram (−66%, R$ 3.346) derrubou interações pagas (−70%, para 1.624), cliques (−65%, para 7.672) e seguidores pagos (−67%, para 1.272).','Nova Friburgo manteve frente regional de leads (70 seguidores atribuídos com R$ 194).'],
+    actions:['Impulsionar Reels colaborativos de inauguração de alto compartilhamento como @beckercars_ para ampliar aquisição regional.','Replicar a narrativa de chegada à cidade em futuras estreias no Sul.']
+  },
+  '2026-11-22':{
+    all:['Recorde absoluto do FY27: 21.280 interações (+289%), 6,38% de engajamento (+4,72 p.p.), 650 comentários e +4.754 seguidores líquidos.','A explosão combinou duas campanhas dedicadas de Black Friday com dois Reels colaborativos virais e uma Live (328 interações).'],
+    organic:['Engajamento orgânico disparou para 4,67% (15.593 interações, +306%).','@valentim_o_anjo (149,2 mil views, 4.648 curtidas) e @josigamer (349,2 mil views, 178 comentários, 445 compartilhamentos) dominaram; o Reel próprio de Black Friday ainda gerou 88 compartilhamentos.'],
+    paid:['Com R$ 4.947 no Instagram (+48%) e 20 anúncios em 6 campanhas, o retorno saltou muito acima da verba: 4.602 seguidores pagos (+262%) e 16.608 cliques (+116%).','[Eng] Black Friday Josi FY27 (R$ 1.559 → 2.195 seguidores) e Traffic Drivers (R$ 1.341 → 1.396) provaram o poder de amplificar criadores de alta tração.'],
+    actions:['Padronizar o playbook da Black Friday para próximas datas sazonais: creator viral + campanha paga dedicada.','Documentar os roteiros de @josigamer e @valentim_o_anjo como referência de criativo.']
+  },
+  '2026-11-29':{
+    all:['Desaceleração natural pós-Black Friday (−55% em views e −58% em interações), acompanhando corte de 60% na verba paga (R$ 2.002 no IG).','Mesmo sem nenhuma colaboração publicada, o engajamento fechou forte em 2,65%, sustentado por carrosséis próprios e cauda longa viral.'],
+    organic:['Semana 100% própria (7 posts, 0 collabs) ainda segurou 6.856 interações (77% do total) e 2,05% de engajamento, graças à cauda longa dos Reels da Black Friday (5.248 interações).','Nos novos conteúdos, as galerias de máquinas (639 curtidas) e agenda de encontros (368 curtidas) lideraram.'],
+    paid:['Com o encerramento da pressão de Black Friday, a verba caiu para R$ 2.002 no IG (−60%), derrubando seguidores pagos para 1.310 (−72%) e cliques para 5.712 (−66%).','As campanhas promocionais ainda rodaram residualmente e trouxeram 354 seguidores na saída.'],
+    actions:['Em semanas pós-campanha, manter 1–2 collabs de sustentação para reduzir a queda de alcance após o pico promocional.','Escalar o tema natalino com ganchos mais participativos para acelerar compartilhamentos.']
+  },
+  '2026-12-06':{
+    all:['Menor semana do FY27 em views (297 mil), visualizadores (107 mil), interações (3.169) e engajamento (0,94%, −1,71 p.p.).','O mínimo histórico de verba paga (R$ 918 no IG) somado ao fim da cauda longa da Black Friday explicou quase toda a queda.'],
+    organic:['Interações recuaram 67% (2.255) sem novos virais no feed.','O único destaque foi o carrossel de agenda de encontros (35,6 mil views, 456 curtidas, 87 compartilhamentos e 26 comentários); o esquenta de Petrópolis (@never.sobasic) e os posts utilitários tiveram alcance modesto.'],
+    paid:['Menor investimento de todo o FY27 (R$ 918 no IG, −54%), com 13 anúncios em 3 campanhas.','Com o recuo da mídia, o pago caiu para 29% das interações (914) e entregou apenas 520 seguidores pagos (−60%) e 2.350 cliques (−59%).'],
+    actions:['Evitar queda de verba abaixo do piso semanal para não frear aquisição e engajamento simultaneamente.','Usar a agenda de encontros como âncora fixa em semanas de orçamento reduzido.']
+  },
+  '2026-12-13':{
+    all:['O engajamento dobrou de 0,94% para 1,89% (+0,95 p.p., +101,6% em interações) por dois motores simultâneos: retomada do pago e inauguração de Petrópolis (RJ).','No pago (+221% em interações), a verba subiu para R$ 2.427 no IG, gerando 63% do ganho líquido (+2.021 de +3.219 interações). No orgânico (+53%), Petrópolis e o carrossel de máquinas elevaram os Reels em +146%.'],
+    organic:['A inauguração de Petrópolis (3 Reels colaborativos + cobertura própria) dobrou os comentários orgânicos (45 → 90) e levou Reels de 802 para 1.970 interações.','Destaques: @thalescarvalh0 (32,0 mil views, 689 curtidas, 46 comentários, 208 compartilhamentos), carrossel de máquinas (44,7 mil views, 643 curtidas) e o Reel "Esqueça o multiverso" (76 compartilhamentos). Atenção: o alcance orgânico (190,6 mil) foi inflado por um único Story de 13/12 com 134,6 mil pessoas alcançadas (perfil de impulsionamento).'],
+    paid:['Retomada forte da verba (R$ 2.427 no IG, +164%) nos mesmos 13 anúncios em 3 campanhas.','Com 87% do orçamento em FLWER (R$ 2.122), as interações pagas saltaram para 2.935 (+221%), cliques para 8.547 (+264%) e novos seguidores pagos triplicaram para 1.629 (+213%).'],
+    actions:['Manter FLWER financiada em torno de R$ 2 mil+/semana para preservar a tração de aquisição e engajamento.','Avaliar o Story de 13/12 (134,6 mil de alcance) na mídia paga antes de usar o alcance orgânico da semana como benchmark.']
+  },
+  '2026-12-20':{
+    all:['Nos 4 primeiros dias da semana (20–23/12), o engajamento acumula 0,99% (3.366 interações em 428,1 mil views), dividido entre pago (53%) e orgânico (47%).','A conta soma +889 seguidores líquidos na parcial, com forte participação do pago na aquisição.'],
+    organic:['Um Reel colaborativo de mecânicos/carros já puxa o orgânico (586 curtidas e 21 comentários capturados), levando Reels a 975 interações (61% do orgânico).','Os conteúdos próprios de fim de ano (ajudante fiel na oficina, revisão básica gratuita e ídolos em campo) têm tração moderada até aqui.'],
+    paid:['13 anúncios ativos em 3 campanhas no Instagram já entregam 6.732 cliques, 1.771 interações e 1.132 seguidores atribuídos (86% dos novos seguidores da conta na parcial).','A aceleração de fim de ano compensa a menor frequência de posts próprios na semana natalina.'],
+    actions:['Acompanhar o fechamento de Natal/fim de ano no domingo para avaliar a performance dos Reels de oficina e Férias Zero Stress.','Testar criativo sazonal de viagem/manutenção preventiva no pago para capturar demanda de estradas.']
+  }
+};
+function dynamicInsights(row,prev,comparable,compatible){
+  const items=[];
   const cm=viewMetrics(row), pm=viewMetrics(prev);
-  const items=['views','reach','interactions','comments'].filter(key=>
-    compatible(key)&&Number.isFinite(cm[key])&&Number.isFinite(pm[key])&&pm[key]>0);
-  if(comparable&&items.length)return items.map(key=>metricLabel(key)+' '+delta(cm[key],pm[key],key)).join(' · ')+'.';
-  return ''; 
+  if(comparable&&Number.isFinite(cm.engagement)&&Number.isFinite(pm.engagement)){
+    const diff=cm.engagement-pm.engagement;
+    const dir=diff>0?'subiu':diff<0?'recuou':'ficou estável';
+    items.push('Taxa de engajamento '+dir+' para '+number(cm.engagement,'engagement')+' ('+delta(cm.engagement,pm.engagement,'engagement')+' vs. semana anterior).');
+  }
+  if(traffic==='all'&&comparable&&Number.isFinite(row.split?.organic?.interactions)&&Number.isFinite(prev?.split?.organic?.interactions)&&Number.isFinite(row.split?.paid?.interactions)&&Number.isFinite(prev?.split?.paid?.interactions)){
+    const dOrg=row.split.organic.interactions-prev.split.organic.interactions;
+    const dPaid=row.split.paid.interactions-prev.split.paid.interactions;
+    const driver=Math.abs(dPaid)>Math.abs(dOrg)?'Pago':'Orgânico';
+    items.push('Principal motor da variação de interações: '+driver+' (Orgânico '+(dOrg>=0?'+':'')+int.format(dOrg)+' · Pago '+(dPaid>=0?'+':'')+int.format(dPaid)+').');
+  }
+  if(traffic!=='paid'){
+    const feed=(row.highlights||[]).filter(h=>h.type==='post'||h.type==='reel');
+    if(feed.length){
+      const best=[...feed].sort((a,b)=>((b.likes||0)+(b.comments||0)+(b.shares||0)+(b.saved||0))-((a.likes||0)+(a.comments||0)+(a.shares||0)+(a.saved||0)))[0];
+      const lbl=best.collaborative?'Reel/Post colaborativo':'Publicação própria';
+      const title=(best.title||'').replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u200D]/gu,'').trim().slice(0,80);
+      const bits=[];
+      if(Number.isFinite(best.views))bits.push(int.format(best.views)+' views');
+      if(Number.isFinite(best.likes))bits.push(int.format(best.likes)+' curtidas');
+      if(Number.isFinite(best.shares)&&best.shares>0)bits.push(int.format(best.shares)+' compartilhamentos');
+      items.push('Destaque da semana ('+lbl+'): "'+title+'"'+(bits.length?' — '+bits.join(', ')+'.':'.'));
+    }
+    if(row.anomalies?.organic_reach){
+      items.push('Atenção: pico fora da curva no formato Story ('+int.format(row.anomalies.organic_reach.story_reach)+' de alcance vs. mediana de '+int.format(row.anomalies.organic_reach.median_story_reach)+').');
+    }
+  }
+  if(traffic==='paid'&&Number.isFinite(cm.new_followers)&&Number.isFinite(row.metrics?.new_followers)&&row.metrics.new_followers>0){
+    const pct=Math.round(cm.new_followers/row.metrics.new_followers*100);
+    items.push('Anúncios responderam por '+pct+'% dos novos seguidores da conta ('+int.format(cm.new_followers)+' de '+int.format(row.metrics.new_followers)+').');
+  }
+  if(!items.length&&comparable){
+    const parts=['views','interactions','comments'].filter(k=>compatible(k)&&Number.isFinite(cm[k])&&Number.isFinite(pm[k])&&pm[k]>0).map(k=>metricLabel(k)+' '+delta(cm[k],pm[k],k));
+    if(parts.length)items.push(parts.join(' · ')+'.');
+  }
+  return items;
+}
+function analysisItems(row,prev,comparable,compatible){
+  const curated=weekInsights[row.start]?.[traffic];
+  if(curated?.length)return curated;
+  return dynamicInsights(row,prev,comparable,compatible);
 }
 // O coletor deve consultar start/end inclusivos e inserir os resultados em #live-data.
 function render(focusGroup){
@@ -419,42 +560,33 @@ function render(focusGroup){
   const prevMetrics=viewMetrics(previous);
   const kpis=contentKeys.map(key=>[key,metricLabel(key)]);
 
-  const sourceNote='Visualizações, alcance, interações e comentários (orgânico, pago e todos) usam a Instagram Graph API numa única definição (Orgânico + Pago = Todos em visualizações, interações e comentários). O Meta Business Suite exibe interações acima da API por contabilizar compartilhamentos (shares) duas vezes.';
-  const conflict=Number.isFinite(row.metrics?.reach)&&Number.isFinite(paidMetric(row,'reach'))&&paidMetric(row,'reach')>row.metrics.reach;
-  const notes=(traffic==='organic'?'Alcance orgânico: soma dos formatos sem AD do Instagram Insights, sem deduplicação entre formatos; pode incluir conteúdo impulsionado classificado fora do bucket AD. '+sourceNote:traffic==='paid'?sourceNote:'Totais de conteúdo e seguidores da Instagram Graph API. Visualizadores: métrica viewers da Meta. '+sourceNote)+(conflict&&traffic!=='all'?' Alcance pago excede o total deduplicado da conta.':'');
   const sourceFor=(r,key)=>r?.split?.paid_sources?.[key]||(Number.isFinite(paidMetric(r,key))?'AD':'');
   const compatible=(key)=>key==='views'?Number.isFinite(row.metrics?.organic_views)&&Number.isFinite(previous?.metrics?.organic_views):key==='reach'&&traffic==='organic'?row.split?.organic_sources?.reach==='media_product_type_non_ad'&&previous?.split?.organic_sources?.reach==='media_product_type_non_ad':key==='ad_link_clicks'||paidVolumeKeys.includes(key)?sourceFor(row,key)===sourceFor(previous,key):key==='story_link_clicks'?Number.isFinite(curMetrics.story_link_clicks)&&Number.isFinite(prevMetrics.story_link_clicks):key==='profile_clicks'?(row.metrics?.profile_clicks_source===previous?.metrics?.profile_clicks_source):traffic==='all'||(key==='engagement'?sourceFor(row,'interactions')===sourceFor(previous,'interactions'):sourceFor(row,key)===sourceFor(previous,key));
   const accountCards=()=>accountKeys().filter(key=>key!=='story_link_clicks'||Number.isFinite(curMetrics.story_link_clicks)).map(key=>card(metricLabel(key),curMetrics[key],key,prevMetrics[key],comparable&&key!=='followers'&&compatible(key),false,undefined,deltaSuffix));
-  const accountNotes=traffic==='all'?'Base de seguidores é fechada no domingo 00h05 para semanas concluídas (ou captura vigente na semana em curso). Cliques do perfil (website_clicks, link da bio) é distinto de cliques em links de anúncios (posic. Instagram) + Stories (que compõem "Cliques no link" do Meta Business Suite).':traffic==='paid'?'Seguidores atribuídos usam instagram_profile_follow no total da conta de anúncios (bate com o Meta Ads Manager). Cliques em links de anúncios são filtrados para o posicionamento Instagram no Ads Insights.':'Novos seguidores orgânicos são derivados (total do Instagram Insights − seguidores atribuídos a anúncios no total da conta). Cliques em links de Stories somam os toques capturados nos Stories ativos da semana.';
-  const next=row.actions||[
-    ...(traffic==='all'?(Number.isFinite(row.metrics.profile_clicks)?['Acompanhar toques no link do perfil junto com visitas ao site usando UTMs.']:['Validar a disponibilidade de toques no link do perfil na Meta.']):traffic==='paid'?['Acompanhar cliques nos links dos anúncios e seus resultados.']:[]),
-    ...(traffic!=='paid'?(Number.isFinite(row.counts?.stories)?['Comparar desempenho dos Stories capturados e avaliar a posição do link nas sequências.']:['Conferir cobertura da coleta de Stories antes de comparar o volume semanal.']):[]),
-    'Cruzar as mudanças dos indicadores com o calendário de conteúdo e campanhas.'];
+  const insights=analysisItems(row,previous,comparable,compatible);
+  const next=weekInsights[row.start]?.actions||row.actions||[
+    'Cruzar o pico de desempenho dos destaques com a pauta editorial e a alocação de mídia paga da próxima semana.',
+    ...(traffic==='paid'?['Concentrar verba nos criativos e campanhas com melhor retorno em seguidores e cliques.']:['Replicar temas e formatos que mais geraram compartilhamentos e comentários na semana.'])];
   const reachAnomaly=traffic==='organic'&&row.anomalies?.organic_reach?row.anomalies.organic_reach:null;
-  const reachWarning=reachAnomaly?'⚠ Story fora da curva: '+int.format(reachAnomaly.story_reach)+' vs mediana '+int.format(reachAnomaly.median_story_reach)+' (origem não confirmada)':null;
+  const reachWarning=reachAnomaly?'⚠ Story fora da curva: '+int.format(reachAnomaly.story_reach)+' vs mediana '+int.format(reachAnomaly.median_story_reach):null;
   target.innerHTML='<div class="section-head"><h2 class="section-title">Métricas da semana ('+modeLabel+')</h2>'+trafficHtml+'</div><div class="kpis">'+
     kpis.map(([key,label])=>card(label,curMetrics[key],key,prevMetrics[key],comparable&&compatible(key),false,traffic==='all'&&key!=='reach'?row.reported?.[key]:undefined,deltaSuffix,undefined,key==='reach'?reachWarning:undefined)).join('')+
-    '</div><p class="muted note">'+notes+' Taxa de engajamento = interações ÷ base de seguidores da conta × 100. Para comparação parcial, usa-se a captura de seguidores da semana anterior.</p>'+
+    '</div>'+
+    (insights.length?'<h2 class="section-title">Análise e insights ('+modeLabel+')</h2><div class="card highlight"><ul>'+insights.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':'')+
     '<h2 class="section-title">Métricas gerais da conta ('+modeLabel+')</h2><div class="kpis">'+
     accountCards().join('')+
-    '</div><p class="muted note">'+accountNotes+'</p>'+ 
-    (analysis(row,previous,comparable,compatible)?'<h2 class="section-title">Análise ('+modeLabel+')</h2><div class="card highlight">'+analysis(row,previous,comparable,compatible)+'</div>':'')+
+    '</div>'+
     (traffic==='paid'?
-    ('<h2 class="section-title">Volume de veiculação publicitária (Pago)</h2>'+(paidVolumeKeys.some(k=>Number.isFinite(curMetrics[k]))?'<div class="cards">'+paidVolumeKeys.filter(k=>Number.isFinite(curMetrics[k])).map(k=>card(metricLabel(k),curMetrics[k],k,prevMetrics[k],comparable&&compatible(k),false,undefined,deltaSuffix)).join('')+'</div>':'<p class="empty">Aguardando próxima coleta automática do Ads Insights (level=ad) para exibir anúncios veiculados, campanhas ativas e publicações impulsionadas.</p>')+'<p class="muted note">Volume de veiculação publicitária no posicionamento Instagram (Ads Insights), distinto do volume de produção de conteúdo orgânico.</p>')
+    ('<h2 class="section-title">Volume de veiculação publicitária (Pago)</h2>'+(paidVolumeKeys.some(k=>Number.isFinite(curMetrics[k]))?'<div class="cards">'+paidVolumeKeys.filter(k=>Number.isFinite(curMetrics[k])).map(k=>card(metricLabel(k),curMetrics[k],k,prevMetrics[k],comparable&&compatible(k),false,undefined,deltaSuffix)).join('')+'</div>':'<p class="empty">Sem dados de veiculação detalhada para esta semana.</p>'))
     :
     '<h2 class="section-title">Volume de publicações</h2><div class="cards">'+Object.entries(countLabels).filter(([key])=>(key!=='stories_total'||Number.isFinite(row.counts?.stories_total))&&(key!=='collab_reel'||Number.isFinite(row.counts?.collab_reel))).map(([key,label])=>{
       const val=row.counts?.[key];
       const prevVal=previous?.counts?.[key];
       const sameFeedScope=key!=='feed'||(row.counts?.feed_source==='instagram_media_owned_only')===(previous?.counts?.feed_source==='instagram_media_owned_only'); return card(key==='feed'&&row.counts?.feed_source==='instagram_media_owned_only'?'Publicações no feed (só próprias)':label,val,key,prevVal,comparable&&sameFeedScope,false,undefined,deltaSuffix);
     }).join('')+'</div>'+
-    '<p class="muted note">Feed inclui próprias e colaborações quando conciliadas com a Meta ou quando a API colaborativa responde. Posts e Reels discriminam a produção própria. Stories publicados (Meta) é o total conciliado quando disponível; Stories capturados é a coleta enquanto ativos, não necessariamente o total publicado.'+(traffic==='all'&&Number.isFinite(row.metrics.story_views)?' A conta (todas as origens) registrou '+number(row.metrics.story_views)+' visualizações no formato Story nesta semana.':'')+'</p>'+
     '<h2 class="section-title">Destaques das publicações</h2>'+
-    '<p class="muted note">Cards mostram publicações da semana, que podem ter sido impulsionadas. Métrica de card é acumulada da vida do conteúdo, enquanto KPI é atividade da semana incluindo conteúdo antigo e anúncios: são universos diferentes e os cards não somam com o KPI.</p>'+
-    '<p class="muted note">Temperatura de viralização em 3 graus contra a mediana do mesmo formato nas semanas fiscais anteriores (a própria semana fica fora da baseline): Frio abaixo de 0,8x, Morno de 0,8x a 1,5x, Quente acima de 1,5x. O grau vem das métricas atuais, na coleta de 4 em 4 horas. Classificação descritiva, não previsão validada. Card sem métricas ou sem histórico do formato aparece como sem leitura.</p>'+
     highlights(row))+
-    (row.annotations?.length&&traffic==='all'?'<h2 class="section-title">Anotações da semana</h2><div class="card highlight"><ul>'+row.annotations.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':'')+
     '<h2 class="section-title">Histórico ('+modeLabel+')</h2>'+history(rows,row)+
-    '<p class="muted note">'+(traffic==='organic'?'Não some alcance entre semanas. O alcance orgânico soma formatos, sem deduplicação entre eles.':traffic==='paid'?'Não some alcance pago entre semanas.':'Não some visualizadores entre semanas: a métrica representa pessoas únicas estimadas pela Meta dentro de cada semana.')+'</p>'+
     '<h2 class="section-title">Próximos passos</h2><div class="card highlight"><ul>'+next.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>';
   bindTraffic();
 }

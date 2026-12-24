@@ -874,11 +874,24 @@ def captured_media(graph, item, story=False, collaborative=False):
     if story:
         field_names["link_clicks"] = "story_clicks"
 
-    insights = graph.insights(
-        item["id"],
-        list(field_names),
-        context=kind,
-    )
+    if collaborative:
+        # Mídias colaborativas de terceiros costumam recusar /insights;
+        # faz 1 chamada em lote sem expandir métrica por métrica.
+        try:
+            insights = graph.get(
+                f"{item['id']}/insights",
+                metric=",".join(field_names),
+            ).get("data", [])
+        except GraphError as error:
+            if error.code not in {10, 100, 200, 3006}:
+                raise
+            insights = []
+    else:
+        insights = graph.insights(
+            item["id"],
+            list(field_names),
+            context=kind,
+        )
 
     for result in insights:
         key = field_names.get(result["name"])
@@ -892,16 +905,17 @@ def captured_media(graph, item, story=False, collaborative=False):
     # BIO_LINK_CLICKED. Não substitui o total da conta
     # (website_clicks), mas permite conferir a ordem de grandeza
     # quando a métrica de conta parar de responder.
-    activity = graph.insights(
-        item["id"],
-        ["profile_activity"],
-        context=kind,
-        breakdown="action_type",
-    )
-    if activity:
-        actions = breakdown(activity[0])
-        if "BIO_LINK_CLICKED" in actions:
-            featured["bio_link_clicks"] = actions["BIO_LINK_CLICKED"]
+    if not collaborative:
+        activity = graph.insights(
+            item["id"],
+            ["profile_activity"],
+            context=kind,
+            breakdown="action_type",
+        )
+        if activity:
+            actions = breakdown(activity[0])
+            if "BIO_LINK_CLICKED" in actions:
+                featured["bio_link_clicks"] = actions["BIO_LINK_CLICKED"]
 
     return featured
 
@@ -1482,27 +1496,78 @@ def build(state):
     )
 
 
+def rank_highlights(highlights, stories):
+    top = []
+    for kind in ("post", "reel", "story"):
+        ranked = sorted(
+            (
+                entry
+                for entry in highlights + stories
+                if entry["type"] == kind
+            ),
+            key=lambda entry: (
+                entry.get("views", -1),
+                entry["date"],
+            ),
+            reverse=True,
+        )
+        top.extend(ranked)
+        if kind == "story":
+            best = max(
+                (
+                    item
+                    for item in ranked
+                    if "story_clicks" in item
+                ),
+                key=lambda item: item["story_clicks"],
+                default=None,
+            )
+            if best and best not in top:
+                top.append(best)
+    return top
+
+
+def week_needs_media_backfill(week):
+    highlights = week.get("highlights", [])
+    if any(
+        h.get("type") in {"post", "reel"}
+        and not h.get("collaborative")
+        and any(k not in h for k in ("id", "likes", "comments", "shares", "saved"))
+        for h in highlights
+    ):
+        return True
+    expected_collab = week.get("counts", {}).get("collaborations") or 0
+    captured_collab = sum(1 for h in highlights if h.get("collaborative"))
+    return expected_collab > captured_collab and not week.get("collab_highlights_checked")
+
+
 def weekly_rows(graph, state, account, now, backfill):
     today = now.date()
     current = today - (today.weekday() + 1) % 7 * DAY
 
-    starts = {current - i * WEEK for i in range(2)}
+    starts = {current - i * WEEK for i in range(3)}
     oldest = current - (backfill - 1) * WEEK
 
     starts.update(
         current - i * WEEK
         for i in range(backfill)
         if (current - i * WEEK).isoformat() not in state["weeks"]
-        or any(
-            h.get("type") in {"post", "reel"} and ("likes" not in h or "shares" not in h)
-            for h in state["weeks"].get((current - i * WEEK).isoformat(), {}).get("highlights", [])
-        )
+        or week_needs_media_backfill(state["weeks"].get((current - i * WEEK).isoformat(), {}))
     )
 
     starts = sorted(
         day
         for day in starts
         if day >= oldest and (today - day).days < 90
+    )
+    starts_keys = {day.isoformat() for day in starts}
+    media_backfill_weeks = sorted(
+        wk_key
+        for wk_key, week in state["weeks"].items()
+        if wk_key not in starts_keys and week_needs_media_backfill(week)
+    )
+    media_cutoff = min(
+        [starts[0], *(date.fromisoformat(wk_key) for wk_key in media_backfill_weeks)]
     )
 
     feed = {}
@@ -1519,7 +1584,7 @@ def weekly_rows(graph, state, account, now, backfill):
                     item["timestamp"]
                 ).astimezone(ZONE).date()
 
-                if day >= starts[0]:
+                if day >= media_cutoff:
                     feed[item["id"]] = (day, item)
 
     except GraphError as error:
@@ -1542,12 +1607,12 @@ def weekly_rows(graph, state, account, now, backfill):
                 for page in graph.pages(f"{account}/collaborative_media", fields=collab_fields, limit=100):
                     for item in page:
                         day = datetime.fromisoformat(item["timestamp"]).astimezone(ZONE).date()
-                        if day >= starts[0] and item["id"] not in feed:
+                        if day >= media_cutoff and item["id"] not in feed:
                             candidate[item["id"]] = (day, item)
                 # Validação cruzada do endpoint com a WK16 (três colaborações).
                 check_start = date(2026, 12, 13)
                 check_end = check_start + WEEK
-                if starts[0] <= check_start and today >= check_end:
+                if media_cutoff <= check_start and today >= check_end:
                     check_n = sum(check_start <= day < check_end for day, _ in candidate.values())
                     state["collaboration_audit"] = {"checked_week": check_start.isoformat(), "expected": 3, "returned": check_n, "validated": check_n == 3}
                 if state.get("collaboration_audit", {}).get("validated"):
@@ -1684,37 +1749,7 @@ def weekly_rows(graph, state, account, now, backfill):
         ):
             counts["stories"] = len(stories)
 
-        top = []
-
-        for kind in ("post", "reel", "story"):
-            ranked = sorted(
-                (
-                    entry
-                    for entry in highlights + stories
-                    if entry["type"] == kind
-                ),
-                key=lambda entry: (
-                    entry.get("views", -1),
-                    entry["date"],
-                ),
-                reverse=True,
-            )
-
-            top.extend(ranked)
-
-            if kind == "story":
-                best = max(
-                    (
-                        item
-                        for item in ranked
-                        if "story_clicks" in item
-                    ),
-                    key=lambda item: item["story_clicks"],
-                    default=None,
-                )
-
-                if best and best not in top:
-                    top.append(best)
+        top = rank_highlights(highlights, stories)
 
         partial = (
             end < stop - DAY
@@ -1734,6 +1769,8 @@ def weekly_rows(graph, state, account, now, backfill):
             "storiesCaptured": len(stories),
             "highlights": top,
         }
+        if (collaborative is not None) or previous.get("collab_highlights_checked"):
+            state["weeks"][start_key]["collab_highlights_checked"] = True
 
         if start == current and end < stop - DAY:
             prior_start = start - WEEK
@@ -1766,6 +1803,40 @@ def weekly_rows(graph, state, account, now, backfill):
             state["weeks"][start_key]["collectionWarning"] = (
                 "Fechamento sujeito a atraso da Meta"
             )
+
+    # Backfill apenas dos cards/métricas de posts (próprios e colaborativos)
+    # em semanas fora da janela de conta de 90 dias (ex.: W01–W04), sem
+    # alterar métricas de conta já arquivadas.
+    if feed is not None and media_backfill_weeks:
+        for wk_key in media_backfill_weeks:
+            week = state["weeks"][wk_key]
+            start = date.fromisoformat(wk_key)
+            end = date.fromisoformat(week["end"])
+            existing_stories = [
+                h for h in week.get("highlights", []) if h.get("type") == "story"
+            ]
+            existing_collab = [
+                h for h in week.get("highlights", []) if h.get("collaborative")
+            ]
+            owned_items = [
+                item for day, item in feed.values() if start <= day <= end
+            ]
+            new_highlights = [
+                captured_media(graph, item) for item in owned_items
+            ]
+            if collaborative is not None:
+                collab_items = [
+                    item for day, item in collaborative.values() if start <= day <= end
+                ]
+                new_highlights.extend(
+                    captured_media(graph, item, collaborative=True)
+                    for item in collab_items
+                )
+                week["collab_highlights_checked"] = True
+            else:
+                new_highlights.extend(existing_collab)
+            week["highlights"] = rank_highlights(new_highlights, existing_stories)
+        print(f"Backfill de posts/colaborações concluído em {len(media_backfill_weeks)} semanas históricas.")
 
     normalize_state(state)
 

@@ -1,9 +1,12 @@
 """Read Instagram Insights, archive weekly data and build the static dashboard."""
 import argparse
+import base64
+import io
 import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -862,6 +865,113 @@ def backfill_ads_attribution(graph, state):
             break
 
 
+_THUMB_CACHE = {}
+
+
+def _resize_jpeg(data):
+    """Reduz a miniatura para 200px de largura (JPEG q55).
+
+    Tenta Pillow e depois ImageMagick (presente no ubuntu-latest do
+    GitHub Actions); sem nenhum dos dois, devolve None e o chamador
+    mantém a URL original.
+    """
+    try:
+        from PIL import Image
+
+        image = Image.open(io.BytesIO(data)).convert("RGB")
+        image.thumbnail((200, 400))
+        buffer = io.BytesIO()
+        image.save(buffer, "JPEG", quality=55, optimize=True)
+        return buffer.getvalue()
+    except Exception:
+        pass
+    for command in ("convert", "magick"):
+        binary = shutil.which(command)
+        if not binary:
+            continue
+        try:
+            result = subprocess.run(
+                [binary, "-", "-resize", "200x400>", "-quality", "55", "jpg:-"],
+                input=data,
+                capture_output=True,
+                timeout=30,
+                check=True,
+            )
+            if result.stdout[:2] == b"\xff\xd8":
+                return result.stdout
+        except Exception:
+            continue
+    return None
+
+
+def embed_thumbnail(url):
+    """Baixa a miniatura do CDN e devolve um data URI JPEG reduzido.
+
+    As URLs assinadas do CDN do Instagram expiram em ~6 dias (parâmetro
+    oe); guardar só a URL fazia a imagem sumir do card na semana
+    seguinte, e story expirado não tem como recuperar. Embutir a
+    miniatura no archive.json/index.html (texto, sem arquivo binário)
+    preserva a evidência visual sem mudar o workflow.
+    """
+    if not url or not url.startswith("https://"):
+        return None
+    if url in _THUMB_CACHE:
+        return _THUMB_CACHE[url]
+    embedded = None
+    try:
+        request = Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with build_opener().open(request, timeout=25) as response:
+            data = response.read(3_000_000)
+        if data[:2] == b"\xff\xd8" or data[:4] == b"\x89PNG":
+            resized = _resize_jpeg(data)
+            if resized:
+                embedded = (
+                    "data:image/jpeg;base64,"
+                    + base64.b64encode(resized).decode("ascii")
+                )
+    except Exception:
+        embedded = None
+    _THUMB_CACHE[url] = embedded
+    return embedded
+
+
+def persist_highlight_images(state):
+    """Embute miniaturas ainda em URL e marca stories expirados.
+
+    Roda no fim de cada coleta: reaproveita data URI já gravado para o
+    mesmo id, baixa o que ainda estiver válido e, para story cuja URL
+    já expirou (irrecuperável), remove a URL quebrada e marca
+    image_expired em vez de deixar placeholder cinza.
+    """
+    entries = [
+        item
+        for week in state.get("weeks", {}).values()
+        for item in week.get("highlights", [])
+    ] + list(state.get("stories", {}).values())
+    known = {
+        item["id"]: item["image"]
+        for item in entries
+        if item.get("id")
+        and str(item.get("image", "")).startswith("data:image/")
+    }
+    for item in entries:
+        image = item.get("image") or ""
+        if image.startswith("data:image/"):
+            item.pop("image_expired", None)
+            continue
+        if not image.startswith("https://"):
+            continue
+        embedded = known.get(item.get("id")) or embed_thumbnail(image)
+        if embedded:
+            item["image"] = embedded
+            item.pop("image_expired", None)
+            if item.get("id"):
+                known[item["id"]] = embedded
+        elif item.get("type") == "story":
+            item.pop("image", None)
+            item["image_expired"] = True
+
+
 def captured_media(graph, item, story=False, collaborative=False):
     product = item.get("media_product_type")
     kind = "story" if story else "reel" if product == "REELS" else "post"
@@ -886,7 +996,9 @@ def captured_media(graph, item, story=False, collaborative=False):
 
     image = item.get("thumbnail_url") or (item.get("media_url") if item.get("media_type") != "VIDEO" else None)
     if image:
-        featured["image"] = image
+        # URL do CDN expira em ~6 dias; embutir a miniatura já na
+        # captura, principalmente story, que depois não se recupera.
+        featured["image"] = embed_thumbnail(image) or image
 
     if not story and item.get("permalink"):
         featured["url"] = item["permalink"]
@@ -2065,6 +2177,7 @@ def main():
     )
 
     if args.build_only:
+        persist_highlight_images(state)
         build(state)
         atomic_write(
             archive,
@@ -2115,6 +2228,7 @@ def main():
 
     if args.light:
         if light_collection(graph, state, account, now):
+            persist_highlight_images(state)
             state["updatedAt"] = now.isoformat(timespec="seconds")
             atomic_write(
                 archive,
@@ -2157,6 +2271,7 @@ def main():
     # weekly_rows; normalizar de novo para o split orgânico/pago de
     # seguidores entrar também no archive.json gravado, não só no HTML.
     normalize_state(state)
+    persist_highlight_images(state)
 
     record_snapshots(
         state,

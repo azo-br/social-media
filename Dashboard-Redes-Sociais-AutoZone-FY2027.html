@@ -325,7 +325,8 @@ function contentCard(item,type,baseline){
   ];
   const statsHtml='<dl class="post-metrics">'+metricRows.map(([label,val])=>'<dt>'+esc(label)+'</dt><dd>'+val+'</dd>').join('')+'</dl>';
   let img='';
-  try { const picture=new URL(item.image); if(picture.protocol==='https:') img=picture.href; } catch {}
+  if(typeof item.image==='string'&&item.image.startsWith('data:image/jpeg;base64,')) img=item.image;
+  else try { const picture=new URL(item.image); if(picture.protocol==='https:') img=picture.href; } catch {}
   const pubDate = item.published_at || (item.date ? date(item.date) : '');
   const recorded = item.id ? payload.temperature?.[item.id] : null;
   const temp = currentTemperature(item, baseline);
@@ -338,7 +339,7 @@ function contentCard(item,type,baseline){
   } else {
     tempHtml = '<div><span class="temp temp-none">Temperatura: sem leitura</span></div>';
   }
-  const imgHtml=img?'<img loading="lazy" src="'+esc(img)+'" alt="Publicação no Instagram" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px" onerror="this.hidden=true">':'<p class="empty">Imagem não capturada</p>';
+  const imgHtml=img?'<img loading="lazy" src="'+esc(img)+'" alt="Publicação no Instagram" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px" onerror="this.hidden=true">':'<p class="empty">'+(item.image_expired?'Miniatura expirada (story fora do ar antes da captura da imagem)':'Imagem não capturada')+'</p>';
   const collabTag=item.collaborative?' · Colaboração':'';
   return '<article class="card highlight">'+tempHtml+imgHtml+'<small>'+type+collabTag+' · '+(pubDate?esc(pubDate):'data não capturada')+'</small><h3>'+
     esc(item.title.replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u200D]/gu,'').trim())+'</h3>'+statsHtml+
